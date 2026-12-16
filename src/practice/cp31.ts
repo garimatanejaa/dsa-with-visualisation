@@ -235,6 +235,12 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1101C': { title: 'Division and Union', topic: 'sorting', tags: ['intervals', 'sorting'], summary: 'Split segments into two groups that never touch.' },
   '1084C': { title: 'The Fair Nut and String', topic: 'dynamic-programming', tags: ['combinatorics', 'strings'], summary: 'Count a-sequences with a b between each pair.' },
   '982C': { title: "Cut 'em all!", topic: 'trees', tags: ['trees', 'dfs'], summary: 'Most edge cuts leaving only even-sized components.' },
+  '1776L': { title: 'Controllers', topic: 'greedy', tags: ['math'], summary: 'Decide per controller if the score can end at exactly zero.' },
+  '976C': { title: 'Nested Segments', topic: 'sorting', tags: ['intervals', 'sorting'], summary: 'Find one segment lying inside another.' },
+  '960B': { title: 'Minimize the error', topic: 'heaps', tags: ['greedy', 'priority queue'], summary: 'Spend unit moves to minimise the sum of squared gaps.' },
+  '891A': { title: 'Pride', topic: 'arrays-hashing', tags: ['gcd', 'math'], summary: 'Fewest neighbour-gcd moves to make every element 1.' },
+  '845C': { title: 'Two TVs', topic: 'greedy', tags: ['intervals', 'sorting'], summary: 'Can two TVs show every programme without a clash.' },
+  '276C': { title: 'Little Girl and Maximum Sum', topic: 'sorting', tags: ['difference array', 'greedy'], summary: 'Reorder values to maximise the total of range sums.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
