@@ -231,6 +231,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1201B': { title: 'Zero Array', topic: 'greedy', tags: ['math', 'greedy'], summary: 'Decide if pairwise decrements can zero the whole array.' },
   '1139C': { title: 'Edgy Trees', topic: 'graphs', tags: ['dsu', 'combinatorics'], summary: 'Count vertex sequences whose walk uses a black edge.' },
   '1133D': { title: 'Zero Quantity Maximization', topic: 'arrays-hashing', tags: ['hashing', 'math'], summary: 'Choose d to zero as many d·a + b as possible.' },
+  '1106D': { title: 'Lunar New Year and a Wander', topic: 'graphs', tags: ['graphs', 'priority queue'], summary: 'Smallest order to visit every node of a graph from node 1.' },
+  '1101C': { title: 'Division and Union', topic: 'sorting', tags: ['intervals', 'sorting'], summary: 'Split segments into two groups that never touch.' },
+  '1084C': { title: 'The Fair Nut and String', topic: 'dynamic-programming', tags: ['combinatorics', 'strings'], summary: 'Count a-sequences with a b between each pair.' },
+  '982C': { title: "Cut 'em all!", topic: 'trees', tags: ['trees', 'dfs'], summary: 'Most edge cuts leaving only even-sized components.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
