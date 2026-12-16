@@ -1875,12 +1875,13 @@ svg {
     height: auto;
     width: min(300px, 84vw);
     transform: translateX(-102%);
-    transition: transform 0.22s ease;
-    box-shadow: 10px 0 40px -10px rgb(0 0 0 / 0.5);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    box-shadow: none;
     padding-bottom: env(safe-area-inset-bottom);
   }
   .side.open {
     transform: none;
+    box-shadow: 10px 0 40px -10px rgb(0 0 0 / 0.5);
   }
   .scrim {
     display: block;

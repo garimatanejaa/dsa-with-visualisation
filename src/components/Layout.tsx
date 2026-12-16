@@ -19,8 +19,17 @@ export function Layout() {
 
   useEffect(() => {
     if (!loc.hash) return;
-    const el = document.getElementById(decodeURIComponent(loc.hash.slice(1)));
-    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    // Lazy pages render a moment later, so keep looking for the anchor briefly.
+    const id = decodeURIComponent(loc.hash.slice(1));
+    let tries = 0;
+    let timer = 0;
+    const find = () => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else if (++tries < 20) timer = window.setTimeout(find, 100);
+    };
+    timer = window.setTimeout(find, 60);
+    return () => window.clearTimeout(timer);
   }, [loc.pathname, loc.hash]);
 
   useEffect(() => {
@@ -107,6 +116,11 @@ export function Layout() {
                 </NavLink>
               );
             })}
+            <div className="side-group">AI and RL</div>
+            <NavLink to="/ai" className="side-link">
+              <span className="side-num">AI</span>
+              <span className="side-title">AI and RL interview prep</span>
+            </NavLink>
               </>
             )}
             <div className="side-group">Practice</div>
