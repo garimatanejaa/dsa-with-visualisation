@@ -45,6 +45,9 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1788A': { title: 'One and Two', topic: 'arrays-hashing', tags: ['prefix count'], summary: 'Split a 1-and-2 sequence so both products match.' },
   '1783A': { title: 'Make it Beautiful', topic: 'greedy', tags: ['constructive', 'sorting'], summary: 'Order so no element equals the sum before it.' },
   '1777A': { title: 'Everybody Likes Good Arrays!', topic: 'greedy', tags: ['greedy', 'parity'], summary: 'Fewest merges to make neighbours alternate odd and even.' },
+  '1766A': { title: 'Extremely Round', topic: 'arrays-hashing', tags: ['math', 'counting'], summary: 'Count numbers up to n with exactly one non-zero digit.' },
+  '1862B': { title: 'Sequence Game', topic: 'greedy', tags: ['constructive'], summary: 'Rebuild a sequence from what a "keep if not smaller" filter left.' },
+  '1859A': { title: 'United We Stand', topic: 'greedy', tags: ['constructive', 'math'], summary: 'Split into two groups so nothing in one divides anything in the other.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
