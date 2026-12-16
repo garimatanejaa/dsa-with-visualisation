@@ -121,6 +121,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1780B': { title: 'GCD Partition', topic: 'arrays-hashing', tags: ['gcd', 'prefix sums'], summary: 'Split the array to maximise the gcd of piece sums.' },
   '1742D': { title: 'Coprime', topic: 'arrays-hashing', tags: ['gcd', 'small values'], summary: 'Largest index sum of a coprime pair, using the small value range.' },
   '1731B': { title: 'Kill Demodogs', topic: 'dynamic-programming', tags: ['math', 'modular inverse'], summary: 'Best right-or-down path on an i·j grid, in closed form.' },
+  '1708B': { title: 'Difference of GCDs', topic: 'greedy', tags: ['constructive', 'gcd'], summary: 'Build an array in a range so every gcd with its index differs.' },
+  '1682B': { title: 'AND Sorting', topic: 'arrays-hashing', tags: ['bitmasks', 'permutations'], summary: 'Largest X that still lets swaps with AND equal to X sort the array.' },
+  '1673B': { title: 'Perfectly Balanced String', topic: 'sliding-window', tags: ['strings', 'periodicity'], summary: 'Check that every substring keeps letter counts within one of each other.' },
+  '1656B': { title: 'Subtract Operation', topic: 'two-pointers', tags: ['math', 'two pointers'], summary: 'Decide if removals and subtractions can leave exactly k.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
