@@ -129,6 +129,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1618C': { title: 'Paint the Array', topic: 'arrays-hashing', tags: ['gcd'], summary: 'Pick d so divisible and non-divisible elements alternate.' },
   '1610B': { title: 'Kalindrome Array', topic: 'two-pointers', tags: ['two pointers', 'palindromes'], summary: 'Delete copies of one value to make a palindrome.' },
   '1511C': { title: 'Yet Another Card Deck', topic: 'arrays-hashing', tags: ['simulation', 'small alphabet'], summary: 'Move-to-front queries on a deck with only 50 colours.' },
+  '1914D': { title: 'Three Activities', topic: 'greedy', tags: ['top-k', 'greedy'], summary: 'Pick three different days to maximise friends across three activities.' },
+  '1909B': { title: 'Make Almost Equal With Mod', topic: 'arrays-hashing', tags: ['bits', 'math'], summary: 'Find k so remainders take exactly two values.' },
+  '1872D': { title: 'Plus Minus Permutation', topic: 'greedy', tags: ['math', 'lcm'], summary: 'Best signed sum over multiples of x and y, in closed form.' },
+  '1857C': { title: 'Restore from Pairwise Minimums', topic: 'sorting', tags: ['sorting', 'constructive'], summary: 'Rebuild an array from the shuffled minimums of all pairs.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
