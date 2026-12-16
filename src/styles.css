@@ -2754,6 +2754,7 @@ svg {
 }
 .dryrun {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   outline: none;
 }
@@ -2836,7 +2837,13 @@ svg {
 }
 .ladder {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
+}
+.ladder-step,
+.lesson-sec,
+.lesson-viz {
+  min-width: 0;
 }
 .ladder-step .approach {
   border: 1px solid var(--border);
