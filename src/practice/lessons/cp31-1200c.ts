@@ -13,7 +13,7 @@ export const CP31_1200_C: Lesson[] = [
     dryRun: {
       input: 'sizes 1 1 4 4 2 3 2 3',
       steps: [
-        { note: 'Counts: 1→2, 2→2, 3→2, 4→2.', state: '' },
+        { note: 'Count each size.', state: '1→2, 2→2, 3→2, 4→2' },
         { note: 'Size 1: nothing before it.', state: '2 new sets' },
         { note: 'Sizes 2, 3, 4: count equals the size before.', state: '0 new' },
         { note: 'Total.', state: '2' },
@@ -39,7 +39,7 @@ export const CP31_1200_C: Lesson[] = [
         gain: 'Always extending is safe, so there is one path to follow.',
         code: java`
 // TreeMap<Integer,Integer> cnt; while not empty: s = firstKey; remove s, s+1, ... while present; sets++`,
-        tc: 'O(n log n) but with repeated passes',
+        tc: 'O(n · sets · log n) in the worst case',
         sc: 'O(n)',
         why: 'Correct, but the formula below avoids simulating.',
       },
