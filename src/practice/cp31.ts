@@ -176,6 +176,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1498B': { title: 'Box Fitting', topic: 'greedy', tags: ['bitmasks', 'greedy'], summary: 'Fewest rows to pack power-of-two widths.' },
   '1470A': { title: 'Strange Birthday Party', topic: 'greedy', tags: ['sorting', 'greedy'], summary: 'Cheapest mix of presents and cash for all friends.' },
   '1459B': { title: 'Move and Turn', topic: 'recursion-backtracking', tags: ['math'], summary: 'End points of a robot that turns after every step.' },
+  '1372B': { title: 'Omkar and Last Class of Math', topic: 'arrays-hashing', tags: ['number theory'], summary: 'Split n into two parts with the smallest lcm.' },
+  '1366B': { title: 'Shuffle', topic: 'greedy', tags: ['intervals'], summary: 'Positions a 1 can reach through range swaps.' },
+  '1364B': { title: 'Most socially-distanced subsequence', topic: 'greedy', tags: ['greedy'], summary: 'Shortest subsequence with the largest sum of jumps.' },
+  '1294C': { title: 'Product of Three Numbers', topic: 'arrays-hashing', tags: ['number theory'], summary: 'Three different factors whose product is n.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
