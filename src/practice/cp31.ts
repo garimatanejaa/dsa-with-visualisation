@@ -145,6 +145,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1703E': { title: 'Mirror Grid', topic: 'arrays-hashing', tags: ['matrices', 'symmetry'], summary: 'Fewest flips so the grid looks the same after every rotation.' },
   '1692E': { title: 'Binary Deque', topic: 'sliding-window', tags: ['sliding window'], summary: 'Fewest removals from the ends to leave a sum of exactly s.' },
   '1679B': { title: 'Stone Age Problem', topic: 'arrays-hashing', tags: ['lazy updates'], summary: 'Point and assign-all updates with the sum after each query.' },
+  '1671C': { title: 'Dolce Vita', topic: 'sorting', tags: ['prefix sums', 'math'], summary: 'Total packs bought as prices rise every day.' },
+  '1635C': { title: 'Differential Sorting', topic: 'greedy', tags: ['constructive'], summary: 'Use a_y minus a_z writes to sort the array, or show it is impossible.' },
+  '1594C': { title: 'Make Them Equal', topic: 'greedy', tags: ['multiples', 'constructive'], summary: 'Fewest choices of x to turn every character into c.' },
+  '1582C': { title: 'Grandma Capa Knits a Scarf', topic: 'two-pointers', tags: ['two pointers', 'palindromes'], summary: 'Erase copies of one letter to make a palindrome.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
