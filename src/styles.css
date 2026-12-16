@@ -2940,3 +2940,11 @@ svg {
   border-color: var(--accent);
   color: #fff;
 }
+.lesson .topic-meta .btn {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+  text-decoration: none;
+}
