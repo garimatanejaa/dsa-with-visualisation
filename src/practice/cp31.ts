@@ -88,6 +88,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1567B': { title: 'MEXor Mixup', topic: 'arrays-hashing', tags: ['bit manipulation'], summary: 'Shortest array with a given MEX and a given XOR.' },
   '1506C': { title: 'Double-ended Strings', topic: 'dynamic-programming', tags: ['strings'], summary: 'Fewest end deletions to make two strings equal.' },
   '1485A': { title: 'Add and Divide', topic: 'greedy', tags: ['brute force', 'math'], summary: 'Fewest increments and divisions to bring a down to 0.' },
+  '1474B': { title: 'Different Divisors', topic: 'arrays-hashing', tags: ['math', 'primes'], summary: 'Smallest number whose divisors are all at least d apart.' },
+  '1447B': { title: 'Numbers Box', topic: 'greedy', tags: ['math', 'parity'], summary: 'Largest grid sum when you can flip signs of neighbouring pairs.' },
+  '1438B': { title: 'Valerii Against Everyone', topic: 'arrays-hashing', tags: ['hashing', 'powers of two'], summary: 'Do two disjoint subarrays of powers of two have equal sums?' },
+  '1418A': { title: 'Buying Torches', topic: 'greedy', tags: ['math'], summary: 'Fewest trades to get enough sticks and coal for k torches.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
