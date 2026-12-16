@@ -53,6 +53,11 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1883B': { title: 'Chemistry', topic: 'arrays-hashing', tags: ['strings', 'counting'], summary: 'Delete k letters so the rest can form a palindrome.' },
   '1875A': { title: 'Jellyfish and Undertale', topic: 'greedy', tags: ['greedy'], summary: 'Make a capped countdown timer last as long as possible.' },
   '1869A': { title: 'Make It Zero', topic: 'arrays-hashing', tags: ['bit manipulation', 'constructive'], summary: 'Zero an array with block-XOR operations, at most 8.' },
+  '1855B': { title: 'Longest Divisors Interval', topic: 'arrays-hashing', tags: ['math', 'number theory'], summary: 'Longest run of consecutive numbers that all divide n.' },
+  '1850D': { title: 'Balanced Round', topic: 'sorting', tags: ['sorting', 'greedy'], summary: 'Fewest deletions so sorted neighbours differ by at most k.' },
+  '1837B': { title: 'Comparison String', topic: 'arrays-hashing', tags: ['strings', 'greedy'], summary: 'Fewest distinct values that fit a string of < and > signs.' },
+  '1807D': { title: 'Odd Queries', topic: 'arrays-hashing', tags: ['prefix sums'], summary: 'Is the sum odd after replacing a range with k? Answer many queries.' },
+  '1794B': { title: 'Not Dividing', topic: 'greedy', tags: ['constructive', 'math'], summary: 'Add small amounts so no element is divisible by the one before.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
