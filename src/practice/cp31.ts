@@ -83,6 +83,11 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1690D': { title: 'Black and White Stripe', topic: 'sliding-window', tags: ['prefix sums'], summary: 'Fewest repaints to get k black cells in a row.' },
   '1659A': { title: 'Red Versus Blue', topic: 'greedy', tags: ['constructive'], summary: 'Arrange two letters so the longest run is as short as possible.' },
   '1632B': { title: 'Roof Construction', topic: 'greedy', tags: ['bit manipulation', 'constructive'], summary: 'Order 0 to n−1 to make the largest neighbour XOR small.' },
+  '1620B': { title: 'Triangles on a Rectangle', topic: 'greedy', tags: ['geometry'], summary: 'Biggest triangle with two corners on one side of a rectangle.' },
+  '1614B': { title: 'Divan and a New Project', topic: 'greedy', tags: ['sorting', 'constructive'], summary: 'Place buildings so busy ones sit closest to the headquarters.' },
+  '1567B': { title: 'MEXor Mixup', topic: 'arrays-hashing', tags: ['bit manipulation'], summary: 'Shortest array with a given MEX and a given XOR.' },
+  '1506C': { title: 'Double-ended Strings', topic: 'dynamic-programming', tags: ['strings'], summary: 'Fewest end deletions to make two strings equal.' },
+  '1485A': { title: 'Add and Divide', topic: 'greedy', tags: ['brute force', 'math'], summary: 'Fewest increments and divisions to bring a down to 0.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
