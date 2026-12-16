@@ -103,6 +103,11 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1791D': { title: 'Distinct Split', topic: 'arrays-hashing', tags: ['strings', 'prefix counts'], summary: 'Cut a string to maximise distinct letters on both sides.' },
   '1840C': { title: 'Ski Resort', topic: 'two-pointers', tags: ['counting', 'runs'], summary: 'Count blocks of at least k days that are all cold enough.' },
   '1725B': { title: 'Basketball Together', topic: 'greedy', tags: ['sorting'], summary: 'Form as many winning teams as possible from players of different power.' },
+  '1917B': { title: 'Erase First or Second Letter', topic: 'arrays-hashing', tags: ['strings', 'counting'], summary: 'Count the different strings you get by deleting the first or second letter.' },
+  '1914C': { title: 'Quests', topic: 'greedy', tags: ['prefix sums'], summary: 'Best experience from k quest completions with first-time and repeat rewards.' },
+  '1904B': { title: 'Collecting Game', topic: 'sorting', tags: ['prefix sums', 'greedy'], summary: 'For each start, how many elements can you absorb as your score grows?' },
+  '1899C': { title: 'Yarik and Array', topic: 'dynamic-programming', tags: ['kadane'], summary: 'Maximum subarray sum where neighbours alternate odd and even.' },
+  '1899B': { title: '250 Thousand Tons of TNT', topic: 'arrays-hashing', tags: ['prefix sums', 'divisors'], summary: 'Split boxes into equal trucks to maximise the weight gap.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
