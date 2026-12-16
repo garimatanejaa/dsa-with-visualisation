@@ -117,6 +117,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1821B': { title: 'Sort the Subarray', topic: 'two-pointers', tags: ['two pointers', 'sorting'], summary: 'Find the longest segment whose sorting gives the new array.' },
   '1820B': { title: 'All-Ones Rectangle in Shifted Rows', topic: 'arrays-hashing', tags: ['math', 'strings'], summary: 'Largest rectangle of ones when each row shifts the string right.' },
   '1797B': { title: 'Li Hua and Pattern', topic: 'arrays-hashing', tags: ['parity', 'matrices'], summary: 'Make a grid match its 180-degree rotation in exactly k flips.' },
+  '1791E': { title: 'Negatives and Positives', topic: 'greedy', tags: ['parity', 'greedy'], summary: 'Flip signs of neighbouring pairs to maximise the sum.' },
+  '1780B': { title: 'GCD Partition', topic: 'arrays-hashing', tags: ['gcd', 'prefix sums'], summary: 'Split the array to maximise the gcd of piece sums.' },
+  '1742D': { title: 'Coprime', topic: 'arrays-hashing', tags: ['gcd', 'small values'], summary: 'Largest index sum of a coprime pair, using the small value range.' },
+  '1731B': { title: 'Kill Demodogs', topic: 'dynamic-programming', tags: ['math', 'modular inverse'], summary: 'Best right-or-down path on an i·j grid, in closed form.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
