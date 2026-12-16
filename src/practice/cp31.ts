@@ -159,6 +159,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1487B': { title: 'Cat Cycle', topic: 'greedy', tags: ['math', 'simulation'], summary: 'Where a cat sleeps after k hours, skipping when it meets the other cat.' },
   '1433D': { title: 'Districts Connection', topic: 'graphs', tags: ['constructive', 'trees'], summary: 'Build a spanning tree with no road inside one gang.' },
   '1420B': { title: 'Rock and Lever', topic: 'arrays-hashing', tags: ['bitmasks', 'counting'], summary: 'Count pairs where AND is at least XOR.' },
+  '1931D': { title: 'Divisible Pairs', topic: 'arrays-hashing', tags: ['hashing', 'remainders'], summary: 'Count pairs whose sum and difference are multiples of x and y.' },
+  '1927D': { title: 'Find the Different Ones!', topic: 'arrays-hashing', tags: ['precomputation', 'queries'], summary: 'Two positions with different values in each query range.' },
+  '1915E': { title: 'Romantic Glasses', topic: 'arrays-hashing', tags: ['prefix sums', 'sorting'], summary: 'A block where odd and even positions hold equal totals.' },
+  '1881D': { title: 'Divide and Equalize', topic: 'arrays-hashing', tags: ['number theory', 'sieve'], summary: 'Move divisors between elements to make them all equal.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
