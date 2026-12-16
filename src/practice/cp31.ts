@@ -273,6 +273,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1983D': { title: 'Swap Dilemma', topic: 'sorting', tags: ['permutations', 'parity'], summary: 'Paired swaps in two arrays; decide if they can become equal.' },
   '1982D': { title: 'Beauty of the mountains', topic: 'arrays-hashing', tags: ['gcd', '2d prefix sums'], summary: 'Add constants to k by k squares to balance two sums.' },
   '1948D': { title: 'Tandem Repeats?', topic: 'sliding-window', tags: ['strings', 'brute force'], summary: 'Fill wildcards to get the longest square substring.' },
+  '1931F': { title: 'Chat Screenshots', topic: 'graphs', tags: ['topological sort'], summary: 'Check if several personal views fit one hidden order.' },
+  '1893B': { title: 'Neutral Tonality', topic: 'greedy', tags: ['sorting', 'lis', 'constructive'], summary: 'Insert b into a to keep the longest increasing run short.' },
+  '1879D': { title: 'Sum of XOR Functions', topic: 'arrays-hashing', tags: ['bits', 'prefix xor'], summary: 'Sum of subarray XOR times length over all subarrays.' },
+  '1833F': { title: 'Ira and Flamenco', topic: 'sliding-window', tags: ['combinatorics', 'two pointers'], summary: 'Count groups of m distinct levels within a span below m.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
