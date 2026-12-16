@@ -270,6 +270,9 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '2041D': { title: 'Drunken Maze', topic: 'graphs', tags: ['bfs', 'state'], summary: 'Grid shortest path with at most three steps in a row one way.' },
   '2018C': { title: 'Tree Pruning', topic: 'trees', tags: ['trees', 'prefix sums'], summary: 'Fewest leaf deletions until all leaves share a depth.' },
   '2006A': { title: 'Iris and Game on the Tree', topic: 'greedy', tags: ['games', 'trees'], summary: 'Two players fill unknown bits; count leaves differing from the root.' },
+  '1983D': { title: 'Swap Dilemma', topic: 'sorting', tags: ['permutations', 'parity'], summary: 'Paired swaps in two arrays; decide if they can become equal.' },
+  '1982D': { title: 'Beauty of the mountains', topic: 'arrays-hashing', tags: ['gcd', '2d prefix sums'], summary: 'Add constants to k by k squares to balance two sums.' },
+  '1948D': { title: 'Tandem Repeats?', topic: 'sliding-window', tags: ['strings', 'brute force'], summary: 'Fill wildcards to get the longest square substring.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
