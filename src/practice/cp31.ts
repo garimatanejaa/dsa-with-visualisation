@@ -263,6 +263,9 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1398C': { title: 'Good Subarrays', topic: 'arrays-hashing', tags: ['prefix sums', 'hashing'], summary: 'Count subarrays whose digit sum equals their length.' },
   '1389B': { title: 'Array Walk', topic: 'greedy', tags: ['greedy', 'prefix sums'], summary: 'Best score for k moves with limited left steps.' },
   '1349A': { title: 'Orac and LCM', topic: 'arrays-hashing', tags: ['gcd', 'lcm'], summary: 'gcd of all pairwise lcms.' },
+  '1498C': { title: 'Planar Reflections', topic: 'dynamic-programming', tags: ['dp', 'counting'], summary: 'Count particles made as a decaying particle crosses planes.' },
+  '1336A': { title: 'Linova and Kingdom', topic: 'trees', tags: ['trees', 'greedy', 'sorting'], summary: 'Pick k cities to maximise tourism cities on their root paths.' },
+  '1305C': { title: 'Kuroni and Impossible Calculation', topic: 'arrays-hashing', tags: ['math', 'pigeonhole'], summary: 'Product of pairwise differences modulo a small m.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
