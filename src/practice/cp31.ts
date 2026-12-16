@@ -251,6 +251,12 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1781C': { title: 'Equal Frequencies', topic: 'arrays-hashing', tags: ['strings', 'greedy'], summary: 'Fewest changes so every letter appears equally often.' },
   '1778C': { title: 'Flexible String', topic: 'recursion-backtracking', tags: ['bitmasks', 'strings'], summary: 'Choose up to k letters to rewrite for most matching substrings.' },
   '1775C': { title: 'Interesting Sequence', topic: 'greedy', tags: ['bitmasks', 'math'], summary: 'Smallest m whose range AND from n equals x.' },
+  '1741E': { title: 'Sending a Sequence Over the Network', topic: 'dynamic-programming', tags: ['dp'], summary: 'Can lengths written beside segments explain the whole sequence.' },
+  '1730B': { title: 'Meeting on the Line', topic: 'greedy', tags: ['math', 'ternary search'], summary: 'Meeting point that minimises the last arrival time.' },
+  '1660D': { title: 'Maximum Product Strikes Back', topic: 'arrays-hashing', tags: ['prefix sums', 'math'], summary: 'Trim both ends for the largest product of values in −2..2.' },
+  '1633D': { title: 'Make Them Equal', topic: 'dynamic-programming', tags: ['knapsack', 'dp'], summary: 'Spend limited moves to reach targets for the most coins.' },
+  '1610C': { title: 'Keshi Is Throwing a Party', topic: 'binary-search', tags: ['binary search', 'greedy'], summary: 'Largest group where everyone tolerates those above and below.' },
+  '1555D': { title: 'Say No to Palindromes', topic: 'arrays-hashing', tags: ['prefix sums', 'strings'], summary: 'Fewest changes making a substring palindrome-free.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
