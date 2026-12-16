@@ -125,6 +125,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1682B': { title: 'AND Sorting', topic: 'arrays-hashing', tags: ['bitmasks', 'permutations'], summary: 'Largest X that still lets swaps with AND equal to X sort the array.' },
   '1673B': { title: 'Perfectly Balanced String', topic: 'sliding-window', tags: ['strings', 'periodicity'], summary: 'Check that every substring keeps letter counts within one of each other.' },
   '1656B': { title: 'Subtract Operation', topic: 'two-pointers', tags: ['math', 'two pointers'], summary: 'Decide if removals and subtractions can leave exactly k.' },
+  '1631B': { title: 'Fun with Even Subarrays', topic: 'greedy', tags: ['greedy', 'doubling'], summary: 'Fewest block copies to make every element equal.' },
+  '1618C': { title: 'Paint the Array', topic: 'arrays-hashing', tags: ['gcd'], summary: 'Pick d so divisible and non-divisible elements alternate.' },
+  '1610B': { title: 'Kalindrome Array', topic: 'two-pointers', tags: ['two pointers', 'palindromes'], summary: 'Delete copies of one value to make a palindrome.' },
+  '1511C': { title: 'Yet Another Card Deck', topic: 'arrays-hashing', tags: ['simulation', 'small alphabet'], summary: 'Move-to-front queries on a deck with only 50 colours.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
