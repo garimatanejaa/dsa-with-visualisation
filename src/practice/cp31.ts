@@ -149,6 +149,11 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1635C': { title: 'Differential Sorting', topic: 'greedy', tags: ['constructive'], summary: 'Use a_y minus a_z writes to sort the array, or show it is impossible.' },
   '1594C': { title: 'Make Them Equal', topic: 'greedy', tags: ['multiples', 'constructive'], summary: 'Fewest choices of x to turn every character into c.' },
   '1582C': { title: 'Grandma Capa Knits a Scarf', topic: 'two-pointers', tags: ['two pointers', 'palindromes'], summary: 'Erase copies of one letter to make a palindrome.' },
+  '1541B': { title: 'Pleasant Pairs', topic: 'arrays-hashing', tags: ['math', 'harmonic sum'], summary: 'Count pairs whose value product equals their index sum.' },
+  '1539C': { title: 'Stable Groups', topic: 'greedy', tags: ['sorting', 'greedy'], summary: 'Add up to k students to merge level groups as much as possible.' },
+  '1536B': { title: 'Prinzessin der Verurteilung', topic: 'arrays-hashing', tags: ['strings', 'brute force'], summary: 'Shortest, then smallest, string that is not a substring.' },
+  '1520D': { title: 'Same Differences', topic: 'arrays-hashing', tags: ['hashing', 'counting'], summary: 'Count pairs with equal value minus index.' },
+  '1514B': { title: 'AND 0, Sum Big', topic: 'greedy', tags: ['bitmasks', 'combinatorics'], summary: 'Count max-sum arrays whose AND is zero.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
