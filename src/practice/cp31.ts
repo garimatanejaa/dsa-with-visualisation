@@ -137,6 +137,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1832C': { title: 'Contrast Value', topic: 'arrays-hashing', tags: ['peaks and valleys'], summary: 'Shortest subsequence keeping the sum of neighbour differences.' },
   '1808B': { title: 'Playing in a Casino', topic: 'sorting', tags: ['sorting', 'contribution'], summary: 'Sum Manhattan distances over all pairs of cards.' },
   '1793C': { title: 'Dora and Search', topic: 'two-pointers', tags: ['two pointers', 'permutations'], summary: 'Find a segment whose ends are neither its minimum nor maximum.' },
+  '1790D': { title: 'Matryoshkas', topic: 'sorting', tags: ['counting', 'sorting'], summary: 'Fewest consecutive-size doll sets that explain the mixed sizes.' },
+  '1742E': { title: 'Scuza', topic: 'binary-search', tags: ['prefix max', 'binary search'], summary: 'How high each leg length can climb, using prefix maximums.' },
+  '1734C': { title: 'Removing Smallest Multiples', topic: 'greedy', tags: ['harmonic series', 'greedy'], summary: 'Cheapest way to remove numbers by paying for their smallest multiple.' },
+  '1729D': { title: 'Friends and the Restaurant', topic: 'two-pointers', tags: ['two pointers', 'sorting'], summary: 'Most pairs of friends whose budgets cover their spending.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
