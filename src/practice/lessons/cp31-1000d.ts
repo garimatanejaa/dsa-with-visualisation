@@ -8,7 +8,7 @@ export const CP31_1000_D: Lesson[] = [
     gist: 'Smallest number with at least 4 divisors where every two divisors differ by at least d.',
     example: 'd = 2 → 15 (divisors 1 3 5 15).',
     intuition:
-      'The smallest numbers with 4 divisors look like p · q for two primes (or p³, but p³ has p and p² too close together relative to size). Divisors are 1, p, q, pq. Gaps: p − 1 ≥ d, q − p ≥ d, and pq − q is then large enough. So take the smallest prime p ≥ 1 + d, then the smallest prime q ≥ p + d. Using primes matters: a composite would add more divisors in between.',
+      'The smallest numbers with 4 divisors look like p · q for two primes (p³ also has 4 divisors, but it always comes out larger). Divisors are 1, p, q, pq. Gaps: p − 1 ≥ d, q − p ≥ d, and pq − q is then large enough. So take the smallest prime p ≥ 1 + d, then the smallest prime q ≥ p + d. Using primes matters: a composite would add more divisors in between.',
     pattern: { name: 'Build from the smallest primes', signals: ['Count or space out divisors', 'Smallest number with a property', 'Small d, so searching primes is cheap'] },
     dryRun: {
       input: 'd = 2',

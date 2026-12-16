@@ -92,6 +92,11 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1447B': { title: 'Numbers Box', topic: 'greedy', tags: ['math', 'parity'], summary: 'Largest grid sum when you can flip signs of neighbouring pairs.' },
   '1438B': { title: 'Valerii Against Everyone', topic: 'arrays-hashing', tags: ['hashing', 'powers of two'], summary: 'Do two disjoint subarrays of powers of two have equal sums?' },
   '1418A': { title: 'Buying Torches', topic: 'greedy', tags: ['math'], summary: 'Fewest trades to get enough sticks and coal for k torches.' },
+  '1411B': { title: 'Fair Numbers', topic: 'arrays-hashing', tags: ['math', 'brute force'], summary: 'Smallest number at least n that every non-zero digit divides.' },
+  '1374C': { title: 'Move Brackets', topic: 'stacks-queues', tags: ['strings', 'greedy'], summary: 'Fewest moves to the ends to make brackets valid.' },
+  '1362A': { title: 'Johnny and Ancient Computer', topic: 'arrays-hashing', tags: ['math', 'bit manipulation'], summary: 'Fewest multiply or divide steps by 2, 4 or 8 to turn a into b.' },
+  '1312B': { title: 'Bogosort', topic: 'sorting', tags: ['constructive'], summary: 'Reorder so that index minus value is different everywhere.' },
+  '1155A': { title: 'Reverse a Substring', topic: 'arrays-hashing', tags: ['strings', 'greedy'], summary: 'One reversal that makes a string smaller, or NO.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
