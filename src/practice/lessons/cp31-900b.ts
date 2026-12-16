@@ -139,7 +139,7 @@ public class Main {
         why: 'Sorting dominates.',
       },
     ],
-    edgeCases: ['n = 1: delete nothing.', 'Equal values always fit together.', 'Sort a long[] or Integer[] to avoid the worst case of int[] quicksort on special inputs.'],
+    edgeCases: ['n = 1: delete nothing.', 'Equal values always fit together.', 'Arrays.sort on a primitive array can be made slow by crafted tests on Codeforces. Shuffle the array first, or sort an Integer[], if you hit a time limit.'],
     related: ['cses-1090', 'cf-1829B', '/t/sorting'],
     viz: 'sort',
   },

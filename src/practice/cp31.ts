@@ -58,6 +58,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1837B': { title: 'Comparison String', topic: 'arrays-hashing', tags: ['strings', 'greedy'], summary: 'Fewest distinct values that fit a string of < and > signs.' },
   '1807D': { title: 'Odd Queries', topic: 'arrays-hashing', tags: ['prefix sums'], summary: 'Is the sum odd after replacing a range with k? Answer many queries.' },
   '1794B': { title: 'Not Dividing', topic: 'greedy', tags: ['constructive', 'math'], summary: 'Add small amounts so no element is divisible by the one before.' },
+  '1726A': { title: 'Mainak and Array', topic: 'arrays-hashing', tags: ['greedy', 'case analysis'], summary: 'One block rotation to maximise last minus first.' },
+  '1696B': { title: 'NIT Destroys the Universe', topic: 'arrays-hashing', tags: ['greedy', 'mex'], summary: 'Fewest mex operations to turn the array into zeros.' },
+  '1679A': { title: 'AvtoBus', topic: 'greedy', tags: ['math', 'greedy'], summary: 'Fewest and most buses of 4 and 6 wheels for n wheels.' },
+  '1666D': { title: 'Deletive Editing', topic: 'two-pointers', tags: ['strings', 'greedy'], summary: 'Delete first copies of called letters to reach a target word.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
