@@ -188,6 +188,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '862B': { title: 'Mahmoud and Ehab and the bipartiteness', topic: 'graphs', tags: ['trees', 'bipartite'], summary: 'Most edges to add to a tree while staying bipartite.' },
   '808B': { title: 'Average Sleep Time', topic: 'sliding-window', tags: ['sliding window'], summary: 'Average total over every k-day window.' },
   '665C': { title: 'Simple Strings', topic: 'greedy', tags: ['strings', 'greedy'], summary: 'Fewest changes so no two neighbours match.' },
+  '1931E': { title: 'Anna and the Valentine\'s Day Gift', topic: 'greedy', tags: ['games', 'greedy', 'sorting'], summary: 'Game of reversing and gluing numbers; count the digits that survive.' },
+  '1904C': { title: 'Array Game', topic: 'binary-search', tags: ['binary search', 'sorting', 'case analysis'], summary: 'Append k differences to make the minimum as small as possible.' },
+  '1878E': { title: 'Iva & Pav', topic: 'binary-search', tags: ['bitmasks', 'sparse table', 'binary search'], summary: 'Largest r whose range AND stays at least k.' },
+  '1837D': { title: 'Bracket Coloring', topic: 'stacks-queues', tags: ['brackets', 'prefix sums', 'greedy'], summary: 'Fewest colours so each colour is a regular or reversed regular sequence.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
