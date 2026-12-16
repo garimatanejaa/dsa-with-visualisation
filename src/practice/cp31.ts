@@ -172,6 +172,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1669H': { title: 'Maximal AND', topic: 'greedy', tags: ['bitmasks', 'greedy'], summary: 'Turn on at most k bits to maximise the AND.' },
   '1612C': { title: 'Chat Ban', topic: 'binary-search', tags: ['binary search', 'math'], summary: 'How many emote messages get posted before a ban.' },
   '1601A': { title: 'Array Elimination', topic: 'greedy', tags: ['bitmasks', 'number theory'], summary: 'Group sizes that can clear the array with AND subtraction.' },
+  '1561C': { title: 'Deep Down Below', topic: 'greedy', tags: ['sorting', 'greedy'], summary: 'Lowest starting power to clear every cave in the best order.' },
+  '1498B': { title: 'Box Fitting', topic: 'greedy', tags: ['bitmasks', 'greedy'], summary: 'Fewest rows to pack power-of-two widths.' },
+  '1470A': { title: 'Strange Birthday Party', topic: 'greedy', tags: ['sorting', 'greedy'], summary: 'Cheapest mix of presents and cash for all friends.' },
+  '1459B': { title: 'Move and Turn', topic: 'recursion-backtracking', tags: ['math'], summary: 'End points of a robot that turns after every step.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
