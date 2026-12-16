@@ -163,6 +163,11 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1927D': { title: 'Find the Different Ones!', topic: 'arrays-hashing', tags: ['precomputation', 'queries'], summary: 'Two positions with different values in each query range.' },
   '1915E': { title: 'Romantic Glasses', topic: 'arrays-hashing', tags: ['prefix sums', 'sorting'], summary: 'A block where odd and even positions hold equal totals.' },
   '1881D': { title: 'Divide and Equalize', topic: 'arrays-hashing', tags: ['number theory', 'sieve'], summary: 'Move divisors between elements to make them all equal.' },
+  '1879C': { title: 'Make it Alternating', topic: 'greedy', tags: ['combinatorics', 'strings'], summary: 'Fewest deletions to alternate a binary string, and how many ways.' },
+  '1857D': { title: 'Strong Vertices', topic: 'graphs', tags: ['math', 'graphs'], summary: 'Vertices that reach every other vertex under an inequality rule.' },
+  '1794C': { title: 'Scoring Subsequences', topic: 'binary-search', tags: ['greedy', 'binary search'], summary: 'Longest best-scoring subsequence for every prefix.' },
+  '1775B': { title: 'Gardener and the Array', topic: 'arrays-hashing', tags: ['bitmasks', 'counting'], summary: 'Two different subsequences with the same OR.' },
+  '1703F': { title: 'Yet Another Problem About Pairs Satisfying an Inequality', topic: 'arrays-hashing', tags: ['prefix sums'], summary: 'Count pairs with a_i < i < a_j < j.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
