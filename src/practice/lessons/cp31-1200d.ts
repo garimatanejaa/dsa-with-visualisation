@@ -153,7 +153,7 @@ public class Main {
       input: 'a = 0 1 0 1 1 1 0 0 1, s = 3',
       steps: [
         { note: 'Total is 5, which is at least 3.', state: 'possible' },
-        { note: 'Longest window with sum ≤ 3 is 1 1 0 0 1 plus the 0 before it.', state: 'length 6' },
+        { note: 'Longest window with sum ≤ 3 is 0 1 1 1 0 0 (positions 3 to 8).', state: 'length 6' },
         { note: 'Removals.', state: '9 − 6 = 3' },
       ],
     },
