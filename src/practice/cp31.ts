@@ -205,6 +205,11 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1513B': { title: 'AND Sequences', topic: 'arrays-hashing', tags: ['bitmasks', 'combinatorics'], summary: 'Count orderings where every split has equal AND on both sides.' },
   '1475C': { title: 'Ball in Berland', topic: 'arrays-hashing', tags: ['combinatorics', 'counting'], summary: 'Count pairs of dance couples with no shared person.' },
   '1374D': { title: 'Zero Remainder Array', topic: 'arrays-hashing', tags: ['math', 'hashing', 'greedy'], summary: 'Fewest moves of a rising counter to make every element divisible by k.' },
+  '1362C': { title: 'Johnny and Another Rating Drop', topic: 'arrays-hashing', tags: ['bitmasks', 'math'], summary: 'Total flipped bits when counting from 0 to n.' },
+  '1350B': { title: 'Orac and Models', topic: 'dynamic-programming', tags: ['dp', 'number theory'], summary: 'Longest chain of indices where each divides the next and sizes increase.' },
+  '1215B': { title: 'The Number of Products', topic: 'arrays-hashing', tags: ['prefix sums', 'counting'], summary: 'Count segments with negative and with positive product.' },
+  '1195C': { title: 'Basketball Exercise', topic: 'dynamic-programming', tags: ['dp'], summary: 'Pick students alternating between two rows to maximise total height.' },
+  '1183D': { title: 'Candy Box (easy version)', topic: 'greedy', tags: ['greedy', 'sorting'], summary: 'Largest gift where every type appears a distinct number of times.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
