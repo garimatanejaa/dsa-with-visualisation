@@ -227,6 +227,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1404A': { title: 'Balanced Bitstring', topic: 'sliding-window', tags: ['strings', 'periodicity'], summary: 'Fill wildcards so every k-window has equal zeros and ones.' },
   '1338A': { title: 'Powered Addition', topic: 'greedy', tags: ['bitmasks', 'greedy'], summary: 'Fewest power-of-two seconds to sort the array.' },
   '1325C': { title: 'Ehab and Path-etic MEXs', topic: 'trees', tags: ['trees', 'constructive'], summary: 'Label tree edges to minimise the largest path MEX.' },
+  '1323B': { title: 'Count Subrectangles', topic: 'arrays-hashing', tags: ['math', 'divisors'], summary: 'Count all-ones rectangles of area k in an outer-product grid.' },
+  '1201B': { title: 'Zero Array', topic: 'greedy', tags: ['math', 'greedy'], summary: 'Decide if pairwise decrements can zero the whole array.' },
+  '1139C': { title: 'Edgy Trees', topic: 'graphs', tags: ['dsu', 'combinatorics'], summary: 'Count vertex sequences whose walk uses a black edge.' },
+  '1133D': { title: 'Zero Quantity Maximization', topic: 'arrays-hashing', tags: ['hashing', 'math'], summary: 'Choose d to zero as many d·a + b as possible.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
