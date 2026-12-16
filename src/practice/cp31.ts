@@ -223,6 +223,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1486B': { title: 'Eastern Exhibition', topic: 'sorting', tags: ['sorting', 'median'], summary: 'Count points that minimise total Manhattan distance.' },
   '1466D': { title: '13th Labour of Heracles', topic: 'trees', tags: ['trees', 'greedy', 'sorting'], summary: 'Best edge colouring value of a tree for every k.' },
   '1418C': { title: 'Mortal Kombat Tower', topic: 'dynamic-programming', tags: ['dp', 'greedy'], summary: 'Fewest skip points when two players alternate killing bosses.' },
+  '1416A': { title: 'k-Amazing Numbers', topic: 'sliding-window', tags: ['arrays', 'prefix minimum'], summary: 'Smallest value present in every window of each length.' },
+  '1404A': { title: 'Balanced Bitstring', topic: 'sliding-window', tags: ['strings', 'periodicity'], summary: 'Fill wildcards so every k-window has equal zeros and ones.' },
+  '1338A': { title: 'Powered Addition', topic: 'greedy', tags: ['bitmasks', 'greedy'], summary: 'Fewest power-of-two seconds to sort the array.' },
+  '1325C': { title: 'Ehab and Path-etic MEXs', topic: 'trees', tags: ['trees', 'constructive'], summary: 'Label tree edges to minimise the largest path MEX.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
