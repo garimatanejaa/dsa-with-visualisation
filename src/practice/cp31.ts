@@ -266,6 +266,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1498C': { title: 'Planar Reflections', topic: 'dynamic-programming', tags: ['dp', 'counting'], summary: 'Count particles made as a decaying particle crosses planes.' },
   '1336A': { title: 'Linova and Kingdom', topic: 'trees', tags: ['trees', 'greedy', 'sorting'], summary: 'Pick k cities to maximise tourism cities on their root paths.' },
   '1305C': { title: 'Kuroni and Impossible Calculation', topic: 'arrays-hashing', tags: ['math', 'pigeonhole'], summary: 'Product of pairwise differences modulo a small m.' },
+  '2050F': { title: 'Maximum modulo equality', topic: 'arrays-hashing', tags: ['gcd', 'sparse table'], summary: 'Largest m giving one remainder across a range.' },
+  '2041D': { title: 'Drunken Maze', topic: 'graphs', tags: ['bfs', 'state'], summary: 'Grid shortest path with at most three steps in a row one way.' },
+  '2018C': { title: 'Tree Pruning', topic: 'trees', tags: ['trees', 'prefix sums'], summary: 'Fewest leaf deletions until all leaves share a depth.' },
+  '2006A': { title: 'Iris and Game on the Tree', topic: 'greedy', tags: ['games', 'trees'], summary: 'Two players fill unknown bits; count leaves differing from the root.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
