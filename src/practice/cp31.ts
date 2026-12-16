@@ -197,6 +197,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1759D': { title: 'Make It Round', topic: 'greedy', tags: ['math', 'number theory', 'greedy'], summary: 'Pick a multiplier up to m to get the most trailing zeros.' },
   '1701C': { title: 'Schedule Management', topic: 'binary-search', tags: ['binary search', 'greedy'], summary: 'Earliest time all tasks finish when skilled workers take 1 hour and others 2.' },
   '1714E': { title: 'Add Modulo 10', topic: 'arrays-hashing', tags: ['math', 'number theory'], summary: 'Can repeated x + (x mod 10) make every element equal?' },
+  '1692G': { title: '2^Sort', topic: 'sliding-window', tags: ['sliding window', 'math'], summary: 'Count windows whose doubling-weighted values strictly increase.' },
+  '1648A': { title: 'Weird Sum', topic: 'arrays-hashing', tags: ['math', 'prefix sums', 'sorting'], summary: 'Sum Manhattan distances between same-coloured cells.' },
+  '1634B': { title: 'Fortune Telling', topic: 'greedy', tags: ['math', 'parity', 'bitmasks'], summary: 'Decide who can reach y using + or XOR at each step.' },
+  '1520E': { title: 'Arranging The Sheep', topic: 'greedy', tags: ['greedy', 'median'], summary: 'Fewest moves to gather all sheep into one block.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
