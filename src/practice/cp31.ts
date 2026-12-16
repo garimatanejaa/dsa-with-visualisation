@@ -214,6 +214,11 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1143C': { title: 'Queen', topic: 'trees', tags: ['trees'], summary: 'Order of vertex deletions in a tree with respect flags.' },
   '1110B': { title: 'Tape', topic: 'greedy', tags: ['greedy', 'sorting'], summary: 'Least tape to cover broken segments with at most k pieces.' },
   '414B': { title: 'Mashmokh and ACM', topic: 'dynamic-programming', tags: ['dp', 'number theory'], summary: 'Count length-k sequences where each term divides the next.' },
+  '1915F': { title: 'Greetings', topic: 'sorting', tags: ['sorting', 'fenwick tree'], summary: 'Count pairs of walkers who meet, which are nested trips.' },
+  '1872E': { title: 'Data Structures Fan', topic: 'arrays-hashing', tags: ['prefix XOR', 'bitmasks'], summary: 'Range flips and group XOR queries in O(1) each.' },
+  '1795C': { title: 'Tea Tasting', topic: 'binary-search', tags: ['prefix sums', 'binary search', 'difference array'], summary: 'How much each taster drinks as they walk back along the teas.' },
+  '1673C': { title: 'Palindrome Basis', topic: 'dynamic-programming', tags: ['dp', 'coin change'], summary: 'Count unordered sums of palindromes equal to n.' },
+  '1659C': { title: 'Line Empire', topic: 'greedy', tags: ['greedy', 'prefix sums'], summary: 'Cheapest way to conquer kingdoms on a line while moving the capital.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
