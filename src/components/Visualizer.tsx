@@ -182,7 +182,7 @@ export function Visualizer({ def }: { def: VizDef }) {
             </div>
           </div>
           <div className="viz-code-col">
-            <CodeBlock code={code} active={f.line} title="Java · current line highlighted" compact />
+            <CodeBlock code={code} active={f.line} title={`${def.lang ?? 'Java'} · current line highlighted`} lang={def.lang} compact />
           </div>
         </div>
       )}

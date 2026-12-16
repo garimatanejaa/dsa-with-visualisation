@@ -77,6 +77,18 @@ export function Home() {
         </div>
       </section>
 
+      <section className="block">
+        <div className="card cross-link">
+          <div>
+            <h4>Preparing for AI or RL engineer interviews too?</h4>
+            <p>Transformers, RAG, agents, PPO and sim-to-real, with visualisers and a mock-interview question bank.</p>
+          </div>
+          <Link className="btn" to="/ai">
+            Open AI &amp; RL
+          </Link>
+        </div>
+      </section>
+
       <section className="how">
         <div>
           <b>1 · Concept</b>

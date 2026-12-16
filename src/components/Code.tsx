@@ -8,23 +8,34 @@ const KW = new Set(
   ).split(' '),
 );
 
+const KW_PY = new Set(
+  (
+    'def return if elif else for while in not and or is None True False import from as class with lambda yield ' +
+    'pass break continue try except finally raise global nonlocal assert del'
+  ).split(' '),
+);
+
+const TOKEN_PY = /(#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b\d+(?:\.\d+)?(?:e-?\d+)?\b)|(\b[A-Za-z_]\w*\b)|(\s+)|([^\s\w])/g;
+
 const TOKEN =
   /(\/\/.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b\d+(?:\.\d+)?[LlFfDd]?\b)|(\b[A-Za-z_]\w*\b)|(\s+)|([^\s\w])/g;
 
-function highlightLine(line: string): ReactNode[] {
+function highlightLine(line: string, py = false): ReactNode[] {
   const out: ReactNode[] = [];
   let m: RegExpExecArray | null;
   let k = 0;
-  TOKEN.lastIndex = 0;
-  while ((m = TOKEN.exec(line))) {
+  const re = py ? TOKEN_PY : TOKEN;
+  const kw = py ? KW_PY : KW;
+  re.lastIndex = 0;
+  while ((m = re.exec(line))) {
     const [t, com, str, num, id] = m;
     if (com) out.push(<span key={k++} className="tk-com">{t}</span>);
     else if (str) out.push(<span key={k++} className="tk-str">{t}</span>);
     else if (num) out.push(<span key={k++} className="tk-num">{t}</span>);
     else if (id) {
-      if (KW.has(t)) out.push(<span key={k++} className="tk-kw">{t}</span>);
+      if (kw.has(t)) out.push(<span key={k++} className="tk-kw">{t}</span>);
       else if (/^[A-Z]/.test(t)) out.push(<span key={k++} className="tk-ty">{t}</span>);
-      else if (line[TOKEN.lastIndex] === '(') out.push(<span key={k++} className="tk-fn">{t}</span>);
+      else if (line[re.lastIndex] === '(') out.push(<span key={k++} className="tk-fn">{t}</span>);
       else out.push(t);
     } else out.push(t);
   }
@@ -36,11 +47,13 @@ export function CodeBlock({
   active,
   title,
   compact,
+  lang = 'Java',
 }: {
   code: string;
   active?: number;
   title?: string;
   compact?: boolean;
+  lang?: 'Java' | 'Python';
 }) {
   const lines = code.split('\n');
   const box = useRef<HTMLDivElement>(null);
@@ -72,7 +85,7 @@ export function CodeBlock({
   return (
     <div className={`code ${compact ? 'code-compact' : ''}`}>
       <div className="code-bar">
-        <span className="code-title">{title ?? 'Java'}</span>
+        <span className="code-title">{title ?? lang}</span>
         <button className="ghost-btn" onClick={copy} aria-label="Copy code">
           {copied ? 'Copied' : 'Copy'}
         </button>
@@ -82,7 +95,7 @@ export function CodeBlock({
           {lines.map((ln, i) => (
             <div key={i} data-line={i + 1} className={`code-line ${active === i + 1 ? 'is-active' : ''}`}>
               <span className="ln">{i + 1}</span>
-              <span className="lc">{highlightLine(ln)}</span>
+              <span className="lc">{highlightLine(ln, lang === 'Python')}</span>
             </div>
           ))}
         </pre>

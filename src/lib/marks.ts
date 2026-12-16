@@ -1,5 +1,5 @@
 /**
- * Java snippets for visualisers carry `//#name` markers at line ends.
+ * Snippets for visualisers carry `//#name` (Java) or `#@name` (Python) markers at line ends.
  * marked() strips the markers and returns a name -> 1-based line map,
  * so frame generators can point at lines by name.
  */
@@ -7,7 +7,7 @@ export function marked(src: string) {
   const lines = src.replace(/^\n/, '').replace(/\s+$/, '').split('\n');
   const L: Record<string, number> = {};
   const out = lines.map((ln, i) => {
-    const m = ln.match(/\s*\/\/#(\w+)\s*$/);
+    const m = ln.match(/\s*(?:\/\/#|#@)(\w+)\s*$/);
     if (m && m.index !== undefined) {
       L[m[1]] = i + 1;
       return ln.slice(0, m.index).replace(/\s+$/, '');

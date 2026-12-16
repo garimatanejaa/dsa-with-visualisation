@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { TOPICS, problemKey } from '../content';
+import { AI_TOPICS, qaKey } from '../ai';
 import { useDone } from '../lib/progress';
 import { useTheme } from '../lib/theme';
 
@@ -9,6 +10,7 @@ export function Layout() {
   const { theme, toggle } = useTheme();
   const loc = useLocation();
   const done = useDone();
+  const inAi = loc.pathname.startsWith('/ai');
 
   useEffect(() => {
     setOpen(false);
@@ -43,6 +45,7 @@ export function Layout() {
               Topics
             </NavLink>
             <NavLink to="/practice">Practice</NavLink>
+            <NavLink to="/ai">AI &amp; RL</NavLink>
             <NavLink to="/cheatsheet">Cheat sheet</NavLink>
           </nav>
           <button className="icon-btn" onClick={toggle} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
@@ -60,6 +63,37 @@ export function Layout() {
       <div className="body">
         <aside className={`side ${open ? 'open' : ''}`} aria-label="Topics">
           <div className="side-in">
+            {inAi ? (
+              <>
+            <div className="side-group">AI and RL</div>
+            <NavLink to="/ai" end className="side-link">
+              <span className="side-num">◆</span>
+              <span className="side-title">Overview and paths</span>
+            </NavLink>
+            <NavLink to="/ai/questions" className="side-link">
+              <span className="side-num">?</span>
+              <span className="side-title">Question bank</span>
+            </NavLink>
+            {AI_TOPICS.map((t) => {
+              const d = t.qa.filter((_, i) => done.has(qaKey(t.slug, i))).length;
+              return (
+                <NavLink key={t.slug} to={`/ai/${t.slug}`} className="side-link" style={{ ['--h' as string]: t.hue }}>
+                  <span className="side-num">{t.mono}</span>
+                  <span className="side-title">{t.title}</span>
+                  <span className={`side-count ${d === t.qa.length ? 'full' : ''}`}>
+                    {d}/{t.qa.length}
+                  </span>
+                </NavLink>
+              );
+            })}
+            <div className="side-group">DSA</div>
+            <NavLink to="/" className="side-link">
+              <span className="side-num">{'{}'}</span>
+              <span className="side-title">DSA roadmap</span>
+            </NavLink>
+              </>
+            ) : (
+              <>
             <div className="side-group">Roadmap</div>
             {TOPICS.map((t, idx) => {
               const d = t.problems.filter((p) => done.has(problemKey(t, p.id))).length;
@@ -73,6 +107,8 @@ export function Layout() {
                 </NavLink>
               );
             })}
+              </>
+            )}
             <div className="side-group">Practice</div>
             <NavLink to="/practice" className="side-link">
               <span className="side-num">▦</span>

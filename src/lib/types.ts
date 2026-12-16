@@ -70,6 +70,8 @@ export interface VizDef {
   };
   variants?: { key: string; label: string; code: string }[];
   code?: string;
+  /** Language of the code panel. Defaults to Java. */
+  lang?: 'Java' | 'Python';
   generate: (input: string, variant: string) => VizResult;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   Render: (p: { f: any; ctx: any }) => ReactElement;

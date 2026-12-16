@@ -1,0 +1,257 @@
+import type { AiTopic } from './types';
+
+export const RL: AiTopic[] = [
+  {
+    slug: 'rl-foundations',
+    title: 'RL foundations: MDPs and exploration',
+    mono: 'MDP',
+    hue: 100,
+    track: 'rl',
+    short: 'Agents, rewards, returns, discounting, value functions, Bellman equations and the exploration problem.',
+    why: 'Every RL interview starts by checking that you can set up a problem as an MDP and reason about values and exploration. The rest builds on this vocabulary.',
+    viz: 'bandit',
+    ideas: [
+      {
+        h: 'The agent–environment loop',
+        body: 'At each step the agent sees a state s, picks an action a, and the environment returns a reward r and the next state s′. The goal is a policy π(a | s) that maximises the total reward collected over time, not just the next reward.',
+      },
+      {
+        h: 'Markov decision processes',
+        body: 'An MDP is (S, A, P, R, γ): states, actions, transition probabilities P(s′ | s, a), rewards and a discount factor. Markov means the next state depends only on the current state and action, so the state must contain everything relevant.',
+        points: ['If the agent sees only part of the state (a camera image, noisy sensors), it is a POMDP. Stacking past frames or using a recurrent network is the usual fix.', 'Episodic tasks end (a game, a pick-and-place attempt); continuing tasks go on forever.'],
+      },
+      {
+        h: 'Returns and discounting',
+        body: 'The return G is the sum of future rewards, each multiplied by γᵏ. γ below 1 keeps infinite sums finite and makes the agent prefer sooner rewards. γ = 0.99 roughly means the agent cares about the next 100 steps.',
+      },
+      {
+        h: 'Value functions',
+        body: 'V^π(s) is the expected return from s if you follow π. Q^π(s, a) is the expected return if you take a first and then follow π. The advantage A(s, a) = Q(s, a) − V(s) says how much better a is than the policy’s average action, and it is central to policy-gradient methods.',
+      },
+      {
+        h: 'Bellman equations',
+        body: 'A value equals the immediate reward plus the discounted value of where you land. This recursion is what dynamic programming, TD learning and Q-learning all use. The optimal version takes a max over actions.',
+      },
+      {
+        h: 'Exploration vs exploitation',
+        body: 'An agent must try actions it is unsure about to learn, but also use what it knows to earn reward. The bandit visualiser shows the two classic strategies.',
+        points: ['ε-greedy: act randomly with probability ε, otherwise greedily. Simple; ε is often decayed.', 'UCB: add a bonus that shrinks as an action is tried more (optimism under uncertainty).', 'Thompson sampling: sample a plausible model from your beliefs and act greedily on it.', 'In deep RL: entropy bonuses, noise on actions, and curiosity or count-based bonuses for sparse rewards.'],
+      },
+    ],
+    formulas: [
+      { name: 'Return', expr: 'Gₜ = rₜ₊₁ + γ rₜ₊₂ + γ² rₜ₊₃ + … = Σₖ γᵏ rₜ₊ₖ₊₁' },
+      { name: 'Bellman expectation', expr: 'V^π(s) = Σₐ π(a|s) Σₛ′ P(s′|s,a) [r + γ V^π(s′)]' },
+      { name: 'Bellman optimality', expr: 'Q*(s,a) = E[r + γ maxₐ′ Q*(s′, a′)]' },
+      { name: 'Advantage', expr: 'A^π(s,a) = Q^π(s,a) − V^π(s)' },
+      { name: 'UCB1', expr: 'aₜ = argmaxₐ [Q(a) + √(2 ln t / N(a))]' },
+    ],
+    pitfalls: [
+      'Leaving information out of the state (velocity, the goal), which breaks the Markov assumption.',
+      'Reward shaping that changes which policy is optimal, so the agent learns the shaping instead of the task.',
+      'Treating γ as a minor knob; it sets the agent’s planning horizon.',
+    ],
+    qa: [
+      { kind: 'core', q: 'What is an MDP, and what does “Markov” mean?', a: 'An MDP describes a decision problem with states, actions, transition probabilities, rewards and a discount factor. The Markov property says the future depends only on the current state and action, not on how you got there. In practice it means the state must include everything that matters for what happens next; when it does not, you have a partially observable problem and need memory or stacked observations.' },
+      { kind: 'core', q: 'What is the difference between V(s) and Q(s, a)?', a: 'V(s) is the expected return starting from state s and following the policy. Q(s, a) is the expected return if you first take action a in s and then follow the policy. V is the policy-weighted average of Q over actions. Q is what you need to act without a model of the environment: just pick the action with the highest Q.' },
+      { kind: 'core', q: 'Why do we discount rewards?', a: 'Discounting keeps the return finite in continuing tasks, expresses a preference for sooner rewards, and reflects uncertainty about the far future. It also reduces variance in learning, because distant, noisy rewards count less. The value of γ sets an effective horizon of about 1/(1 − γ) steps, so it should match how far ahead the task requires planning.' },
+      { kind: 'core', q: 'Explain the exploration–exploitation trade-off.', a: 'To find the best actions the agent must try actions whose value it is unsure of, which costs reward in the short term. To collect reward it should take the best known action, which risks never discovering something better. Strategies include ε-greedy, optimistic initial values, UCB bonuses, Thompson sampling and, in deep RL, entropy regularisation or intrinsic curiosity rewards.' },
+      { kind: 'deep', q: 'What is the advantage function and why is it useful?', a: 'The advantage A(s, a) = Q(s, a) − V(s) measures how much better an action is than the policy’s average action in that state. In policy gradients, using the advantage instead of the raw return subtracts a baseline that does not change the expected gradient but greatly reduces its variance. Positive advantage pushes the action’s probability up, negative pushes it down.' },
+      { kind: 'deep', q: 'Model-based vs model-free RL?', a: 'Model-free methods learn a value function or policy directly from experience without learning how the environment works; they are simpler and asymptotically strong but sample-hungry. Model-based methods learn or are given a dynamics model and use it to plan or generate imagined experience, which can be far more sample-efficient, important for real robots, but errors in the model compound over long rollouts. Methods like Dyna, MBPO, Dreamer and MPC sit along this spectrum.' },
+      { kind: 'design', q: 'How would you design a reward for a robot arm picking up objects?', a: 'Start with the true objective: a sparse reward for a successful, stable grasp and lift. Because sparse rewards are hard to learn from, add carefully chosen shaping terms such as reduced distance from gripper to object, contact, and object height, keeping them small and checking they do not create shortcuts like nudging the object instead of grasping it. Add penalties for collisions, joint limits and jerky actions. Watch rollouts regularly for reward hacking, and consider demonstrations or a curriculum instead of heavy shaping.' },
+    ],
+    reading: [
+      { label: 'Sutton & Barto, Reinforcement Learning: An Introduction (free book)', url: 'http://incompleteideas.net/book/the-book-2nd.html' },
+      { label: 'OpenAI Spinning Up: key concepts in RL', url: 'https://spinningup.openai.com/en/latest/spinningup/rl_intro.html' },
+      { label: 'David Silver’s RL course', url: 'https://www.davidsilver.uk/teaching/' },
+    ],
+  },
+  {
+    slug: 'value-methods',
+    title: 'Value-based RL: DP, TD and DQN',
+    mono: 'Q',
+    hue: 60,
+    track: 'rl',
+    short: 'Value iteration, Monte Carlo vs TD learning, SARSA vs Q-learning, and how DQN made Q-learning work with deep networks.',
+    why: 'The classic follow-ups are “SARSA vs Q-learning”, “why does DQN need a target network?” and “what is the deadly triad?”. They test whether you understand why deep RL is unstable.',
+    viz: 'gridworld',
+    ideas: [
+      {
+        h: 'Dynamic programming when you know the rules',
+        body: 'If the transition and reward functions are known, you can compute values by repeatedly applying the Bellman equation over all states. The visualiser shows value spreading out from the goal sweep by sweep.',
+        points: ['Policy iteration: evaluate the current policy fully, then make it greedy; repeat.', 'Value iteration: apply the Bellman optimality update directly; read off the greedy policy at the end.'],
+      },
+      {
+        h: 'Monte Carlo vs temporal-difference learning',
+        body: 'Without a model you learn from sampled experience.',
+        points: ['Monte Carlo waits until the episode ends and moves V(s) towards the actual return. Unbiased but high variance.', 'TD(0) updates after one step towards r + γV(s′), using its own current estimate (bootstrapping). Biased but lower variance, and works online.', 'n-step returns and TD(λ) blend the two.'],
+      },
+      {
+        h: 'SARSA vs Q-learning',
+        body: 'Both update Q(s, a) towards a one-step target. SARSA uses the action the policy actually takes next (on-policy). Q-learning uses the best next action, max Q(s′, ·) (off-policy), so it learns the greedy policy while behaving exploratorily.',
+        points: ['On a cliff-walking task, SARSA learns a safer path because it accounts for its own exploration; Q-learning learns the optimal edge path but falls off more during training.'],
+      },
+      {
+        h: 'DQN: Q-learning with neural networks',
+        body: 'DQN approximates Q with a network and made learning stable with two tricks.',
+        points: ['Experience replay: store transitions and train on random mini-batches, which breaks correlations and reuses data.', 'Target network: compute targets with a slowly updated copy of the network so the target does not chase itself.', 'Improvements: Double DQN (reduces overestimation), dueling networks (separate V and advantage), prioritised replay, n-step returns, distributional RL. Rainbow combines them.'],
+      },
+      {
+        h: 'Why value-based deep RL can diverge',
+        body: 'Function approximation, bootstrapping and off-policy data together form the “deadly triad”. Any two are usually fine; all three can make values grow without bound. Target networks, replay, clipping and conservative updates are ways of living with it.',
+      },
+    ],
+    formulas: [
+      { name: 'TD(0)', expr: 'V(s) ← V(s) + α [r + γ V(s′) − V(s)]', note: 'The bracket is the TD error δ.' },
+      { name: 'SARSA', expr: 'Q(s,a) ← Q(s,a) + α [r + γ Q(s′,a′) − Q(s,a)]' },
+      { name: 'Q-learning', expr: 'Q(s,a) ← Q(s,a) + α [r + γ maxₐ′ Q(s′,a′) − Q(s,a)]' },
+      { name: 'DQN loss', expr: 'L = (r + γ maxₐ′ Q_target(s′,a′) − Q(s,a))²' },
+      { name: 'Double DQN target', expr: 'y = r + γ Q_target(s′, argmaxₐ′ Q_online(s′,a′))' },
+    ],
+    pitfalls: [
+      'Bootstrapping from terminal states; the target at a terminal state is just r.',
+      'Not distinguishing time-limit truncation from true termination, which biases values.',
+      'Using DQN for continuous actions; the max over actions has no simple form, so use actor-critic methods.',
+    ],
+    qa: [
+      { kind: 'core', q: 'SARSA vs Q-learning: what is the difference?', a: 'Both learn Q-values from one-step targets. SARSA uses the next action actually chosen by its behaviour policy, so it is on-policy and learns the value of the policy including its exploration. Q-learning uses the maximum Q-value at the next state, so it is off-policy and learns the optimal greedy policy regardless of how it explores. SARSA tends to be more cautious during training; Q-learning can reuse data from any policy.' },
+      { kind: 'core', q: 'Monte Carlo vs TD learning?', a: 'Monte Carlo methods wait for the full return of an episode and use it as the target: unbiased, but noisy and only usable after episodes end. TD methods update after each step towards the reward plus the discounted current estimate of the next state: biased because they bootstrap from estimates, but lower variance and able to learn online and in continuing tasks. n-step returns and TD(λ) trade between the two.' },
+      { kind: 'core', q: 'Why does DQN need experience replay and a target network?', a: 'Consecutive transitions are highly correlated, and training a network on them breaks the i.i.d. assumption of SGD and causes forgetting; replaying random past transitions decorrelates updates and reuses data. The target in Q-learning depends on the same network being trained, so every update moves the target too, which can oscillate or diverge; a target network updated slowly or periodically holds the target steady.' },
+      { kind: 'deep', q: 'Why does Q-learning overestimate values, and how does Double DQN help?', a: 'The target uses max over noisy Q estimates, and the max of noisy values is biased upwards, so errors feed into themselves. Double DQN separates choosing the action from evaluating it: the online network picks argmax a′, and the target network gives that action’s value. This removes most of the upward bias and gives more stable learning.' },
+      { kind: 'deep', q: 'What is the deadly triad?', a: 'It is the combination of function approximation, bootstrapping and off-policy learning. With all three, value estimates can diverge even in simple problems, because updates on one state change values elsewhere and the off-policy data distribution does not correct the errors. Deep Q-learning has all three, which is why it relies on target networks, replay, careful learning rates and sometimes conservative or clipped updates.' },
+      { kind: 'design', q: 'You have a fixed log of robot interactions and cannot collect more. Can you use DQN?', a: 'Plain DQN or other off-policy methods tend to fail in this offline setting, because the max in the target picks actions the data never tried, whose values are wildly overestimated and never corrected. Use offline-RL methods instead: Conservative Q-Learning penalises Q-values of unseen actions, Implicit Q-Learning avoids querying unseen actions, or start with behaviour cloning on the good trajectories. Evaluate carefully with held-out data and, if possible, a small real-world test.' },
+    ],
+    reading: [
+      { label: 'Playing Atari with Deep Reinforcement Learning (DQN)', url: 'https://arxiv.org/abs/1312.5602' },
+      { label: 'Deep RL with Double Q-learning', url: 'https://arxiv.org/abs/1509.06461' },
+      { label: 'Rainbow: Combining Improvements in Deep RL', url: 'https://arxiv.org/abs/1710.02298' },
+      { label: 'Sutton & Barto, chapters 4–6 (DP, MC, TD)', url: 'http://incompleteideas.net/book/the-book-2nd.html' },
+    ],
+  },
+  {
+    slug: 'policy-methods',
+    title: 'Policy gradients, actor-critic and PPO',
+    mono: 'π',
+    hue: 10,
+    track: 'rl',
+    short: 'REINFORCE, baselines, actor-critic, GAE, TRPO, PPO and SAC: the methods behind robot learning and RLHF.',
+    why: 'PPO is the workhorse of robotics RL and RLHF, and SAC is a standard for continuous control. Expect to derive the policy gradient intuitively and explain PPO’s clipping.',
+    viz: 'ppo-clip',
+    ideas: [
+      {
+        h: 'Optimise the policy directly',
+        body: 'Parameterise the policy πθ(a | s), for example a network that outputs action probabilities or the mean and standard deviation of a Gaussian, and move θ to increase expected return. This handles continuous actions and stochastic policies naturally.',
+      },
+      {
+        h: 'The policy-gradient theorem and REINFORCE',
+        body: 'The gradient of expected return is the expected value of ∇log π(a|s) times how good the action turned out. In words: make actions that led to good outcomes more likely. REINFORCE uses the full Monte Carlo return, which is unbiased but very noisy.',
+        points: ['Subtracting a baseline b(s), usually V(s), leaves the gradient unbiased and cuts variance.', 'Using the advantage A(s, a) as the weight gives actor-critic methods.'],
+      },
+      {
+        h: 'Actor-critic and GAE',
+        body: 'The actor is the policy; the critic learns V(s) to estimate advantages. Generalised Advantage Estimation mixes TD errors over many steps with a parameter λ: λ = 0 is low variance but biased, λ = 1 is the Monte Carlo advantage. λ ≈ 0.95 is a common default.',
+      },
+      {
+        h: 'Trust regions: TRPO and PPO',
+        body: 'Policy-gradient steps that are too big can wreck the policy, and the data you collected then no longer matches it. TRPO limits each update with a KL constraint. PPO gets most of the benefit with a simple trick: clip the probability ratio so the objective stops rewarding changes beyond 1 ± ε. The visualiser shows the clipped objective.',
+        points: ['PPO collects a batch with the current policy, then runs several epochs of mini-batch updates on it.', 'Typical extras: value loss, entropy bonus, advantage normalisation, gradient clipping, many parallel environments.'],
+      },
+      {
+        h: 'Off-policy actor-critic: DDPG, TD3, SAC',
+        body: 'For continuous control with costly samples, off-policy methods reuse a replay buffer.',
+        points: ['DDPG learns a deterministic policy with a Q-critic.', 'TD3 fixes DDPG’s overestimation with twin critics, delayed policy updates and target smoothing.', 'SAC maximises reward plus policy entropy, which gives robust exploration and stable training. A strong default for real-robot learning.'],
+      },
+    ],
+    formulas: [
+      { name: 'Policy gradient', expr: '∇θ J = E[∇θ log πθ(a|s) · Aᵗ]' },
+      { name: 'TD error', expr: 'δₜ = rₜ + γ V(sₜ₊₁) − V(sₜ)' },
+      { name: 'GAE', expr: 'Âₜ = Σₗ (γλ)ˡ δₜ₊ₗ' },
+      { name: 'PPO clipped objective', expr: 'L = E[min(rₜ(θ) Âₜ, clip(rₜ(θ), 1−ε, 1+ε) Âₜ)],   rₜ = πθ(aₜ|sₜ) / π_old(aₜ|sₜ)' },
+      { name: 'SAC objective', expr: 'J = E[Σ r + α H(π(·|s))]' },
+    ],
+    pitfalls: [
+      'Running too many PPO epochs on one batch, so the policy moves far outside the clip region anyway.',
+      'Not normalising observations, rewards or advantages, which makes PPO very sensitive to scale.',
+      'Forgetting to squash Gaussian actions (tanh) and correct the log-probability in SAC.',
+      'Comparing algorithms with different numbers of environment steps or tuning effort.',
+    ],
+    qa: [
+      { kind: 'core', q: 'Derive or explain the policy-gradient theorem intuitively.', a: 'Expected return is a sum over trajectories of probability times return. Taking the gradient and using ∇p = p ∇log p turns it into an expectation we can sample: the average of ∇log πθ(a|s) times the return. The environment dynamics drop out because they do not depend on θ. Intuitively, increase the log-probability of each action in proportion to how good the outcome was, and decrease it for bad outcomes.' },
+      { kind: 'core', q: 'Why subtract a baseline in policy gradients?', a: 'Without a baseline every action in a good episode gets pushed up, even the bad ones, so the gradient is very noisy. Subtracting a baseline b(s) that does not depend on the action keeps the expected gradient the same, since E[∇log π · b] = 0, but centres the signal so only better-than-expected actions are reinforced. Using the state value V(s) as the baseline gives the advantage.' },
+      { kind: 'core', q: 'Explain PPO and why it clips.', a: 'PPO is an actor-critic method that reuses each batch of on-policy data for several gradient epochs. Reusing data is risky because the policy drifts from the one that collected it. PPO computes the probability ratio between new and old policies and takes the minimum of the plain objective and a version with the ratio clipped to [1 − ε, 1 + ε]. Once an action’s probability has moved enough in the helpful direction, the gradient becomes zero, which keeps updates in a trust region without TRPO’s second-order maths.' },
+      { kind: 'core', q: 'On-policy vs off-policy: give examples and trade-offs.', a: 'On-policy methods such as REINFORCE, A2C and PPO learn only from data generated by the current policy, so old data is thrown away; they are stable and simple, and work well with fast simulators and many parallel environments. Off-policy methods such as DQN, DDPG, TD3 and SAC learn from a replay buffer of past data, which is far more sample-efficient, important on real robots, but they are more prone to instability from stale or mismatched data.' },
+      { kind: 'deep', q: 'What does λ control in GAE?', a: 'GAE averages n-step advantage estimates with weights (γλ)ⁿ. With λ = 0 it is the one-step TD error: low variance, but biased by errors in the critic. With λ = 1 it is the Monte Carlo return minus the value: unbiased but high variance. Values like 0.9 to 0.97 balance the two and are a big part of why PPO works well in practice.' },
+      { kind: 'deep', q: 'Why does SAC add an entropy term?', a: 'Maximising reward plus entropy makes the policy stay as random as possible while still doing the task. That gives built-in exploration, avoids collapsing early onto one behaviour, makes the policy more robust to disturbances and helps the critic learn from more varied actions. The temperature α trades reward against entropy, and SAC usually tunes it automatically to hit a target entropy.' },
+      { kind: 'design', q: 'Your PPO agent’s reward plateaus early. What do you try?', a: 'First check basics: observation and reward normalisation, correct handling of episode ends and time limits, advantage normalisation, and whether the reward is actually reachable by watching rollouts. Then look at training signals: if entropy collapsed, raise the entropy bonus; if the approximate KL or clip fraction is high, lower the learning rate or epochs; if value loss is large, tune the critic. Consider reward shaping, a curriculum, more parallel environments or a larger batch, and always compare over several seeds.' },
+    ],
+    reading: [
+      { label: 'Proximal Policy Optimization Algorithms', url: 'https://arxiv.org/abs/1707.06347' },
+      { label: 'High-Dimensional Continuous Control Using GAE', url: 'https://arxiv.org/abs/1506.02438' },
+      { label: 'Soft Actor-Critic', url: 'https://arxiv.org/abs/1801.01290' },
+      { label: 'Spinning Up: intro to policy optimisation', url: 'https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html' },
+      { label: 'Policy Gradient Algorithms (Lilian Weng)', url: 'https://lilianweng.github.io/posts/2018-04-08-policy-gradient/' },
+    ],
+  },
+  {
+    slug: 'robot-learning',
+    title: 'Robot learning and physical AI',
+    mono: 'RB',
+    hue: 180,
+    track: 'rl',
+    short: 'Sim-to-real, domain randomisation, imitation learning, offline RL, world models and vision-language-action policies.',
+    why: 'Physical-AI teams ask how you would get a policy working on real hardware with limited data and safety constraints. This topic links the RL theory to that reality.',
+    ideas: [
+      {
+        h: 'Why robots are hard for RL',
+        body: 'Real-world samples are slow, expensive and can break things. Observations are noisy, partial and high-dimensional (cameras), actions are continuous, and rewards are hard to specify. So robot learning leans on simulation, demonstrations and pretrained models.',
+      },
+      {
+        h: 'Sim-to-real transfer',
+        body: 'Train in a fast simulator (Isaac, MuJoCo, PyBullet) with thousands of parallel environments, then deploy on the real robot. The gap between simulation and reality is the central problem.',
+        points: ['Domain randomisation: vary masses, friction, latency, lighting and textures in simulation so the real world looks like one more variation.', 'System identification: measure the real robot’s parameters and tune the simulator to match.', 'Teacher–student: train a teacher with privileged simulator information, then distil it into a student that only uses real sensors.', 'Fine-tune briefly on real data after transfer.'],
+      },
+      {
+        h: 'Imitation learning',
+        body: 'Learn from demonstrations instead of rewards.',
+        points: ['Behaviour cloning: supervised learning from states to expert actions. Simple, but errors compound because the robot drifts into states the expert never visited.', 'DAgger: run the learned policy, ask the expert to label the states it reaches, add them to the data and retrain.', 'Action chunking and diffusion policies predict short sequences of actions and capture several valid ways of doing a task.', 'Inverse RL recovers a reward from demonstrations, then optimises it.'],
+      },
+      {
+        h: 'Offline RL',
+        body: 'Learn a policy from a fixed dataset of logged interactions with no new data collection. The danger is overestimating actions the data never tried, so methods stay conservative (CQL, IQL) or close to the data’s behaviour.',
+      },
+      {
+        h: 'World models and model-based control',
+        body: 'Learn a model that predicts the next observation or latent state, then plan with it (model predictive control) or train a policy in imagination (Dreamer). This saves real samples, but model errors compound over long horizons.',
+      },
+      {
+        h: 'Foundation models for robots',
+        body: 'Vision-language-action (VLA) models start from a pretrained vision-language model and fine-tune it to output robot actions, so instructions like “put the apple in the bowl” generalise to new objects. Large cross-robot datasets make this possible. RL is then used to fine-tune for precision and robustness.',
+      },
+      {
+        h: 'Safety and deployment',
+        body: 'Real systems need action limits, collision checking, emergency stops, constrained RL or safety filters, and gradual rollout with monitoring. Latency and control frequency matter as much as model quality.',
+      },
+    ],
+    pitfalls: [
+      'Training in simulation with perfect state information that the real robot will not have.',
+      'Behaviour cloning on a small dataset and judging it only on states close to the demonstrations.',
+      'Ignoring control latency and action delay, a common reason sim-trained policies fail on hardware.',
+      'Running an unconstrained RL policy on hardware without limits or a safety stop.',
+    ],
+    qa: [
+      { kind: 'core', q: 'What is the sim-to-real gap and how do you close it?', a: 'Simulators get physics, sensors, latency and visuals slightly wrong, so a policy tuned to the simulator can fail on the real robot. Common fixes: domain randomisation of physical and visual parameters so the policy is robust to a range of worlds, system identification to make the simulator match reality, modelling actuator dynamics and latency, teacher–student distillation from privileged simulator state to real sensor inputs, and a short phase of real-world fine-tuning.' },
+      { kind: 'core', q: 'Behaviour cloning vs RL: when would you use each?', a: 'Behaviour cloning is supervised learning on expert demonstrations: fast, stable and needs no reward, which is ideal when you can teleoperate the robot and want it to copy a skill. It suffers from compounding errors outside the demonstrated states and can never beat the expert. RL optimises a reward and can surpass demonstrations and recover from mistakes, but needs many samples and a well-designed reward. A common recipe is to pretrain with imitation and fine-tune with RL.' },
+      { kind: 'core', q: 'Why does behaviour cloning suffer from compounding errors, and what does DAgger do?', a: 'The cloned policy makes small mistakes, which take it to states that never appeared in the expert data, where it makes bigger mistakes, so errors snowball over time. DAgger fixes the data distribution: run the current policy, have the expert label the correct action in the states the policy actually reached, add those to the dataset and retrain. Over iterations the training data covers the states the policy really visits.' },
+      { kind: 'deep', q: 'What makes offline RL hard?', a: 'The policy is trained only on a fixed dataset, but standard value learning takes a max over actions, including ones the dataset never contains. Their values are guesses, often wildly optimistic, and the policy is drawn to exactly those actions, with no new data to correct the mistake. Offline methods counter this by penalising values of unseen actions (CQL), avoiding queries of unseen actions (IQL), or constraining the policy to stay close to the behaviour in the data.' },
+      { kind: 'deep', q: 'What is a vision-language-action model?', a: 'A VLA takes camera images and a natural-language instruction and outputs robot actions. It is usually built by fine-tuning a pretrained vision-language model on robot demonstration data, with actions represented as discrete tokens or produced by a continuous action head such as a diffusion or flow-matching model. The web-scale pretraining helps it generalise to new objects and instructions; the robot data teaches it grounded control.' },
+      { kind: 'design', q: 'How would you train a quadruped to walk on rough terrain?', a: 'Use a GPU simulator with thousands of parallel robots and PPO. Reward forward velocity tracking with penalties on energy, joint torques, jerky actions and falling. Randomise terrain with a curriculum from flat to rough, plus friction, mass, motor strength, sensor noise and latency. Train a teacher with privileged terrain information and distil it into a student using only proprioception and onboard sensors, possibly with a memory module to infer terrain. Deploy with action limits and a safety controller, and test on increasingly hard real terrain.' },
+      { kind: 'design', q: 'You have 200 teleoperated demonstrations of a kitchen task. What is your plan?', a: 'Clean and check the demonstrations, then train an imitation policy such as a diffusion policy or an action-chunking transformer on images and proprioception, with image augmentation. Hold out some demonstrations and evaluate success rate on the real robot with varied object positions. Look at failures: collect targeted extra demonstrations or DAgger-style corrections where it struggles, and consider starting from a pretrained VLA or visual encoder. If precision is the bottleneck, fine-tune with RL in simulation or with a learned reward.' },
+    ],
+    reading: [
+      { label: 'Domain Randomization for Sim-to-Real Transfer', url: 'https://arxiv.org/abs/1703.06907' },
+      { label: 'A Reduction of Imitation Learning to No-Regret Online Learning (DAgger)', url: 'https://arxiv.org/abs/1011.0686' },
+      { label: 'Conservative Q-Learning for Offline RL', url: 'https://arxiv.org/abs/2006.04779' },
+      { label: 'Diffusion Policy', url: 'https://arxiv.org/abs/2303.04137' },
+      { label: 'RT-2: Vision-Language-Action Models', url: 'https://arxiv.org/abs/2307.15818' },
+    ],
+  },
+];

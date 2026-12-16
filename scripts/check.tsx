@@ -14,6 +14,10 @@ import { CheatSheet } from '../src/pages/CheatSheet';
 import { NotFound } from '../src/pages/NotFound';
 import { Practice } from '../src/pages/Practice';
 import { PRACTICE } from '../src/practice';
+import { AI_TOPICS, AI_VIZ_MAP } from '../src/ai';
+import { AiHome } from '../src/pages/AiHome';
+import { AiTopicPage } from '../src/pages/AiTopicPage';
+import { AiQuestions } from '../src/pages/AiQuestions';
 
 let failures = 0;
 const fail = (m: string) => {
@@ -22,7 +26,7 @@ const fail = (m: string) => {
 };
 
 let framesChecked = 0;
-for (const def of Object.values(VIZ)) {
+for (const def of [...Object.values(VIZ), ...Object.values(AI_VIZ_MAP)]) {
   const variants = def.variants?.map((v) => v.key) ?? [''];
   const inputs = [def.input?.default ?? ''];
   if (def.input?.random) for (let k = 0; k < 25; k++) inputs.push(def.input.random());
@@ -84,7 +88,17 @@ for (const p of PRACTICE) {
 }
 console.log(`${PRACTICE.length} practice problems`);
 
-const routes = ['/', '/cheatsheet', '/practice', '/practice?source=cses', '/nope', ...TOPICS.map((t) => `/t/${t.slug}`)];
+const aiSlugs = new Set<string>();
+for (const t of AI_TOPICS) {
+  if (aiSlugs.has(t.slug)) fail(`duplicate AI topic ${t.slug}`);
+  aiSlugs.add(t.slug);
+  if (t.viz && !AI_VIZ_MAP[t.viz]) fail(`AI topic ${t.slug} points at missing visualiser ${t.viz}`);
+  if (t.qa.length < 5) fail(`AI topic ${t.slug} has only ${t.qa.length} questions`);
+  for (const r of t.reading) if (!/^https?:\/\//.test(r.url)) fail(`AI topic ${t.slug} bad link ${r.url}`);
+}
+console.log(`${AI_TOPICS.length} AI topics, ${AI_TOPICS.reduce((s, t) => s + t.qa.length, 0)} questions, ${Object.keys(AI_VIZ_MAP).length} AI visualisers`);
+
+const routes = ['/', '/cheatsheet', '/practice', '/practice?source=cses', '/nope', '/ai', '/ai/questions', '/ai/questions?mode=mock', ...TOPICS.map((t) => `/t/${t.slug}`), ...AI_TOPICS.map((t) => `/ai/${t.slug}`)];
 for (const path of routes) {
   try {
     const html = renderToString(
@@ -95,6 +109,9 @@ for (const path of routes) {
             <Route path="t/:slug" element={<TopicPage />} />
             <Route path="cheatsheet" element={<CheatSheet />} />
             <Route path="practice" element={<Practice />} />
+            <Route path="ai" element={<AiHome />} />
+            <Route path="ai/questions" element={<AiQuestions />} />
+            <Route path="ai/:slug" element={<AiTopicPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
@@ -107,7 +124,7 @@ for (const path of routes) {
 }
 
 const problems = TOPICS.reduce((s, t) => s + t.problems.length, 0);
-console.log(`${Object.keys(VIZ).length} visualisers, ${framesChecked} frames rendered, ${TOPICS.length} topics, ${problems} problems, ${routes.length} pages.`);
+console.log(`${Object.keys(VIZ).length + Object.keys(AI_VIZ_MAP).length} visualisers, ${framesChecked} frames rendered, ${TOPICS.length} topics, ${problems} problems, ${routes.length} pages.`);
 if (failures) {
   console.error(`${failures} failure(s)`);
   process.exit(1);
