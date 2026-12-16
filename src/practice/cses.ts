@@ -141,12 +141,12 @@ const RAW = `
 1144|Salary Queries|Count salaries in a range with updates (compression + Fenwick).
 2166|Prefix Sum Queries|Max prefix sum of a range with updates (segment tree).
 2206|Pizzeria Queries|Cheapest pizza including travel cost, with price updates.
-3304|Visible Buildings Queries|
-3163|Range Interval Queries|
+3304|Visible Buildings Queries|Count buildings visible from the left inside a range (next greater + binary lifting).
+3163|Range Interval Queries|Count positions in a range whose value lies in [c, d] (offline sweep + Fenwick).
 1190|Subarray Sum Queries|Max subarray sum of the whole array after each update.
-3226|Subarray Sum Queries II|
+3226|Subarray Sum Queries II|Maximum subarray sum inside a range (segment tree with 4-value merge).
 1734|Distinct Values Queries|Number of distinct values in a range (offline + Fenwick).
-3356|Distinct Values Queries II|
+3356|Distinct Values Queries II|Check whether a range has all distinct values, with updates (next occurrence + range min).
 2416|Increasing Array Queries|Cost to make a range non-decreasing, many queries.
 1664|Movie Festival Queries|Most movies watchable inside a time window (binary lifting).
 1739|Forest Queries II|Sub-rectangle counts with toggles (2D Fenwick).
