@@ -210,6 +210,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1215B': { title: 'The Number of Products', topic: 'arrays-hashing', tags: ['prefix sums', 'counting'], summary: 'Count segments with negative and with positive product.' },
   '1195C': { title: 'Basketball Exercise', topic: 'dynamic-programming', tags: ['dp'], summary: 'Pick students alternating between two rows to maximise total height.' },
   '1183D': { title: 'Candy Box (easy version)', topic: 'greedy', tags: ['greedy', 'sorting'], summary: 'Largest gift where every type appears a distinct number of times.' },
+  '1167C': { title: 'News Distribution', topic: 'graphs', tags: ['dsu', 'graphs'], summary: 'For each user, the size of their friend component.' },
+  '1143C': { title: 'Queen', topic: 'trees', tags: ['trees'], summary: 'Order of vertex deletions in a tree with respect flags.' },
+  '1110B': { title: 'Tape', topic: 'greedy', tags: ['greedy', 'sorting'], summary: 'Least tape to cover broken segments with at most k pieces.' },
+  '414B': { title: 'Mashmokh and ACM', topic: 'dynamic-programming', tags: ['dp', 'number theory'], summary: 'Count length-k sequences where each term divides the next.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
