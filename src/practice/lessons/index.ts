@@ -40,10 +40,11 @@ import { CP31_1300_B } from './cp31-1300b';
 import { CP31_1300_C } from './cp31-1300c';
 import { CP31_1300_D } from './cp31-1300d';
 import { CP31_1300_E } from './cp31-1300e';
+import { CP31_1300_F } from './cp31-1300f';
 import type { Lesson } from './types';
 
 export type { Lesson, LessonApproach, DryRunStep } from './types';
 
-export const LESSONS: Lesson[] = [...INTRO_A, ...INTRO_B, ...SORT_A, ...SORT_B, ...DP_A, ...GRAPH_A, ...TREE_A, ...CP31_800_A, ...CP31_800_B, ...CP31_800_C, ...CP31_800_D, ...CP31_900_A, ...CP31_900_B, ...CP31_900_C, ...CP31_900_D, ...CP31_900_E, ...CP31_900_F, ...CP31_1000_A, ...CP31_1000_B, ...CP31_1000_C, ...CP31_1000_D, ...CP31_1000_E, ...CP31_1000_F, ...CP31_1000_G, ...CP31_1100_A, ...CP31_1100_B, ...CP31_1100_C, ...CP31_1100_D, ...CP31_1100_E, ...CP31_1100_F, ...CP31_1200_A, ...CP31_1200_B, ...CP31_1200_C, ...CP31_1200_D, ...CP31_1200_E, ...CP31_1200_F, ...CP31_1200_G, ...CP31_1300_A, ...CP31_1300_B, ...CP31_1300_C, ...CP31_1300_D, ...CP31_1300_E];
+export const LESSONS: Lesson[] = [...INTRO_A, ...INTRO_B, ...SORT_A, ...SORT_B, ...DP_A, ...GRAPH_A, ...TREE_A, ...CP31_800_A, ...CP31_800_B, ...CP31_800_C, ...CP31_800_D, ...CP31_900_A, ...CP31_900_B, ...CP31_900_C, ...CP31_900_D, ...CP31_900_E, ...CP31_900_F, ...CP31_1000_A, ...CP31_1000_B, ...CP31_1000_C, ...CP31_1000_D, ...CP31_1000_E, ...CP31_1000_F, ...CP31_1000_G, ...CP31_1100_A, ...CP31_1100_B, ...CP31_1100_C, ...CP31_1100_D, ...CP31_1100_E, ...CP31_1100_F, ...CP31_1200_A, ...CP31_1200_B, ...CP31_1200_C, ...CP31_1200_D, ...CP31_1200_E, ...CP31_1200_F, ...CP31_1200_G, ...CP31_1300_A, ...CP31_1300_B, ...CP31_1300_C, ...CP31_1300_D, ...CP31_1300_E, ...CP31_1300_F];
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
 export const hasLesson = (id: string) => id in LESSON_BY_ID;

@@ -180,6 +180,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1366B': { title: 'Shuffle', topic: 'greedy', tags: ['intervals'], summary: 'Positions a 1 can reach through range swaps.' },
   '1364B': { title: 'Most socially-distanced subsequence', topic: 'greedy', tags: ['greedy'], summary: 'Shortest subsequence with the largest sum of jumps.' },
   '1294C': { title: 'Product of Three Numbers', topic: 'arrays-hashing', tags: ['number theory'], summary: 'Three different factors whose product is n.' },
+  '1285B': { title: 'Just Eat It!', topic: 'arrays-hashing', tags: ['prefix sums'], summary: 'Is the whole array better than every smaller block?' },
+  '1237B': { title: 'Balanced Tunnel', topic: 'arrays-hashing', tags: ['running max'], summary: 'Count cars that overtook someone in a tunnel.' },
+  '1178B': { title: 'WOW Factor', topic: 'arrays-hashing', tags: ['prefix counts', 'strings'], summary: 'Count wow subsequences where vv stands for w.' },
+  '1119B': { title: 'Alyona and a Narrow Fridge', topic: 'binary-search', tags: ['binary search', 'sorting'], summary: 'Most bottles that fit in a two-column fridge.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
