@@ -219,6 +219,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1795C': { title: 'Tea Tasting', topic: 'binary-search', tags: ['prefix sums', 'binary search', 'difference array'], summary: 'How much each taster drinks as they walk back along the teas.' },
   '1673C': { title: 'Palindrome Basis', topic: 'dynamic-programming', tags: ['dp', 'coin change'], summary: 'Count unordered sums of palindromes equal to n.' },
   '1659C': { title: 'Line Empire', topic: 'greedy', tags: ['greedy', 'prefix sums'], summary: 'Cheapest way to conquer kingdoms on a line while moving the capital.' },
+  '1646C': { title: 'Factorials and Powers of Two', topic: 'recursion-backtracking', tags: ['bitmasks', 'brute force'], summary: 'Fewest distinct powers of two and factorials summing to n.' },
+  '1486B': { title: 'Eastern Exhibition', topic: 'sorting', tags: ['sorting', 'median'], summary: 'Count points that minimise total Manhattan distance.' },
+  '1466D': { title: '13th Labour of Heracles', topic: 'trees', tags: ['trees', 'greedy', 'sorting'], summary: 'Best edge colouring value of a tree for every k.' },
+  '1418C': { title: 'Mortal Kombat Tower', topic: 'dynamic-programming', tags: ['dp', 'greedy'], summary: 'Fewest skip points when two players alternate killing bosses.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
