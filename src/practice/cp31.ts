@@ -141,6 +141,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1742E': { title: 'Scuza', topic: 'binary-search', tags: ['prefix max', 'binary search'], summary: 'How high each leg length can climb, using prefix maximums.' },
   '1734C': { title: 'Removing Smallest Multiples', topic: 'greedy', tags: ['harmonic series', 'greedy'], summary: 'Cheapest way to remove numbers by paying for their smallest multiple.' },
   '1729D': { title: 'Friends and the Restaurant', topic: 'two-pointers', tags: ['two pointers', 'sorting'], summary: 'Most pairs of friends whose budgets cover their spending.' },
+  '1704C': { title: 'Virus', topic: 'greedy', tags: ['greedy', 'sorting'], summary: 'Protect houses in a circle to keep the most from infection.' },
+  '1703E': { title: 'Mirror Grid', topic: 'arrays-hashing', tags: ['matrices', 'symmetry'], summary: 'Fewest flips so the grid looks the same after every rotation.' },
+  '1692E': { title: 'Binary Deque', topic: 'sliding-window', tags: ['sliding window'], summary: 'Fewest removals from the ends to leave a sum of exactly s.' },
+  '1679B': { title: 'Stone Age Problem', topic: 'arrays-hashing', tags: ['lazy updates'], summary: 'Point and assign-all updates with the sum after each query.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
