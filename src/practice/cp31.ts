@@ -62,6 +62,11 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1696B': { title: 'NIT Destroys the Universe', topic: 'arrays-hashing', tags: ['greedy', 'mex'], summary: 'Fewest mex operations to turn the array into zeros.' },
   '1679A': { title: 'AvtoBus', topic: 'greedy', tags: ['math', 'greedy'], summary: 'Fewest and most buses of 4 and 6 wheels for n wheels.' },
   '1666D': { title: 'Deletive Editing', topic: 'two-pointers', tags: ['strings', 'greedy'], summary: 'Delete first copies of called letters to reach a target word.' },
+  '1624B': { title: 'Make AP', topic: 'arrays-hashing', tags: ['math'], summary: 'Scale one of three numbers so they form an arithmetic progression.' },
+  '1607B': { title: 'Odd Grasshopper', topic: 'arrays-hashing', tags: ['math', 'patterns'], summary: 'Where a parity-driven grasshopper lands after 10^14 jumps.' },
+  '1606A': { title: 'AB Balance', topic: 'arrays-hashing', tags: ['strings'], summary: 'Fewest edits so "ab" and "ba" appear equally often.' },
+  '1582B': { title: 'Luntik and Subsequences', topic: 'recursion-backtracking', tags: ['combinatorics'], summary: 'Count subsequences whose sum is the total minus 1.' },
+  '1559A': { title: 'Mocha and Math', topic: 'arrays-hashing', tags: ['bit manipulation'], summary: 'Smallest possible maximum after mirrored AND operations.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
