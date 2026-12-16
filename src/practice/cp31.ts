@@ -154,6 +154,11 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1536B': { title: 'Prinzessin der Verurteilung', topic: 'arrays-hashing', tags: ['strings', 'brute force'], summary: 'Shortest, then smallest, string that is not a substring.' },
   '1520D': { title: 'Same Differences', topic: 'arrays-hashing', tags: ['hashing', 'counting'], summary: 'Count pairs with equal value minus index.' },
   '1514B': { title: 'AND 0, Sum Big', topic: 'greedy', tags: ['bitmasks', 'combinatorics'], summary: 'Count max-sum arrays whose AND is zero.' },
+  '1504B': { title: 'Flip the Bits', topic: 'greedy', tags: ['prefix', 'greedy'], summary: 'Flip balanced prefixes to turn one binary string into another.' },
+  '1497B': { title: 'M-arrays', topic: 'arrays-hashing', tags: ['remainders', 'greedy'], summary: 'Fewest arrays where neighbours sum to a multiple of m.' },
+  '1487B': { title: 'Cat Cycle', topic: 'greedy', tags: ['math', 'simulation'], summary: 'Where a cat sleeps after k hours, skipping when it meets the other cat.' },
+  '1433D': { title: 'Districts Connection', topic: 'graphs', tags: ['constructive', 'trees'], summary: 'Build a spanning tree with no road inside one gang.' },
+  '1420B': { title: 'Rock and Lever', topic: 'arrays-hashing', tags: ['bitmasks', 'counting'], summary: 'Count pairs where AND is at least XOR.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
