@@ -32,6 +32,13 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1873C': { title: 'Target Practice', topic: 'arrays-hashing', tags: ['grid', 'implementation'], summary: 'Score arrows on a 10×10 target of square rings.' },
   '1866A': { title: 'Ambitious Kid', topic: 'greedy', tags: ['greedy', 'math'], summary: 'Fewest ±1 steps to make the product of an array zero.' },
   '1858A': { title: 'Buttons', topic: 'greedy', tags: ['games', 'greedy'], summary: 'Two players, private and shared buttons: who runs out first?' },
+  '1853A': { title: 'Desorting', topic: 'arrays-hashing', tags: ['math', 'observation'], summary: 'Fewest moves to break a sorted array, where a move shifts a prefix up and the rest down.' },
+  '1845A': { title: 'Forbidden Integer', topic: 'greedy', tags: ['constructive', 'math'], summary: 'Build n from numbers 1..k with one value banned.' },
+  '1837A': { title: 'Grasshopper on a Line', topic: 'greedy', tags: ['constructive', 'math'], summary: 'Reach x in fewest jumps that are not multiples of k.' },
+  '1834A': { title: 'Unit Array', topic: 'greedy', tags: ['greedy', 'counting'], summary: 'Flip ±1 signs so the sum is non-negative and the product is 1.' },
+  '1831A': { title: 'Twin Permutations', topic: 'arrays-hashing', tags: ['constructive'], summary: 'Pick a permutation b so that a + b never decreases.' },
+  '1829B': { title: 'Blank Space', topic: 'sliding-window', tags: ['implementation'], summary: 'Longest run of zeros in a binary array.' },
+  '1814A': { title: 'Coins', topic: 'greedy', tags: ['math', 'parity'], summary: 'Pay n with 2-coins and k-coins, with values up to 10^18.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
