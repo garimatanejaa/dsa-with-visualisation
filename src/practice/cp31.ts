@@ -97,6 +97,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1362A': { title: 'Johnny and Ancient Computer', topic: 'arrays-hashing', tags: ['math', 'bit manipulation'], summary: 'Fewest multiply or divide steps by 2, 4 or 8 to turn a into b.' },
   '1312B': { title: 'Bogosort', topic: 'sorting', tags: ['constructive'], summary: 'Reorder so that index minus value is different everywhere.' },
   '1155A': { title: 'Reverse a Substring', topic: 'arrays-hashing', tags: ['strings', 'greedy'], summary: 'One reversal that makes a string smaller, or NO.' },
+  '1765M': { title: 'Minimum LCM', topic: 'arrays-hashing', tags: ['math', 'number theory'], summary: 'Split n into two parts with the smallest lcm.' },
+  '1691B': { title: 'Shoe Shuffling', topic: 'greedy', tags: ['constructive'], summary: 'Swap shoes so nobody keeps theirs and nobody gets a smaller size.' },
+  '1859B': { title: 'Olya and Game with Arrays', topic: 'greedy', tags: ['math'], summary: 'Move one number per array to maximise the sum of minimums.' },
+  '1791D': { title: 'Distinct Split', topic: 'arrays-hashing', tags: ['strings', 'prefix counts'], summary: 'Cut a string to maximise distinct letters on both sides.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */

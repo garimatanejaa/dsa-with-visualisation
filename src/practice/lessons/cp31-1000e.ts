@@ -21,8 +21,8 @@ export const CP31_1000_E: Lesson[] = [
     approaches: [
       {
         level: 'brute',
-        name: 'Check with the full divisor list',
-        idea: 'Same search, but rebuild the set of digits as strings and test each with BigInteger.',
+        name: 'Read digits through a string',
+        idea: 'Same search, but turn each number into a string to read its digits.',
         code: java`
 long fair(long n) {
     for (long x = n; ; x++) {
