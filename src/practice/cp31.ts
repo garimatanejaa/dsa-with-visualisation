@@ -192,6 +192,11 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1904C': { title: 'Array Game', topic: 'binary-search', tags: ['binary search', 'sorting', 'case analysis'], summary: 'Append k differences to make the minimum as small as possible.' },
   '1878E': { title: 'Iva & Pav', topic: 'binary-search', tags: ['bitmasks', 'sparse table', 'binary search'], summary: 'Largest r whose range AND stays at least k.' },
   '1837D': { title: 'Bracket Coloring', topic: 'stacks-queues', tags: ['brackets', 'prefix sums', 'greedy'], summary: 'Fewest colours so each colour is a regular or reversed regular sequence.' },
+  '1830A': { title: 'Copil Copac Draws Trees', topic: 'trees', tags: ['trees', 'BFS', 'dp'], summary: 'Count passes over the edge list needed to draw a tree from vertex 1.' },
+  '1771B': { title: 'Hossam and Friends', topic: 'two-pointers', tags: ['two pointers', 'sweep'], summary: 'Count segments that contain no forbidden pair.' },
+  '1759D': { title: 'Make It Round', topic: 'greedy', tags: ['math', 'number theory', 'greedy'], summary: 'Pick a multiplier up to m to get the most trailing zeros.' },
+  '1701C': { title: 'Schedule Management', topic: 'binary-search', tags: ['binary search', 'greedy'], summary: 'Earliest time all tasks finish when skilled workers take 1 hour and others 2.' },
+  '1714E': { title: 'Add Modulo 10', topic: 'arrays-hashing', tags: ['math', 'number theory'], summary: 'Can repeated x + (x mod 10) make every element equal?' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
