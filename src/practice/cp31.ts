@@ -257,6 +257,12 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1633D': { title: 'Make Them Equal', topic: 'dynamic-programming', tags: ['knapsack', 'dp'], summary: 'Spend limited moves to reach targets for the most coins.' },
   '1610C': { title: 'Keshi Is Throwing a Party', topic: 'binary-search', tags: ['binary search', 'greedy'], summary: 'Largest group where everyone tolerates those above and below.' },
   '1555D': { title: 'Say No to Palindromes', topic: 'arrays-hashing', tags: ['prefix sums', 'strings'], summary: 'Fewest changes making a substring palindrome-free.' },
+  '1528A': { title: "Parsa's Humongous Tree", topic: 'trees', tags: ['tree dp', 'dp'], summary: 'Pick values in ranges to maximise edge differences.' },
+  '1475E': { title: 'Advertising Agency', topic: 'sorting', tags: ['combinatorics', 'sorting'], summary: 'Count the best k-sets of bloggers.' },
+  '1458A': { title: 'Row GCD', topic: 'arrays-hashing', tags: ['gcd', 'math'], summary: 'gcd of every element plus an offset, per query.' },
+  '1398C': { title: 'Good Subarrays', topic: 'arrays-hashing', tags: ['prefix sums', 'hashing'], summary: 'Count subarrays whose digit sum equals their length.' },
+  '1389B': { title: 'Array Walk', topic: 'greedy', tags: ['greedy', 'prefix sums'], summary: 'Best score for k moves with limited left steps.' },
+  '1349A': { title: 'Orac and LCM', topic: 'arrays-hashing', tags: ['gcd', 'lcm'], summary: 'gcd of all pairwise lcms.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
