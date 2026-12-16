@@ -201,6 +201,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1648A': { title: 'Weird Sum', topic: 'arrays-hashing', tags: ['math', 'prefix sums', 'sorting'], summary: 'Sum Manhattan distances between same-coloured cells.' },
   '1634B': { title: 'Fortune Telling', topic: 'greedy', tags: ['math', 'parity', 'bitmasks'], summary: 'Decide who can reach y using + or XOR at each step.' },
   '1520E': { title: 'Arranging The Sheep', topic: 'greedy', tags: ['greedy', 'median'], summary: 'Fewest moves to gather all sheep into one block.' },
+  '1519C': { title: 'Berland Regional', topic: 'sorting', tags: ['sorting', 'prefix sums', 'harmonic'], summary: 'Total team skill for every team size k.' },
+  '1513B': { title: 'AND Sequences', topic: 'arrays-hashing', tags: ['bitmasks', 'combinatorics'], summary: 'Count orderings where every split has equal AND on both sides.' },
+  '1475C': { title: 'Ball in Berland', topic: 'arrays-hashing', tags: ['combinatorics', 'counting'], summary: 'Count pairs of dance couples with no shared person.' },
+  '1374D': { title: 'Zero Remainder Array', topic: 'arrays-hashing', tags: ['math', 'hashing', 'greedy'], summary: 'Fewest moves of a rising counter to make every element divisible by k.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
