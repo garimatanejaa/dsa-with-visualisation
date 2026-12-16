@@ -48,6 +48,11 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1766A': { title: 'Extremely Round', topic: 'arrays-hashing', tags: ['math', 'counting'], summary: 'Count numbers up to n with exactly one non-zero digit.' },
   '1862B': { title: 'Sequence Game', topic: 'greedy', tags: ['constructive'], summary: 'Rebuild a sequence from what a "keep if not smaller" filter left.' },
   '1859A': { title: 'United We Stand', topic: 'greedy', tags: ['constructive', 'math'], summary: 'Split into two groups so nothing in one divides anything in the other.' },
+  '1857A': { title: 'Array Coloring', topic: 'arrays-hashing', tags: ['math', 'parity'], summary: 'Split into two colours whose sums have the same parity.' },
+  '1904A': { title: 'Forked!', topic: 'arrays-hashing', tags: ['implementation', 'sets'], summary: 'Count squares from which a custom knight attacks both king and queen.' },
+  '1883B': { title: 'Chemistry', topic: 'arrays-hashing', tags: ['strings', 'counting'], summary: 'Delete k letters so the rest can form a palindrome.' },
+  '1875A': { title: 'Jellyfish and Undertale', topic: 'greedy', tags: ['greedy'], summary: 'Make a capped countdown timer last as long as possible.' },
+  '1869A': { title: 'Make It Zero', topic: 'arrays-hashing', tags: ['bit manipulation', 'constructive'], summary: 'Zero an array with block-XOR operations, at most 8.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
