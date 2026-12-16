@@ -184,6 +184,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1237B': { title: 'Balanced Tunnel', topic: 'arrays-hashing', tags: ['running max'], summary: 'Count cars that overtook someone in a tunnel.' },
   '1178B': { title: 'WOW Factor', topic: 'arrays-hashing', tags: ['prefix counts', 'strings'], summary: 'Count wow subsequences where vv stands for w.' },
   '1119B': { title: 'Alyona and a Narrow Fridge', topic: 'binary-search', tags: ['binary search', 'sorting'], summary: 'Most bottles that fit in a two-column fridge.' },
+  '1077C': { title: 'Good Array', topic: 'arrays-hashing', tags: ['math', 'maximum'], summary: 'Indices whose removal leaves one element equal to the rest.' },
+  '862B': { title: 'Mahmoud and Ehab and the bipartiteness', topic: 'graphs', tags: ['trees', 'bipartite'], summary: 'Most edges to add to a tree while staying bipartite.' },
+  '808B': { title: 'Average Sleep Time', topic: 'sliding-window', tags: ['sliding window'], summary: 'Average total over every k-day window.' },
+  '665C': { title: 'Simple Strings', topic: 'greedy', tags: ['strings', 'greedy'], summary: 'Fewest changes so no two neighbours match.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
