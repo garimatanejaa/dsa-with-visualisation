@@ -290,6 +290,9 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1625C': { title: 'Road Optimization', topic: 'dynamic-programming', tags: ['dp'], summary: 'Remove up to k speed signs to minimise travel time.' },
   '1598D': { title: 'Training Session', topic: 'arrays-hashing', tags: ['combinatorics', 'counting'], summary: 'Triples with all-different topics or difficulties.' },
   '1594D': { title: 'The Number of Imposters', topic: 'graphs', tags: ['bipartite', 'dfs'], summary: 'Most liars consistent with who-said-what comments.' },
+  '1557C': { title: 'Moamen and XOR', topic: 'arrays-hashing', tags: ['bits', 'combinatorics'], summary: 'Count arrays whose AND is at least their XOR.' },
+  '1528B': { title: 'Kavi on Pairing Duty', topic: 'dynamic-programming', tags: ['dp', 'divisors'], summary: 'Count pairings where segments nest or match in length.' },
+  '1516C': { title: 'Baby Ehab Partitions Again', topic: 'dynamic-programming', tags: ['subset sum', 'parity'], summary: 'Fewest removals so no equal-sum split exists.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
