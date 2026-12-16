@@ -39,6 +39,12 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1831A': { title: 'Twin Permutations', topic: 'arrays-hashing', tags: ['constructive'], summary: 'Pick a permutation b so that a + b never decreases.' },
   '1829B': { title: 'Blank Space', topic: 'sliding-window', tags: ['implementation'], summary: 'Longest run of zeros in a binary array.' },
   '1814A': { title: 'Coins', topic: 'greedy', tags: ['math', 'parity'], summary: 'Pay n with 2-coins and k-coins, with values up to 10^18.' },
+  '1805A': { title: 'We Need the Zero', topic: 'arrays-hashing', tags: ['bit manipulation'], summary: 'XOR one value into every element so the total XOR becomes 0.' },
+  '1791C': { title: 'Prepend and Append', topic: 'two-pointers', tags: ['two pointers', 'strings'], summary: 'Undo "0 on one end, 1 on the other" to find the shortest start.' },
+  '1789A': { title: "Serval and Mocha's Array", topic: 'arrays-hashing', tags: ['math', 'gcd'], summary: 'Reorder so every prefix GCD is at most its length.' },
+  '1788A': { title: 'One and Two', topic: 'arrays-hashing', tags: ['prefix count'], summary: 'Split a 1-and-2 sequence so both products match.' },
+  '1783A': { title: 'Make it Beautiful', topic: 'greedy', tags: ['constructive', 'sorting'], summary: 'Order so no element equals the sum before it.' },
+  '1777A': { title: 'Everybody Likes Good Arrays!', topic: 'greedy', tags: ['greedy', 'parity'], summary: 'Fewest merges to make neighbours alternate odd and even.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
