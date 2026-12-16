@@ -241,6 +241,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '891A': { title: 'Pride', topic: 'arrays-hashing', tags: ['gcd', 'math'], summary: 'Fewest neighbour-gcd moves to make every element 1.' },
   '845C': { title: 'Two TVs', topic: 'greedy', tags: ['intervals', 'sorting'], summary: 'Can two TVs show every programme without a clash.' },
   '276C': { title: 'Little Girl and Maximum Sum', topic: 'sorting', tags: ['difference array', 'greedy'], summary: 'Reorder values to maximise the total of range sums.' },
+  '1920C': { title: 'Partitioning the Array', topic: 'arrays-hashing', tags: ['gcd', 'divisors'], summary: 'Count block sizes where some modulus makes all blocks equal.' },
+  '1907E': { title: 'Good Triples', topic: 'arrays-hashing', tags: ['combinatorics', 'digits'], summary: 'Count triples summing to n with no digit-sum loss.' },
+  '1886C': { title: 'Decreasing String', topic: 'stacks-queues', tags: ['monotonic stack', 'strings'], summary: 'Character at a position after greedy smallest deletions.' },
+  '1856C': { title: 'To Become Max', topic: 'binary-search', tags: ['binary search', 'greedy'], summary: 'Largest reachable maximum with limited conditional increments.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
