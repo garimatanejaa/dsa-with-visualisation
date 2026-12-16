@@ -8,7 +8,7 @@ export const CP31_1300_E: Lesson[] = [
     gist: 'Split n into a + b (both positive) so that lcm(a, b) is as small as possible.',
     example: 'n = 9 → 3 6.',
     intuition:
-      'If a divides n, then a also divides b = n − a, so lcm(a, b) = b. To make b small we want a as large as possible, and the largest proper divisor of n is n / p where p is the smallest prime factor. If a does not divide n, the lcm is at least 2b or more and loses. When n is prime, the only choice that stays small is 1 and n − 1.',
+      'If a divides n, then a also divides b = n − a, so lcm(a, b) = b. To make b small we want a as large as possible, and the largest proper divisor of n is n / p where p is the smallest prime factor. If neither part divides the other, their lcm is a common multiple bigger than both, so it is at least 2 · max(a, b) ≥ n, which is never better. When n is prime, the only choice that stays small is 1 and n − 1.',
     pattern: { name: 'Largest proper divisor via the smallest prime factor', signals: ['a + b = n with a gcd or lcm condition', 'n up to 10⁹', 'Trial division to √n'] },
     dryRun: {
       input: 'n = 9',
@@ -221,9 +221,9 @@ public class Main {
 for (long a = 2; a * a * a <= n; a++) if (n % a == 0)
     for (long b = a + 1; a * b * b <= n; b++)
         if ((n / a) % b == 0 && n / a / b > b) return a + " " + b + " " + n / a / b;`,
-        tc: 'O(n^(1/2))',
+        tc: 'O(d(n) · √n)',
         sc: 'O(1)',
-        why: 'Fine, but loops over many non-divisors of a.',
+        why: 'Runs a full b scan for every divisor a, where one is enough.',
       },
       {
         level: 'optimal',
