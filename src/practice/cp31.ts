@@ -168,6 +168,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1794C': { title: 'Scoring Subsequences', topic: 'binary-search', tags: ['greedy', 'binary search'], summary: 'Longest best-scoring subsequence for every prefix.' },
   '1775B': { title: 'Gardener and the Array', topic: 'arrays-hashing', tags: ['bitmasks', 'counting'], summary: 'Two different subsequences with the same OR.' },
   '1703F': { title: 'Yet Another Problem About Pairs Satisfying an Inequality', topic: 'arrays-hashing', tags: ['prefix sums'], summary: 'Count pairs with a_i < i < a_j < j.' },
+  '1676G': { title: 'White-Black Balanced Subtrees', topic: 'trees', tags: ['trees', 'subtree sums'], summary: 'Count subtrees with equal white and black vertices.' },
+  '1669H': { title: 'Maximal AND', topic: 'greedy', tags: ['bitmasks', 'greedy'], summary: 'Turn on at most k bits to maximise the AND.' },
+  '1612C': { title: 'Chat Ban', topic: 'binary-search', tags: ['binary search', 'math'], summary: 'How many emote messages get posted before a ban.' },
+  '1601A': { title: 'Array Elimination', topic: 'greedy', tags: ['bitmasks', 'number theory'], summary: 'Group sizes that can clear the array with AND subtraction.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
