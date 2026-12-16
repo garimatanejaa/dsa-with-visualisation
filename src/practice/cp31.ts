@@ -108,6 +108,11 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1904B': { title: 'Collecting Game', topic: 'sorting', tags: ['prefix sums', 'greedy'], summary: 'For each start, how many elements can you absorb as your score grows?' },
   '1899C': { title: 'Yarik and Array', topic: 'dynamic-programming', tags: ['kadane'], summary: 'Maximum subarray sum where neighbours alternate odd and even.' },
   '1899B': { title: '250 Thousand Tons of TNT', topic: 'arrays-hashing', tags: ['prefix sums', 'divisors'], summary: 'Split boxes into equal trucks to maximise the weight gap.' },
+  '1873E': { title: 'Building an Aquarium', topic: 'binary-search', tags: ['binary search on answer'], summary: 'Tallest tank you can fill with a limited amount of water.' },
+  '1869B': { title: '2D Traveling', topic: 'graphs', tags: ['greedy', 'manhattan distance'], summary: 'Cheapest route when flights between major cities are free.' },
+  '1850E': { title: 'Cardboard for Pictures', topic: 'binary-search', tags: ['binary search on answer', 'overflow'], summary: 'Find the border width that uses exactly the given cardboard.' },
+  '1842B': { title: 'Tenzing and Books', topic: 'greedy', tags: ['bitmasks', 'greedy'], summary: 'Read from three stacks so the OR of ratings is exactly x.' },
+  '1827A': { title: 'Counting Orders', topic: 'sorting', tags: ['combinatorics', 'two pointers'], summary: 'Count arrangements of a that beat b at every position.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
