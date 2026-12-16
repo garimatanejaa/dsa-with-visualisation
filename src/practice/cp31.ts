@@ -75,6 +75,14 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1380A': { title: 'Three Indices', topic: 'arrays-hashing', tags: ['brute force', 'constructive'], summary: 'Find an up-then-down triple in a permutation.' },
   '1373B': { title: '01 Game', topic: 'greedy', tags: ['games'], summary: 'Who wins when players delete neighbouring 0-1 pairs?' },
   '1374B': { title: 'Multiply by 2, divide by 6', topic: 'arrays-hashing', tags: ['math'], summary: 'Fewest doublings and divisions by 6 to reach 1.' },
+  '1876A': { title: 'Helmets in Night Light', topic: 'greedy', tags: ['sorting'], summary: 'Cheapest way to spread news when sharers have prices and limits.' },
+  '1831B': { title: 'Array merging', topic: 'arrays-hashing', tags: ['runs'], summary: 'Longest block of equal values in a merge of two arrays.' },
+  '1744C': { title: 'Traffic Light', topic: 'arrays-hashing', tags: ['strings', 'cycles'], summary: 'Worst-case wait for green when you do not know your place in the cycle.' },
+  '1715B': { title: 'Beautiful Array', topic: 'greedy', tags: ['constructive', 'math'], summary: 'Build an array with a given total and a given sum of floors.' },
+  '1704B': { title: 'Luke is a Foodie', topic: 'greedy', tags: ['segments'], summary: 'Fewest changes so every pile is within x of your value.' },
+  '1690D': { title: 'Black and White Stripe', topic: 'sliding-window', tags: ['prefix sums'], summary: 'Fewest repaints to get k black cells in a row.' },
+  '1659A': { title: 'Red Versus Blue', topic: 'greedy', tags: ['constructive'], summary: 'Arrange two letters so the longest run is as short as possible.' },
+  '1632B': { title: 'Roof Construction', topic: 'greedy', tags: ['bit manipulation', 'constructive'], summary: 'Order 0 to n−1 to make the largest neighbour XOR small.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
