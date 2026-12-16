@@ -72,6 +72,9 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1475A': { title: 'Odd Divisor', topic: 'arrays-hashing', tags: ['math', 'bit manipulation'], summary: 'Does a huge number have an odd divisor above 1?' },
   '1471A': { title: 'Strange Partition', topic: 'greedy', tags: ['math'], summary: 'Smallest and largest sum of rounded-up shares after merging neighbours.' },
   '1440B': { title: 'Sum of Medians', topic: 'greedy', tags: ['sorting'], summary: 'Group a sorted list to make the sum of medians as large as possible.' },
+  '1380A': { title: 'Three Indices', topic: 'arrays-hashing', tags: ['brute force', 'constructive'], summary: 'Find an up-then-down triple in a permutation.' },
+  '1373B': { title: '01 Game', topic: 'greedy', tags: ['games'], summary: 'Who wins when players delete neighbouring 0-1 pairs?' },
+  '1374B': { title: 'Multiply by 2, divide by 6', topic: 'arrays-hashing', tags: ['math'], summary: 'Fewest doublings and divisions by 6 to reach 1.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
