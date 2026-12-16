@@ -133,6 +133,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1909B': { title: 'Make Almost Equal With Mod', topic: 'arrays-hashing', tags: ['bits', 'math'], summary: 'Find k so remainders take exactly two values.' },
   '1872D': { title: 'Plus Minus Permutation', topic: 'greedy', tags: ['math', 'lcm'], summary: 'Best signed sum over multiples of x and y, in closed form.' },
   '1857C': { title: 'Restore from Pairwise Minimums', topic: 'sorting', tags: ['sorting', 'constructive'], summary: 'Rebuild an array from the shuffled minimums of all pairs.' },
+  '1848B': { title: 'Vika and the Bridge', topic: 'greedy', tags: ['gaps', 'greedy'], summary: 'Repaint one plank to shrink the longest step on one colour.' },
+  '1832C': { title: 'Contrast Value', topic: 'arrays-hashing', tags: ['peaks and valleys'], summary: 'Shortest subsequence keeping the sum of neighbour differences.' },
+  '1808B': { title: 'Playing in a Casino', topic: 'sorting', tags: ['sorting', 'contribution'], summary: 'Sum Manhattan distances over all pairs of cards.' },
+  '1793C': { title: 'Dora and Search', topic: 'two-pointers', tags: ['two pointers', 'permutations'], summary: 'Find a segment whose ends are neither its minimum nor maximum.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
