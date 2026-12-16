@@ -1,0 +1,10 @@
+import { INTRO_A } from './cses-intro-a';
+import { INTRO_B } from './cses-intro-b';
+import { SORT_A } from './cses-sort-a';
+import type { Lesson } from './types';
+
+export type { Lesson, LessonApproach, DryRunStep } from './types';
+
+export const LESSONS: Lesson[] = [...INTRO_A, ...INTRO_B, ...SORT_A];
+export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
+export const hasLesson = (id: string) => id in LESSON_BY_ID;

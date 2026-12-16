@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "check": "vite build --ssr scripts/check.tsx --outDir node_modules/.check --emptyOutDir && node node_modules/.check/check.js"
+    "check": "vite build --ssr scripts/check.tsx --outDir node_modules/.check --emptyOutDir && node node_modules/.check/check.js",
+    "lessons:test": "vite build --ssr scripts/lessons-json.ts --outDir node_modules/.lessons --emptyOutDir && node node_modules/.lessons/lessons-json.js node_modules/.lessons/lessons.json && python3 scripts/java-test.py node_modules/.lessons/lessons.json"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",

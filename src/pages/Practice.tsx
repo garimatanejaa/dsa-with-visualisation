@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { TOPICS } from '../content';
 import { toggleDone, useDone } from '../lib/progress';
 import { PRACTICE, SOURCES, practiceKey, type PracticeItem, type SourceId } from '../practice';
+import { LESSONS, hasLesson } from '../practice/lessons';
 
 const PAGE = 60;
 const TOPIC_TITLE: Record<string, string> = Object.fromEntries(TOPICS.map((t) => [t.slug, t.title]));
@@ -19,6 +20,7 @@ export function Practice() {
   const company = params.get('company') ?? '';
   const status = params.get('status') ?? '';
   const q = params.get('q') ?? '';
+  const showAll = params.get('show') === 'all';
 
   const set = (k: string, v: string) => {
     const next = new URLSearchParams(params);
@@ -40,6 +42,7 @@ export function Practice() {
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
     return PRACTICE.filter((p) => {
+      if (!showAll && !hasLesson(p.id)) return false;
       if (source && !p.sources.includes(source)) return false;
       if (group && p.group !== group) return false;
       if (topic && p.topic !== topic) return false;
@@ -51,7 +54,7 @@ export function Practice() {
       if (s && !`${p.title} ${p.summary ?? ''} ${p.tags.join(' ')}`.toLowerCase().includes(s)) return false;
       return true;
     });
-  }, [source, group, topic, diff, company, status, q, done]);
+  }, [source, group, topic, diff, company, status, q, done, showAll]);
 
   const doneInList = list.filter((p) => done.has(practiceKey(p))).length;
   const totals = (Object.keys(SOURCES) as SourceId[]).map((id) => {
@@ -63,9 +66,9 @@ export function Practice() {
     <div className="page">
       <header className="topic-head">
         <div className="eyebrow">Practice sheets</div>
-        <h1>Every sheet, one tracker</h1>
+        <h1>Learn every sheet, one problem at a time</h1>
         <p className="lede">
-          Problems from the big practice sheets in one place, filterable by sheet, topic, difficulty and company. Each links to the original problem. Summaries are our own words; open the problem for the full statement.
+          Each lesson teaches the problem: the intuition, how to spot the pattern, a step-by-step dry run, brute force to optimal with why each step is better, full Java with TC and SC, edge cases and related problems. Everything is written in our own words; open the original for the full statement.
         </p>
       </header>
 
@@ -79,6 +82,15 @@ export function Practice() {
             </div>
           </button>
         ))}
+      </div>
+
+      <div className="show-toggle" role="group" aria-label="Which problems to show">
+        <button className={!showAll ? 'on' : ''} onClick={() => set('show', '')}>
+          Lessons ready ({LESSONS.length})
+        </button>
+        <button className={showAll ? 'on' : ''} onClick={() => set('show', 'all')}>
+          Full sheets ({PRACTICE.length}, most coming soon)
+        </button>
       </div>
 
       <div className="filters">
@@ -156,9 +168,13 @@ function Row({ p, isDone }: { p: PracticeItem; isDone: boolean }) {
       </button>
       <div className="prow-main">
         <div className="prow-top">
-          <a href={p.url} target="_blank" rel="noreferrer" className="prow-title">
-            {p.title}
-          </a>
+          {hasLesson(p.id) ? (
+            <Link to={`/practice/${p.id}`} className="prow-title">
+              {p.title}
+            </Link>
+          ) : (
+            <span className="prow-title soon">{p.title}</span>
+          )}
           {p.diff && <span className={`diff diff-${p.diff.toLowerCase()}`}>{p.diff}</span>}
           {p.rating && <span className="tag">{p.rating}</span>}
         </div>
@@ -181,6 +197,16 @@ function Row({ p, isDone }: { p: PracticeItem; isDone: boolean }) {
               {c.confirmed ? '' : '?'}
             </span>
           ))}
+          {hasLesson(p.id) ? (
+            <Link to={`/practice/${p.id}`} className="tag tag-lesson">
+              Open lesson →
+            </Link>
+          ) : (
+            <span className="tag tag-soon">Lesson coming soon</span>
+          )}
+          <a href={p.url} target="_blank" rel="noreferrer" className="prow-orig">
+            {p.platform} ↗
+          </a>
           {p.solved && (
             <Link to={p.solved} className="tag tag-solved">
               Brute → optimal on DryRun

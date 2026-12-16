@@ -18,6 +18,8 @@ import { AI_TOPICS, AI_VIZ_MAP } from '../src/ai';
 import { AiHome } from '../src/pages/AiHome';
 import { AiTopicPage } from '../src/pages/AiTopicPage';
 import { AiQuestions } from '../src/pages/AiQuestions';
+import { LessonPage } from '../src/pages/LessonPage';
+import { LESSONS } from '../src/practice/lessons';
 
 let failures = 0;
 const fail = (m: string) => {
@@ -88,6 +90,26 @@ for (const p of PRACTICE) {
 }
 console.log(`${PRACTICE.length} practice problems`);
 
+const lessonIds = new Set<string>();
+for (const l of LESSONS) {
+  if (lessonIds.has(l.id)) fail(`duplicate lesson ${l.id}`);
+  lessonIds.add(l.id);
+  if (!ids.has(l.id)) fail(`lesson ${l.id} has no practice item`);
+  if (l.viz && !VIZ[l.viz]) fail(`lesson ${l.id} points at missing visualiser ${l.viz}`);
+  if (!l.approaches.length) fail(`lesson ${l.id} has no approaches`);
+  if (l.approaches[l.approaches.length - 1].level !== 'optimal') fail(`lesson ${l.id} last approach is not optimal`);
+  if (!l.dryRun.steps.length) fail(`lesson ${l.id} has an empty dry run`);
+  if (!l.edgeCases.length) fail(`lesson ${l.id} has no edge cases`);
+  if (!l.related.length) fail(`lesson ${l.id} has no related problems`);
+  if (!l.pattern.signals.length) fail(`lesson ${l.id} has no pattern signals`);
+  for (const r of l.related) {
+    if (r.startsWith('/t/')) {
+      if (!TOPICS.some((t) => `/t/${t.slug}` === r.split('#')[0])) fail(`lesson ${l.id} related topic ${r} missing`);
+    } else if (!ids.has(r)) fail(`lesson ${l.id} related ${r} missing`);
+  }
+}
+console.log(`${LESSONS.length} lessons`);
+
 const aiSlugs = new Set<string>();
 for (const t of AI_TOPICS) {
   if (aiSlugs.has(t.slug)) fail(`duplicate AI topic ${t.slug}`);
@@ -98,7 +120,7 @@ for (const t of AI_TOPICS) {
 }
 console.log(`${AI_TOPICS.length} AI topics, ${AI_TOPICS.reduce((s, t) => s + t.qa.length, 0)} questions, ${Object.keys(AI_VIZ_MAP).length} AI visualisers`);
 
-const routes = ['/', '/cheatsheet', '/practice', '/practice?source=cses', '/nope', '/ai', '/ai/questions', '/ai/questions?mode=mock', ...TOPICS.map((t) => `/t/${t.slug}`), ...AI_TOPICS.map((t) => `/ai/${t.slug}`)];
+const routes = ['/', '/cheatsheet', '/practice', '/practice?source=cses', '/practice?show=all', '/practice/cses-unknown', '/nope', '/ai', '/ai/questions', '/ai/questions?mode=mock', ...TOPICS.map((t) => `/t/${t.slug}`), ...AI_TOPICS.map((t) => `/ai/${t.slug}`), ...LESSONS.map((l) => `/practice/${l.id}`)];
 for (const path of routes) {
   try {
     const html = renderToString(
@@ -109,6 +131,7 @@ for (const path of routes) {
             <Route path="t/:slug" element={<TopicPage />} />
             <Route path="cheatsheet" element={<CheatSheet />} />
             <Route path="practice" element={<Practice />} />
+            <Route path="practice/:id" element={<LessonPage />} />
             <Route path="ai" element={<AiHome />} />
             <Route path="ai/questions" element={<AiQuestions />} />
             <Route path="ai/:slug" element={<AiTopicPage />} />

@@ -2734,3 +2734,202 @@ svg {
   color: var(--text-3);
   padding: 40px 0;
 }
+
+/* ---------- Lessons ---------- */
+.lesson .topic-meta {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lesson-sec {
+  margin-top: 34px;
+}
+.lesson-sec > h2 {
+  margin-bottom: 12px;
+}
+.pattern-name {
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+.dryrun {
+  display: grid;
+  gap: 14px;
+  outline: none;
+}
+.dryrun:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+.dr-input span,
+.dr-state span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 4px;
+}
+.dr-input pre,
+.dr-state pre {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.dr-state pre {
+  background: var(--accent-bg);
+  border-color: transparent;
+  color: var(--text);
+  font-weight: 600;
+}
+.dr-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.dr-steps li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 7px 10px;
+  border-radius: 9px;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.dr-steps li.past {
+  color: var(--text-2);
+}
+.dr-steps li.on {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+}
+.dr-n {
+  font-family: var(--mono);
+  font-size: 12px;
+  min-width: 18px;
+  color: var(--accent);
+}
+.dr-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dr-count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+.lesson-viz {
+  margin-top: 18px;
+}
+.ladder {
+  display: grid;
+  gap: 6px;
+}
+.ladder-step .approach {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  background: var(--surface);
+}
+.gain {
+  margin: 10px 0 10px 14px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--green);
+  color: var(--text-2);
+  font-size: 14.5px;
+}
+.gain span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 2px;
+}
+.lvl-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-right: 6px;
+  vertical-align: 2px;
+  background: var(--surface-2);
+}
+.related {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.rel {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
+.rel small {
+  display: block;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+.rel:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+}
+.rel-soon small {
+  color: var(--text-3);
+}
+.tag-lesson {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  font-weight: 600;
+}
+.tag-soon {
+  border-style: dashed;
+}
+.prow-title.soon {
+  color: var(--text-2);
+}
+.prow-orig {
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+.show-toggle {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 4px 0 12px;
+}
+.show-toggle button {
+  font: inherit;
+  font-size: 13.5px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  cursor: pointer;
+}
+.show-toggle button.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
