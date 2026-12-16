@@ -4,6 +4,7 @@ import { Home } from './pages/Home';
 import { TopicPage } from './pages/TopicPage';
 import { CheatSheet } from './pages/CheatSheet';
 import { NotFound } from './pages/NotFound';
+import { Practice } from './pages/Practice';
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="t/:slug" element={<TopicPage />} />
           <Route path="cheatsheet" element={<CheatSheet />} />
+          <Route path="practice" element={<Practice />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -42,6 +42,7 @@ export function Layout() {
             <NavLink to="/" end>
               Topics
             </NavLink>
+            <NavLink to="/practice">Practice</NavLink>
             <NavLink to="/cheatsheet">Cheat sheet</NavLink>
           </nav>
           <button className="icon-btn" onClick={toggle} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
@@ -72,6 +73,11 @@ export function Layout() {
                 </NavLink>
               );
             })}
+            <div className="side-group">Practice</div>
+            <NavLink to="/practice" className="side-link">
+              <span className="side-num">▦</span>
+              <span className="side-title">All sheets</span>
+            </NavLink>
             <div className="side-group">Reference</div>
             <NavLink to="/cheatsheet" className="side-link">
               <span className="side-num">★</span>

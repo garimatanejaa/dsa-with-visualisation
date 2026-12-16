@@ -12,6 +12,8 @@ import { Home } from '../src/pages/Home';
 import { TopicPage } from '../src/pages/TopicPage';
 import { CheatSheet } from '../src/pages/CheatSheet';
 import { NotFound } from '../src/pages/NotFound';
+import { Practice } from '../src/pages/Practice';
+import { PRACTICE } from '../src/practice';
 
 let failures = 0;
 const fail = (m: string) => {
@@ -73,7 +75,16 @@ for (const t of TOPICS) {
   }
 }
 
-const routes = ['/', '/cheatsheet', '/nope', ...TOPICS.map((t) => `/t/${t.slug}`)];
+const ids = new Set<string>();
+for (const p of PRACTICE) {
+  if (ids.has(p.id)) fail(`duplicate practice id ${p.id}`);
+  ids.add(p.id);
+  if (!/^https:\/\//.test(p.url)) fail(`bad url ${p.id}`);
+  if (p.topic && !TOPICS.some((t) => t.slug === p.topic)) fail(`${p.id} unknown topic ${p.topic}`);
+}
+console.log(`${PRACTICE.length} practice problems`);
+
+const routes = ['/', '/cheatsheet', '/practice', '/practice?source=cses', '/nope', ...TOPICS.map((t) => `/t/${t.slug}`)];
 for (const path of routes) {
   try {
     const html = renderToString(
@@ -83,6 +94,7 @@ for (const path of routes) {
             <Route index element={<Home />} />
             <Route path="t/:slug" element={<TopicPage />} />
             <Route path="cheatsheet" element={<CheatSheet />} />
+            <Route path="practice" element={<Practice />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
