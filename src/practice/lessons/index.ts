@@ -21,10 +21,11 @@ import { CP31_1000_C } from './cp31-1000c';
 import { CP31_1000_D } from './cp31-1000d';
 import { CP31_1000_E } from './cp31-1000e';
 import { CP31_1000_F } from './cp31-1000f';
+import { CP31_1000_G } from './cp31-1000g';
 import type { Lesson } from './types';
 
 export type { Lesson, LessonApproach, DryRunStep } from './types';
 
-export const LESSONS: Lesson[] = [...INTRO_A, ...INTRO_B, ...SORT_A, ...SORT_B, ...DP_A, ...GRAPH_A, ...TREE_A, ...CP31_800_A, ...CP31_800_B, ...CP31_800_C, ...CP31_800_D, ...CP31_900_A, ...CP31_900_B, ...CP31_900_C, ...CP31_900_D, ...CP31_900_E, ...CP31_900_F, ...CP31_1000_A, ...CP31_1000_B, ...CP31_1000_C, ...CP31_1000_D, ...CP31_1000_E, ...CP31_1000_F];
+export const LESSONS: Lesson[] = [...INTRO_A, ...INTRO_B, ...SORT_A, ...SORT_B, ...DP_A, ...GRAPH_A, ...TREE_A, ...CP31_800_A, ...CP31_800_B, ...CP31_800_C, ...CP31_800_D, ...CP31_900_A, ...CP31_900_B, ...CP31_900_C, ...CP31_900_D, ...CP31_900_E, ...CP31_900_F, ...CP31_1000_A, ...CP31_1000_B, ...CP31_1000_C, ...CP31_1000_D, ...CP31_1000_E, ...CP31_1000_F, ...CP31_1000_G];
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
 export const hasLesson = (id: string) => id in LESSON_BY_ID;

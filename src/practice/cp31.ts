@@ -101,6 +101,8 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1691B': { title: 'Shoe Shuffling', topic: 'greedy', tags: ['constructive'], summary: 'Swap shoes so nobody keeps theirs and nobody gets a smaller size.' },
   '1859B': { title: 'Olya and Game with Arrays', topic: 'greedy', tags: ['math'], summary: 'Move one number per array to maximise the sum of minimums.' },
   '1791D': { title: 'Distinct Split', topic: 'arrays-hashing', tags: ['strings', 'prefix counts'], summary: 'Cut a string to maximise distinct letters on both sides.' },
+  '1840C': { title: 'Ski Resort', topic: 'two-pointers', tags: ['counting', 'runs'], summary: 'Count blocks of at least k days that are all cold enough.' },
+  '1725B': { title: 'Basketball Together', topic: 'greedy', tags: ['sorting'], summary: 'Form as many winning teams as possible from players of different power.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
