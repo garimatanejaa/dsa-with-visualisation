@@ -67,6 +67,11 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1606A': { title: 'AB Balance', topic: 'arrays-hashing', tags: ['strings'], summary: 'Fewest edits so "ab" and "ba" appear equally often.' },
   '1582B': { title: 'Luntik and Subsequences', topic: 'recursion-backtracking', tags: ['combinatorics'], summary: 'Count subsequences whose sum is the total minus 1.' },
   '1559A': { title: 'Mocha and Math', topic: 'arrays-hashing', tags: ['bit manipulation'], summary: 'Smallest possible maximum after mirrored AND operations.' },
+  '1543A': { title: 'Exciting Bets', topic: 'arrays-hashing', tags: ['math', 'gcd'], summary: 'Shift two numbers together to make their gcd as large as possible.' },
+  '1537B': { title: 'Bad Boy', topic: 'greedy', tags: ['constructive', 'grid'], summary: 'Place two items in a grid to make a round trip as long as possible.' },
+  '1475A': { title: 'Odd Divisor', topic: 'arrays-hashing', tags: ['math', 'bit manipulation'], summary: 'Does a huge number have an odd divisor above 1?' },
+  '1471A': { title: 'Strange Partition', topic: 'greedy', tags: ['math'], summary: 'Smallest and largest sum of rounded-up shares after merging neighbours.' },
+  '1440B': { title: 'Sum of Medians', topic: 'greedy', tags: ['sorting'], summary: 'Group a sorted list to make the sum of medians as large as possible.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
