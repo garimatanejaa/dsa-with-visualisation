@@ -19,6 +19,21 @@ const RAW = `
 @1700 2050:F 2041:D 2018:C 2006:A 1999:G 1983:D 1982:D 1948:D 1931:F 1893:B 1879:D 1833:F 1829:H 1826:D 1822:G 1792:D 1777:C 1760:G 1735:D 1731:C 1715:C 1709:D 1695:C 1692:H 1690:F 1625:C 1598:D 1594:D 1557:C 1528:B 1516:C
 `;
 
+
+/** Names, topics and our own one-line summaries for problems that have a lesson. */
+const META: Record<string, { title: string; topic: string; tags: string[]; summary: string }> = {
+  '1903A': { title: 'Halloumi Boxes', topic: 'sorting', tags: ['observation', 'sorting'], summary: 'Reversals of length at most k: when can they sort the array?' },
+  '1901A': { title: 'Line Trip', topic: 'greedy', tags: ['greedy', 'gaps'], summary: 'Smallest tank for a round trip with refills along a line.' },
+  '1900A': { title: 'Cover in Water', topic: 'greedy', tags: ['observation', 'strings'], summary: 'Fewest pours when a cell between two full cells fills itself.' },
+  '1899A': { title: 'Game with Integers', topic: 'recursion-backtracking', tags: ['games', 'math'], summary: 'A ±1 game won by landing on a multiple of 3.' },
+  '1896A': { title: 'Jagged Swaps', topic: 'sorting', tags: ['observation', 'sorting'], summary: 'Swap a peak with its right neighbour: can the permutation be sorted?' },
+  '1890A': { title: "Doremy's Paint 3", topic: 'arrays-hashing', tags: ['counting', 'math'], summary: 'Reorder so every adjacent pair has the same sum.' },
+  '1878A': { title: 'How Much Does Daytona Cost?', topic: 'arrays-hashing', tags: ['observation'], summary: 'Is there a block where k is strictly the most common value?' },
+  '1873C': { title: 'Target Practice', topic: 'arrays-hashing', tags: ['grid', 'implementation'], summary: 'Score arrows on a 10×10 target of square rings.' },
+  '1866A': { title: 'Ambitious Kid', topic: 'greedy', tags: ['greedy', 'math'], summary: 'Fewest ±1 steps to make the product of an array zero.' },
+  '1858A': { title: 'Buttons', topic: 'greedy', tags: ['games', 'greedy'], summary: 'Two players, private and shared buttons: who runs out first?' },
+};
+
 /** Ratings whose lists we haven't been able to read yet. */
 export const CP31_PENDING = [1700, 1800, 1900].filter((r) => !RAW.includes(`@${r} `));
 
@@ -29,16 +44,18 @@ function parse(): PracticeItem[] {
     const rating = Number(head.slice(1));
     codes.forEach((code) => {
       const [contest, index] = code.split(':');
+      const m = META[code.replace(':', '')];
       out.push({
         id: `cf-${contest}${index}`,
-        title: `Codeforces ${contest}${index}`,
+        title: m ? `${m.title} (CF ${contest}${index})` : `Codeforces ${contest}${index}`,
         url: `https://codeforces.com/problemset/problem/${contest}/${index}`,
         platform: 'Codeforces',
         sources: ['cp31'],
         group: `Rating ${rating}`,
         rating,
         diff: rating <= 1000 ? 'Easy' : rating <= 1400 ? 'Medium' : 'Hard',
-        tags: [],
+        tags: m?.tags ?? [],
+        ...(m ? { topic: m.topic, summary: m.summary } : {}),
       });
     });
   }

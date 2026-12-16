@@ -5,10 +5,11 @@ import { SORT_B } from './cses-sort-b';
 import { DP_A } from './cses-dp-a';
 import { GRAPH_A } from './cses-graph-a';
 import { TREE_A } from './cses-tree-a';
+import { CP31_800_A } from './cp31-800a';
 import type { Lesson } from './types';
 
 export type { Lesson, LessonApproach, DryRunStep } from './types';
 
-export const LESSONS: Lesson[] = [...INTRO_A, ...INTRO_B, ...SORT_A, ...SORT_B, ...DP_A, ...GRAPH_A, ...TREE_A];
+export const LESSONS: Lesson[] = [...INTRO_A, ...INTRO_B, ...SORT_A, ...SORT_B, ...DP_A, ...GRAPH_A, ...TREE_A, ...CP31_800_A];
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
 export const hasLesson = (id: string) => id in LESSON_BY_ID;
