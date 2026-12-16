@@ -283,6 +283,13 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1760G': { title: "SlavicG's Favorite Problem", topic: 'trees', tags: ['dfs', 'xor', 'hashing'], summary: 'Reach b with XOR zero using at most one teleport.' },
   '1735D': { title: 'Meta-set', topic: 'arrays-hashing', tags: ['combinatorics', 'hashing'], summary: 'Count five-card groups holding two sets.' },
   '1731C': { title: 'Even Subarrays', topic: 'arrays-hashing', tags: ['prefix xor', 'squares'], summary: 'Subarrays whose XOR is not a perfect square.' },
+  '1709D': { title: 'Rorororobot', topic: 'arrays-hashing', tags: ['sparse table', 'math'], summary: 'Robot moving k cells per command around blocked columns.' },
+  '1695C': { title: 'Zero Path', topic: 'dynamic-programming', tags: ['grid dp'], summary: 'Is there a right-down path of 1s and -1s summing to zero?' },
+  '1692H': { title: 'Gambling', topic: 'dynamic-programming', tags: ['kadane', 'grouping'], summary: 'Best value and range to maximise matches minus misses.' },
+  '1690F': { title: 'Shifting String', topic: 'arrays-hashing', tags: ['permutation cycles', 'lcm'], summary: 'First time a string returns under a repeated permutation.' },
+  '1625C': { title: 'Road Optimization', topic: 'dynamic-programming', tags: ['dp'], summary: 'Remove up to k speed signs to minimise travel time.' },
+  '1598D': { title: 'Training Session', topic: 'arrays-hashing', tags: ['combinatorics', 'counting'], summary: 'Triples with all-different topics or difficulties.' },
+  '1594D': { title: 'The Number of Imposters', topic: 'graphs', tags: ['bipartite', 'dfs'], summary: 'Most liars consistent with who-said-what comments.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
