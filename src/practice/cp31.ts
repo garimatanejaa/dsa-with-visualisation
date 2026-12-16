@@ -245,6 +245,12 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1907E': { title: 'Good Triples', topic: 'arrays-hashing', tags: ['combinatorics', 'digits'], summary: 'Count triples summing to n with no digit-sum loss.' },
   '1886C': { title: 'Decreasing String', topic: 'stacks-queues', tags: ['monotonic stack', 'strings'], summary: 'Character at a position after greedy smallest deletions.' },
   '1856C': { title: 'To Become Max', topic: 'binary-search', tags: ['binary search', 'greedy'], summary: 'Largest reachable maximum with limited conditional increments.' },
+  '1833E': { title: 'Round Dance', topic: 'graphs', tags: ['dsu', 'graphs'], summary: 'Fewest and most circles given one remembered neighbour each.' },
+  '1798D': { title: 'Shocking Arrangement', topic: 'greedy', tags: ['constructive', 'prefix sums'], summary: 'Reorder a zero-sum array to keep subarray sums small.' },
+  '1795D': { title: 'Triangle Coloring', topic: 'greedy', tags: ['combinatorics', 'modular inverse'], summary: 'Count best balanced colourings of separate triangles.' },
+  '1781C': { title: 'Equal Frequencies', topic: 'arrays-hashing', tags: ['strings', 'greedy'], summary: 'Fewest changes so every letter appears equally often.' },
+  '1778C': { title: 'Flexible String', topic: 'recursion-backtracking', tags: ['bitmasks', 'strings'], summary: 'Choose up to k letters to rewrite for most matching substrings.' },
+  '1775C': { title: 'Interesting Sequence', topic: 'greedy', tags: ['bitmasks', 'math'], summary: 'Smallest m whose range AND from n equals x.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
