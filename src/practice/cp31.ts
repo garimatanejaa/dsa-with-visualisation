@@ -113,6 +113,10 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1850E': { title: 'Cardboard for Pictures', topic: 'binary-search', tags: ['binary search on answer', 'overflow'], summary: 'Find the border width that uses exactly the given cardboard.' },
   '1842B': { title: 'Tenzing and Books', topic: 'greedy', tags: ['bitmasks', 'greedy'], summary: 'Read from three stacks so the OR of ratings is exactly x.' },
   '1827A': { title: 'Counting Orders', topic: 'sorting', tags: ['combinatorics', 'two pointers'], summary: 'Count arrangements of a that beat b at every position.' },
+  '1826B': { title: 'Lunatic Never Content', topic: 'arrays-hashing', tags: ['gcd', 'math'], summary: 'Largest x that turns the array into a palindrome modulo x.' },
+  '1821B': { title: 'Sort the Subarray', topic: 'two-pointers', tags: ['two pointers', 'sorting'], summary: 'Find the longest segment whose sorting gives the new array.' },
+  '1820B': { title: 'All-Ones Rectangle in Shifted Rows', topic: 'arrays-hashing', tags: ['math', 'strings'], summary: 'Largest rectangle of ones when each row shifts the string right.' },
+  '1797B': { title: 'Li Hua and Pattern', topic: 'arrays-hashing', tags: ['parity', 'matrices'], summary: 'Make a grid match its 180-degree rotation in exactly k flips.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
