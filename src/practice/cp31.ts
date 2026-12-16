@@ -277,6 +277,12 @@ const META: Record<string, { title: string; topic: string; tags: string[]; summa
   '1893B': { title: 'Neutral Tonality', topic: 'greedy', tags: ['sorting', 'lis', 'constructive'], summary: 'Insert b into a to keep the longest increasing run short.' },
   '1879D': { title: 'Sum of XOR Functions', topic: 'arrays-hashing', tags: ['bits', 'prefix xor'], summary: 'Sum of subarray XOR times length over all subarrays.' },
   '1833F': { title: 'Ira and Flamenco', topic: 'sliding-window', tags: ['combinatorics', 'two pointers'], summary: 'Count groups of m distinct levels within a span below m.' },
+  '1826D': { title: 'Running Miles', topic: 'arrays-hashing', tags: ['prefix max', 'dp'], summary: 'Three best sights in a stretch minus its length.' },
+  '1792D': { title: 'Fixed Prefix Permutations', topic: 'trees', tags: ['trie', 'permutations'], summary: 'Best fixed prefix of a product of two permutations.' },
+  '1777C': { title: 'Quiz Master', topic: 'sliding-window', tags: ['two pointers', 'divisors'], summary: 'Cover every topic 1..m with the smallest smartness spread.' },
+  '1760G': { title: "SlavicG's Favorite Problem", topic: 'trees', tags: ['dfs', 'xor', 'hashing'], summary: 'Reach b with XOR zero using at most one teleport.' },
+  '1735D': { title: 'Meta-set', topic: 'arrays-hashing', tags: ['combinatorics', 'hashing'], summary: 'Count five-card groups holding two sets.' },
+  '1731C': { title: 'Even Subarrays', topic: 'arrays-hashing', tags: ['prefix xor', 'squares'], summary: 'Subarrays whose XOR is not a perfect square.' },
 };
 
 /** Ratings whose lists we haven't been able to read yet. */
