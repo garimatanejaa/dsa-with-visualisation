@@ -141,6 +141,7 @@ for (int s = 0; s < n; s++) { long tank = 0; int k; for (k = 0; k < n; k++) { in
   },
   {
     id: 'lc-first-unique-character-in-a-string',
+    viz: 'hash-count',
     gist: 'Find the index of the first character that appears exactly once in a lowercase string, or −1. Here the input is one line with the string (up to 10⁵ letters).',
     example: 'leetcode → 0. loveleetcode → 2. aabb → −1.',
     intuition: 'You cannot tell a character is unique until you have seen the whole string. So count every letter in one pass, then walk the string again and return the first position whose letter has count 1.',

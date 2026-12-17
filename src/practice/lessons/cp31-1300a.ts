@@ -5,6 +5,7 @@ import type { Lesson } from './types';
 export const CP31_1300_A: Lesson[] = [
   {
     id: 'cf-1931D',
+    viz: 'hash-complement',
     gist: 'Count pairs i < j where aᵢ + aⱼ is a multiple of x and aᵢ − aⱼ is a multiple of y.',
     example: 'x = 5, y = 2, a = 1 2 7 4 9 6 → 2.',
     intuition:

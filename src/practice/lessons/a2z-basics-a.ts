@@ -489,6 +489,7 @@ public class Main {
   },
   {
     id: 'a2z-count-frequencies',
+    viz: 'hash-count',
     gist: 'Count how many times each value appears in an array. Here the program reads n and the n values (|value| ≤ 10^9) and prints each distinct value with its count, in increasing order of value.',
     example: 'For 10 5 10 15 10 5 the counts are 5 → 2, 10 → 3, 15 → 1.',
     intuition:
@@ -568,6 +569,7 @@ public class Main {
   },
   {
     id: 'a2z-highest-lowest-frequency',
+    viz: 'hash-count',
     gist: 'Find the value that appears most often and the value that appears least often. Here the program reads n and the values and prints the most frequent and the least frequent value; ties go to the smaller value.',
     example: 'For 10 5 10 15 10 5 the most frequent is 10 (3 times) and the least frequent is 15 (once).',
     intuition:

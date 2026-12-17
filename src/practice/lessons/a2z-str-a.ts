@@ -218,6 +218,7 @@ for (int k = 0; k < n; k++) if ((s.substring(k) + s.substring(0, k)).equals(t)) 
   },
   {
     id: 'a2z-valid-anagram',
+    viz: 'hash-count',
     gist: 'Decide whether two strings contain exactly the same letters with the same counts. Here the program reads two lowercase strings on two lines and prints true or false.',
     example: 'anagram, nagaram → true; rat, car → false.',
     intuition: 'Count letters: add one for each letter of s, subtract one for each letter of t. The strings are anagrams exactly when every count ends at zero.',

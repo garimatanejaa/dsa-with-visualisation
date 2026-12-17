@@ -442,6 +442,7 @@ public class Main {
   },
   {
     id: 'cses-1640',
+    viz: 'hash-complement',
     gist: 'Find two different positions whose values add up to x. Print the positions (1-based) or IMPOSSIBLE.',
     example: 'a = [2, 7, 5, 1], x = 8 → 2 4',
     intuition:

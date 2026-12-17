@@ -14,6 +14,7 @@ public class Main {`;
 export const CO_I: Lesson[] = [
   {
     id: 'lc-contains-duplicate',
+    viz: 'hash-count',
     gist: 'Does any value appear at least twice? Here the first line holds n (up to 10⁵) and the second the numbers (−10⁹ to 10⁹). Print true or false.',
     example: '1 2 3 1 → true. 1 2 3 4 → false.',
     intuition: 'Remember what you have seen. A hash set answers “seen before?” in O(1), so one pass finds the first repeat.',

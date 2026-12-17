@@ -22,6 +22,7 @@ const PRINT = java`
 export const A2Z_ARR_C: Lesson[] = [
   {
     id: 'a2z-two-sum',
+    viz: 'hash-complement',
     gist: 'Find the two positions whose values add up to a target; exactly one such pair exists. Here the program reads n and the target, then the values, and prints the two indices (0-based, smaller first).',
     example: '2 7 11 15 with target 9 → 0 1.',
     intuition: 'For each value x you need its partner target − x. Checking every pair is O(n²). Instead, remember every value you have already passed in a hash map (value → index). When you reach x, look up target − x: if it is there, you have the pair. One pass, and you never pair an element with itself because you look up before inserting. (Sorting with two pointers also works, but loses the original indices unless you carry them along.)',

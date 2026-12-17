@@ -77,6 +77,7 @@ sb.reverse();`, tc: 'O(n)', sc: 'O(n)', why: 'Correct, with one extra reverse.' 
   },
   {
     id: 'lc-check-whether-two-strings-are-almost-equivalent',
+    viz: 'hash-count',
     gist: 'Two words of the same length are almost equivalent if every letter’s count differs between them by at most 3. Print true or false. Here the input is two lines, one word on each (up to 100 lowercase letters).',
     example: 'aaaa, bccb → false (a differs by 4). abcdeef, abaaacc → true.',
     intuition: 'Count letters in the first word up and letters in the second word down in one array of 26. Then each entry is the difference for that letter, and every one must be within −3 and 3.',

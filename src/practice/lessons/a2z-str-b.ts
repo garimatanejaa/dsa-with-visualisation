@@ -18,6 +18,7 @@ const ONE = java`
 export const A2Z_STR_B: Lesson[] = [
   {
     id: 'a2z-frequency-sort',
+    viz: 'hash-count',
     gist: 'Reorder the characters so that more frequent characters come first, each character’s copies together. Here ties go to the smaller character code, so the output is unique. The program reads the string.',
     example: 'tree → eert; Aabb → bbAa.',
     intuition: 'Count each character, then output characters by count from high to low. Counts are at most n, so instead of sorting you can drop each character into a bucket indexed by its count and walk the buckets from n down to 1.',

@@ -8,6 +8,7 @@ import type { Level } from '../lib/types';
 import { PRACTICE, SOURCES, practiceKey } from '../practice';
 import { LESSONS, LESSON_BY_ID, type Lesson } from '../practice/lessons';
 import { VIZ } from '../viz';
+import { InputView, StateView } from '../components/StateView';
 import { NotFound } from './NotFound';
 
 const LEVEL_LABEL: Record<Level, string> = { brute: 'Brute force', better: 'Better', optimal: 'Optimal' };
@@ -212,7 +213,9 @@ function DryRun({ lesson }: { lesson: Lesson }) {
     >
       <div className="dr-input">
         <span>Input</span>
-        <pre>{lesson.dryRun.input}</pre>
+        <div className="dr-visual">
+          <InputView input={lesson.dryRun.input} />
+        </div>
       </div>
       <ol className="dr-steps">
         {steps.map((st, k) => (
@@ -223,8 +226,10 @@ function DryRun({ lesson }: { lesson: Lesson }) {
         ))}
       </ol>
       <div className="dr-state">
-        <span>State after step {i + 1}</span>
-        <pre>{s.state}</pre>
+        <span>After step {i + 1}</span>
+        <div className="dr-visual">
+          <StateView key={i} state={s.state} note={s.note} prev={i > 0 ? steps[i - 1].state : undefined} />
+        </div>
       </div>
       <div className="dr-controls">
         <button className="btn btn-quiet" onClick={() => setI((x) => Math.max(x - 1, 0))} disabled={i === 0}>

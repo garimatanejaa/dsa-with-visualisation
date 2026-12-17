@@ -48,6 +48,7 @@ for (int d = 1; d <= income; d++) total += rateOf(d);`, tc: 'O(income · n)', sc
   },
   {
     id: 'lc-find-subarrays-with-equal-sum',
+    viz: 'hash-count',
     gist: 'Print true if two different length-2 subarrays (starting at different indices) have the same sum, otherwise false. Here the first line holds n (2 to 1000) and the second the numbers (up to 10⁹ in size).',
     example: '4 2 4 → true (4 + 2 = 2 + 4). 1 2 3 4 5 → false. 0 0 0 → true.',
     intuition: 'There are only n − 1 such subarrays. Put each sum in a hash set; seeing a sum twice means two different starts share it.',

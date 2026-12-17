@@ -170,6 +170,7 @@ for (int i = 0; i < n; i++) if (isPal(s.substring(0, i) + s.substring(i + 1))) r
   },
   {
     id: 'lc-count-good-meals',
+    viz: 'hash-complement',
     gist: 'A good meal is two different dishes whose deliciousness adds up to a power of two. Count the good meals (pairs of indices) modulo 10⁹ + 7. Here the first line holds n (up to 10⁵) and the second the values (from 0 to 2²⁰).',
     example: '1 3 5 7 9 → 4. 1 1 1 3 3 3 7 → 15.',
     intuition: 'This is two-sum, repeated for each power of two. Any pair sum is at most 2²¹, so there are only 22 possible targets. For each value, look up how many earlier values equal target − value for every target.',

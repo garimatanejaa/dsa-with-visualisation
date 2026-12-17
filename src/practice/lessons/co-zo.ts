@@ -211,6 +211,7 @@ export const CO_ZO: Lesson[] = [
   },
   {
     id: 'lc-find-the-least-frequent-digit',
+    viz: 'hash-count',
     gist: 'Among the digits that appear in n, print the one that appears least often. Break ties by the smallest digit. The input holds n (1 to 2³¹ − 1).',
     example: '1553322 → 1. 723344511 → 2.',
     intuition: 'Count each digit with a 10-slot array, then pick the smallest count above zero, scanning digits from 0 up so ties go to the smallest digit.',

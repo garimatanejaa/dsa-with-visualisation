@@ -250,6 +250,7 @@ public class Main {
   },
   {
     id: 'cf-1133D',
+    viz: 'hash-count',
     gist: 'Pick a real d to make as many of cᵢ = d·aᵢ + bᵢ zero as possible.',
     example: 'a = 1 2 −1, b = −6 −12 6 → 3, using d = 6.',
     intuition:

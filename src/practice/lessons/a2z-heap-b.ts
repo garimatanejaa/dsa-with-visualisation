@@ -344,6 +344,7 @@ int i = Collections.binarySearch(list, x); list.add(i < 0 ? -i - 1 : i, x);`, tc
   },
   {
     id: 'a2z-top-k-frequent',
+    viz: 'hash-count',
     gist: 'Return the k values that appear most often. To make the answer unique, this program orders them by frequency, highest first, and breaks ties by the smaller value first. It reads “n k” (n up to 10⁵, k at most the number of distinct values) and the values, and prints the k values on one line.',
     example: '1 1 1 2 2 3 with k = 2 → 1 2. 4 4 5 5 6 with k = 2 → 4 5.',
     intuition: 'Count each value. A frequency is at most n, so make buckets 1..n and drop each value in the bucket of its count. Then walk the buckets from the highest count down, taking values (smallest first within a bucket) until you have k.',

@@ -44,6 +44,7 @@ export const CO_ZG: Lesson[] = [
   },
   {
     id: 'lc-find-valid-pair-of-adjacent-digits-in-string',
+    viz: 'hash-count',
     gist: 'A string holds digits 1 to 9. Find the first pair of neighbouring digits that differ, where each of the two digits appears in the whole string exactly as many times as its value. Print that pair, or nothing if there is none. Here the string has 2 to 100 characters.',
     example: '2523533 → 23 (2 appears twice, 3 three times).',
     intuition: 'Count every digit once. Then walk the neighbouring pairs from the left and check the two counts. The first pair that passes is the answer.',
