@@ -1,5 +1,6 @@
 import { CP31 } from './cp31';
 import { CSES } from './cses';
+import { STRIVER } from './striver';
 import type { PracticeItem } from './types';
 
 export { SOURCES } from './types';
@@ -26,5 +27,5 @@ function merge(...lists: PracticeItem[][]): PracticeItem[] {
   return [...byUrl.values()];
 }
 
-export const PRACTICE: PracticeItem[] = merge(CSES, CP31);
+export const PRACTICE: PracticeItem[] = merge(STRIVER, CSES, CP31);
 export const practiceKey = (it: PracticeItem) => `p/${it.id}`;
