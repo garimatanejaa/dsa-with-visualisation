@@ -8,6 +8,7 @@ import { SORT_D } from './cses-sort-d';
 import { DP_A } from './cses-dp-a';
 import { DP_B } from './cses-dp-b';
 import { GRAPH_A } from './cses-graph-a';
+import { GRAPH_B } from './cses-graph-b';
 import { TREE_A } from './cses-tree-a';
 import { RANGE_A } from './cses-range-a';
 import { RANGE_B } from './cses-range-b';
@@ -87,6 +88,6 @@ import type { Lesson } from './types';
 
 export type { Lesson, LessonApproach, DryRunStep } from './types';
 
-export const LESSONS: Lesson[] = [...INTRO_A, ...INTRO_B, ...INTRO_C, ...SORT_A, ...SORT_B, ...SORT_C, ...SORT_D, ...DP_A, ...DP_B, ...GRAPH_A, ...TREE_A, ...RANGE_A, ...RANGE_B, ...RANGE_C, ...RANGE_D, ...MATH_A, ...MATH_B, ...MATH_C, ...MATH_D, ...MATH_E, ...MATH_F, ...STRING_A, ...STRING_B, ...STRING_C, ...STRING_D, ...CP31_800_A, ...CP31_800_B, ...CP31_800_C, ...CP31_800_D, ...CP31_900_A, ...CP31_900_B, ...CP31_900_C, ...CP31_900_D, ...CP31_900_E, ...CP31_900_F, ...CP31_1000_A, ...CP31_1000_B, ...CP31_1000_C, ...CP31_1000_D, ...CP31_1000_E, ...CP31_1000_F, ...CP31_1000_G, ...CP31_1100_A, ...CP31_1100_B, ...CP31_1100_C, ...CP31_1100_D, ...CP31_1100_E, ...CP31_1100_F, ...CP31_1200_A, ...CP31_1200_B, ...CP31_1200_C, ...CP31_1200_D, ...CP31_1200_E, ...CP31_1200_F, ...CP31_1200_G, ...CP31_1300_A, ...CP31_1300_B, ...CP31_1300_C, ...CP31_1300_D, ...CP31_1300_E, ...CP31_1300_F, ...CP31_1300_G, ...CP31_1400_A, ...CP31_1400_B, ...CP31_1400_C, ...CP31_1400_D, ...CP31_1400_E, ...CP31_1400_F, ...CP31_1500_A, ...CP31_1500_B, ...CP31_1500_C, ...CP31_1500_D, ...CP31_1500_E, ...CP31_1500_F, ...CP31_1600_A, ...CP31_1600_B, ...CP31_1600_C, ...CP31_1600_D, ...CP31_1600_E, ...CP31_1700_A, ...CP31_1700_B, ...CP31_1700_C, ...CP31_1700_D, ...CP31_1700_E, ...CP31_1700_F];
+export const LESSONS: Lesson[] = [...INTRO_A, ...INTRO_B, ...INTRO_C, ...SORT_A, ...SORT_B, ...SORT_C, ...SORT_D, ...DP_A, ...DP_B, ...GRAPH_A, ...GRAPH_B, ...TREE_A, ...RANGE_A, ...RANGE_B, ...RANGE_C, ...RANGE_D, ...MATH_A, ...MATH_B, ...MATH_C, ...MATH_D, ...MATH_E, ...MATH_F, ...STRING_A, ...STRING_B, ...STRING_C, ...STRING_D, ...CP31_800_A, ...CP31_800_B, ...CP31_800_C, ...CP31_800_D, ...CP31_900_A, ...CP31_900_B, ...CP31_900_C, ...CP31_900_D, ...CP31_900_E, ...CP31_900_F, ...CP31_1000_A, ...CP31_1000_B, ...CP31_1000_C, ...CP31_1000_D, ...CP31_1000_E, ...CP31_1000_F, ...CP31_1000_G, ...CP31_1100_A, ...CP31_1100_B, ...CP31_1100_C, ...CP31_1100_D, ...CP31_1100_E, ...CP31_1100_F, ...CP31_1200_A, ...CP31_1200_B, ...CP31_1200_C, ...CP31_1200_D, ...CP31_1200_E, ...CP31_1200_F, ...CP31_1200_G, ...CP31_1300_A, ...CP31_1300_B, ...CP31_1300_C, ...CP31_1300_D, ...CP31_1300_E, ...CP31_1300_F, ...CP31_1300_G, ...CP31_1400_A, ...CP31_1400_B, ...CP31_1400_C, ...CP31_1400_D, ...CP31_1400_E, ...CP31_1400_F, ...CP31_1500_A, ...CP31_1500_B, ...CP31_1500_C, ...CP31_1500_D, ...CP31_1500_E, ...CP31_1500_F, ...CP31_1600_A, ...CP31_1600_B, ...CP31_1600_C, ...CP31_1600_D, ...CP31_1600_E, ...CP31_1700_A, ...CP31_1700_B, ...CP31_1700_C, ...CP31_1700_D, ...CP31_1700_E, ...CP31_1700_F];
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
 export const hasLesson = (id: string) => id in LESSON_BY_ID;
