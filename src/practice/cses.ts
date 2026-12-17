@@ -181,13 +181,13 @@ const RAW = `
 2182|Divisor Analysis|Count, sum and product of divisors from a prime factorisation.
 2185|Prime Multiples|Numbers up to n divisible by at least one given prime (inclusion-exclusion).
 2417|Counting Coprime Pairs|Count coprime pairs in an array (Möbius).
-3396|Next Prime|
+3396|Next Prime|Smallest prime above n, up to 10^12 (Miller–Rabin).
 1079|Binomial Coefficients|nCk mod p for many queries (factorials + inverses).
 1715|Creating Strings II|Distinct permutations of a string, counted mod p.
 1716|Distributing Apples|Ways to give m apples to n children (stars and bars).
 1717|Christmas Party|Count derangements.
-3397|Permutation Order|
-3398|Permutation Rounds|
+3397|Permutation Order|k-th permutation and the rank of a permutation (factorial digits).
+3398|Permutation Rounds|Rounds until a permutation returns: LCM of cycle lengths.
 2064|Bracket Sequences I|Count valid bracket sequences of length n (Catalan).
 2187|Bracket Sequences II|Count completions of a given bracket prefix.
 2209|Counting Necklaces|Distinct necklaces up to rotation (Burnside).
@@ -196,9 +196,9 @@ const RAW = `
 1096|Throwing Dice|Ways to reach sum n with dice for huge n (matrix power).
 1723|Graph Paths I|Paths of exactly k edges between two nodes (matrix power).
 1724|Graph Paths II|Shortest path using exactly k edges (min-plus matrix power).
-3154|System of Linear Equations|
-3355|Sum of Four Squares|
-3406|Triangle Number Sums|
+3154|System of Linear Equations|Solve equations modulo a prime with Gaussian elimination.
+3355|Sum of Four Squares|Write n as four squares using a two-square table.
+3406|Triangle Number Sums|Fewest triangle numbers summing to n: 1, 2 or 3.
 1725|Dice Probability|Probability the dice sum lands in a range.
 1726|Moving Robots|Expected number of empty squares after robots move randomly.
 1727|Candy Lottery|Expected maximum of n random draws.
