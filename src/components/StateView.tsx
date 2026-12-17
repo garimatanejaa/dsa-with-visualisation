@@ -4,6 +4,7 @@ import { Cells, Chips, type Tone } from './parts';
 export type Piece =
   | { kind: 'cells'; label: string; values: string[] }
   | { kind: 'map'; label: string; items: string[] }
+  | { kind: 'groups'; groups: string[][] }
   | { kind: 'var'; label: string; value: string }
   | { kind: 'text'; text: string };
 
@@ -64,8 +65,11 @@ export function parseState(state: string): Piece[] {
   // "label = 1, 2, 3" or "1, 2, 3": one row of cells.
   const whole = piece(state);
   if (whole.kind === 'cells') return [whole];
-  // "1 2 3 | 4 5": two rows.
+  // "0 | 0 2 1 1 | 2": one array split into regions.
   if (state.includes(' | ')) {
+    const groups = state.split(' | ').map((g) => g.trim().split(/\s+/).filter(Boolean));
+    if (groups.length <= 4 && groups.every((g) => g.length >= 1 && g.length <= 16 && g.every((t) => /^[-−]?\d+$|^_$/.test(t))))
+      return [{ kind: 'groups', groups }];
     const rows = state.split(' | ').map(piece);
     if (rows.every((r) => r.kind === 'cells')) return rows;
   }
@@ -100,7 +104,27 @@ export function StateView({ state, prev, note }: { state: string; prev?: string;
           p.items.forEach((it, i) => {
             if (old && !old.items.includes(it)) tone[i] = 'pick';
           });
-          return <Chips key={k} label={p.label || 'set'} items={p.items} tone={tone} empty="empty" />;
+          return <Chips key={k} label={p.label || (p.items.some((x) => x.includes('→')) ? 'map' : 'set')} items={p.items} tone={tone} empty="empty" />;
+        }
+        if (p.kind === 'groups') {
+          const flatOld = before.length === 1 && before[0].kind === 'groups' ? before[0].groups.flat() : null;
+          let at = 0;
+          return (
+            <div key={k} className="sv-groups">
+              {p.groups.map((g, gi) => {
+                const tone: Record<number, Tone> = {};
+                g.forEach((v, i) => {
+                  if (flatOld && flatOld[at + i] !== v) tone[i] = 'cur';
+                });
+                at += g.length;
+                return (
+                  <div key={gi} className="sv-group">
+                    <Cells values={g} tone={tone} showIndex={false} />
+                  </div>
+                );
+              })}
+            </div>
+          );
         }
         if (p.kind === 'text') return <div key={k} className="sv-text">{p.text}</div>;
         return null;

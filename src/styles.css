@@ -3026,3 +3026,15 @@ svg {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent-bg);
 }
+
+.sv-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.sv-group {
+  padding: 4px 6px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
