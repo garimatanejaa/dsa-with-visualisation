@@ -793,4 +793,213 @@ ${READER}
     ],
     related: ['cses-1740', 'cses-2191', 'cses-1651'],
   },
+  {
+    id: 'cses-1742',
+    gist: 'A robot starts at (0,0) and follows n moves like "U 2" or "L 5". It stops the moment it reaches a point it has already visited. Print how far it moved in total.',
+    example: 'U 2, R 3, D 1, L 5, U 2: on the L 5 move it reaches (0,1), which the first move passed, after 3 steps. Total 2 + 3 + 1 + 3 = 9.',
+    intuition:
+      'Steps can number 10^11, so walking cell by cell is impossible; think in segments. "The path so far never touches itself" is monotone: once a prefix of moves collides, every longer prefix does too. So binary search the longest prefix that is still a simple path. Checking a prefix is a sweep-line count: every pair of consecutive perpendicular moves touches exactly once at their corner, so the path is simple exactly when the number of touching horizontal–vertical pairs equals the number of such corners, and no two parallel moves on the same line overlap except end to end as neighbours. Then the first bad move is checked against all earlier moves to find the exact step where it hits.',
+    pattern: { name: 'Binary search on a monotone property + sweep-line check', signals: ['Find the first time something goes wrong', 'Each check is easy on a fixed set but hard incrementally', 'Huge lengths: work with segments, not cells'] },
+    dryRun: {
+      input: 'U 2, R 3, D 1, L 5, U 2',
+      steps: [
+        { note: 'Segments: (0,0)–(0,2), (0,2)–(3,2), (3,2)–(3,1), (3,1)–(−2,1), (−2,1)–(−2,3).', state: '' },
+        { note: 'Prefix of 3 moves: corners 2, touching perpendicular pairs 2, no parallel overlap. Simple.', state: 'k = 3 ok' },
+        { note: 'Prefix of 4: the L 5 move also touches the first move at (0,1). Pairs 4 vs corners 3. Not simple.', state: 'k = 4 bad' },
+        { note: 'So move 4 is the first to hit. Against move 1 it meets x = 0, which is 3 steps from (3,1).', state: 'first hit at step 3' },
+        { note: 'Answer: 2 + 3 + 1 for the first three moves, plus 3.', state: '9' },
+      ],
+    },
+    approaches: [
+      {
+        level: 'brute',
+        name: 'Walk every step with a visited set',
+        idea: 'Move one unit at a time and stop when the new cell is already in the set.',
+        code: java`
+Set<Long> seen = new HashSet<>(); seen.add(key(0, 0));
+for (Move mv : moves) for (int s = 0; s < mv.len; s++) {
+    x += mv.dx; y += mv.dy; dist++;
+    if (!seen.add(key(x, y))) { System.out.println(dist); return; }
+}`,
+        tc: 'O(total length)',
+        sc: 'O(total length)',
+        why: 'The path can be 10^11 steps long.',
+      },
+      {
+        level: 'better',
+        name: 'Each new segment against all earlier ones',
+        idea: 'For move i, find the first point on it that lies on any earlier segment.',
+        code: java`
+for (int i = 0; i < n; i++) {
+    long best = INF;
+    for (int j = 0; j < i; j++) best = Math.min(best, firstHit(i, j));
+    if (best < INF) { System.out.println(total + best); return; }
+    total += len[i];
+}`,
+        tc: 'O(n²)',
+        sc: 'O(n)',
+        why: 'A long spiral never collides, so this does 5·10^9 checks.',
+        gain: 'Independent of lengths; only the number of moves matters.',
+      },
+      {
+        level: 'optimal',
+        name: 'Binary search the longest simple prefix, check with a sweep',
+        idea: 'O(n log n) check, O(log n) checks, then one O(n) scan for the exact hit.',
+        code: java`
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    static DataInputStream in = new DataInputStream(new BufferedInputStream(System.in, 1 << 16));
+
+    static int nextChar() throws IOException {
+        int b = in.read();
+        while (b <= ' ') b = in.read();
+        return b;
+    }
+
+    static long nextLong() throws IOException {
+        int b = in.read();
+        while (b < '0' || b > '9') b = in.read();
+        long r = 0;
+        while (b >= '0' && b <= '9') { r = r * 10 + (b - '0'); b = in.read(); }
+        return r;
+    }
+
+    static final long OFF = 1L << 37;                 // shifts coordinates (|c| ≤ 10^11) to non-negative
+    static final long MASK = (1 << 17) - 1;
+    static long[] px, py, lox, hix, loy, hiy, len;
+    static int[] dx, dy;
+    static boolean[] hor;
+
+    static int lowerBound(long[] a, int n, long v) { int l = 0, r = n; while (l < r) { int m = (l + r) >>> 1; if (a[m] < v) l = m + 1; else r = m; } return l; }
+    static int upperBound(long[] a, int n, long v) { int l = 0, r = n; while (l < r) { int m = (l + r) >>> 1; if (a[m] <= v) l = m + 1; else r = m; } return l; }
+
+    static int unique(long[] a, int n) { Arrays.sort(a, 0, n); int u = 0; for (int i = 0; i < n; i++) if (u == 0 || a[i] != a[u - 1]) a[u++] = a[i]; return u; }
+
+    // Parallel segments on the same line may only meet end to end, and only if they are consecutive moves.
+    static boolean parallelOk(int[] ids, int c, boolean horiz) {
+        if (c < 2) return true;
+        long[] fixed = new long[c];
+        for (int t = 0; t < c; t++) fixed[t] = horiz ? loy[ids[t]] : lox[ids[t]];
+        int u = unique(fixed, c);
+        long[] keys = new long[c];
+        for (int t = 0; t < c; t++) { int i = ids[t]; keys[t] = (((horiz ? lox[i] : loy[i]) + OFF) << 17) | i; }
+        Arrays.sort(keys);                              // by start along the line
+        int[] start = new int[u + 1], rank = new int[c];
+        for (int t = 0; t < c; t++) { int i = (int) (keys[t] & MASK); rank[t] = lowerBound(fixed, u, horiz ? loy[i] : lox[i]); start[rank[t] + 1]++; }
+        for (int r = 0; r < u; r++) start[r + 1] += start[r];
+        int[] order = new int[c];
+        for (int t = 0; t < c; t++) order[start[rank[t]]++] = (int) (keys[t] & MASK);   // stable: grouped by line
+        for (int t = 1; t < c; t++) {
+            int i = order[t], p = order[t - 1];
+            long fi = horiz ? loy[i] : lox[i], fp = horiz ? loy[p] : lox[p];
+            if (fi != fp) continue;
+            long lo = horiz ? lox[i] : loy[i], prevHi = horiz ? hix[p] : hiy[p];
+            if (lo < prevHi) return false;
+            if (lo == prevHi && Math.abs(i - p) != 1) return false;
+        }
+        return true;
+    }
+
+    // Do the first k moves form a path that never touches itself?
+    static boolean check(int k) {
+        long corners = 0;
+        for (int i = 1; i < k; i++) if (hor[i] != hor[i - 1]) corners++;
+        int[] hs = new int[k], vs = new int[k];
+        int hc = 0, vc = 0;
+        for (int i = 0; i < k; i++) if (hor[i]) hs[hc++] = i; else vs[vc++] = i;
+        if (!parallelOk(hs, hc, true) || !parallelOk(vs, vc, false)) return false;
+
+        long[] ys = new long[hc];
+        for (int t = 0; t < hc; t++) ys[t] = loy[hs[t]];
+        int u = unique(ys, hc);
+        long[] ev = new long[2 * hc + vc];
+        int m = 0;
+        for (int t = 0; t < hc; t++) {
+            int i = hs[t];
+            ev[m++] = (((lox[i] + OFF) * 4 + 0) << 17) | i;    // horizontal starts
+            ev[m++] = (((hix[i] + OFF) * 4 + 2) << 17) | i;    // horizontal ends
+        }
+        for (int t = 0; t < vc; t++) { int i = vs[t]; ev[m++] = (((lox[i] + OFF) * 4 + 1) << 17) | i; }
+        Arrays.sort(ev, 0, m);
+        int[] bit = new int[u + 1];
+        long touching = 0;
+        for (int e = 0; e < m; e++) {
+            int i = (int) (ev[e] & MASK), type = (int) ((ev[e] >> 17) & 3);
+            if (type != 1) {
+                int v = type == 0 ? 1 : -1;
+                for (int p = lowerBound(ys, u, loy[i]) + 1; p <= u; p += p & -p) bit[p] += v;
+            } else {
+                int a = lowerBound(ys, u, loy[i]), b = upperBound(ys, u, hiy[i]);
+                for (int p = b; p > 0; p -= p & -p) touching += bit[p];
+                for (int p = a; p > 0; p -= p & -p) touching -= bit[p];
+                if (touching > corners) return false;
+            }
+        }
+        return true;                                    // touching ≥ corners always, so it equals
+    }
+
+    // Smallest step t ≥ 1 on move k that lands on segment j, or MAX if none.
+    static long firstHit(int k, int j) {
+        long lo = 0, hi = len[k];
+        long[][] box = { { lox[j], hix[j] }, { loy[j], hiy[j] } };
+        long[] s = { px[k], py[k] };
+        int[] d = { dx[k], dy[k] };
+        for (int a = 0; a < 2; a++) {
+            if (d[a] == 0) { if (s[a] < box[a][0] || s[a] > box[a][1]) return Long.MAX_VALUE; }
+            else {
+                long t1 = (box[a][0] - s[a]) * d[a], t2 = (box[a][1] - s[a]) * d[a];
+                lo = Math.max(lo, Math.min(t1, t2)); hi = Math.min(hi, Math.max(t1, t2));
+            }
+        }
+        lo = Math.max(lo, 1);                           // step 0 is where we already stand
+        return lo <= hi ? lo : Long.MAX_VALUE;
+    }
+
+    public static void main(String[] args) throws IOException {
+        int n = (int) nextLong();
+        px = new long[n + 1]; py = new long[n + 1];
+        lox = new long[n]; hix = new long[n]; loy = new long[n]; hiy = new long[n]; len = new long[n];
+        dx = new int[n]; dy = new int[n]; hor = new boolean[n];
+        for (int i = 0; i < n; i++) {
+            int c = nextChar();
+            len[i] = nextLong();
+            dx[i] = c == 'R' ? 1 : c == 'L' ? -1 : 0;
+            dy[i] = c == 'U' ? 1 : c == 'D' ? -1 : 0;
+            hor[i] = dy[i] == 0;
+            px[i + 1] = px[i] + dx[i] * len[i];
+            py[i + 1] = py[i] + dy[i] * len[i];
+            lox[i] = Math.min(px[i], px[i + 1]); hix[i] = Math.max(px[i], px[i + 1]);
+            loy[i] = Math.min(py[i], py[i + 1]); hiy[i] = Math.max(py[i], py[i + 1]);
+        }
+        int lo = 1, hi = n;                             // the longest prefix that stays simple
+        while (lo < hi) {
+            int mid = (lo + hi + 1) >>> 1;
+            if (check(mid)) lo = mid; else hi = mid - 1;
+        }
+        long total = 0;
+        for (int i = 0; i < lo; i++) total += len[i];
+        if (lo < n) {
+            long best = Long.MAX_VALUE;
+            for (int j = 0; j < lo; j++) best = Math.min(best, firstHit(lo, j));
+            total += best;
+        }
+        System.out.println(total);
+    }
+}`,
+        tc: 'O(n log² n)',
+        sc: 'O(n)',
+        why: 'About 17 checks, each a sort plus a Fenwick sweep.',
+        gain: 'A spiral of 10^5 moves that never collides is handled in well under a second.',
+      },
+    ],
+    edgeCases: [
+      'Turning straight back (U 5 then D 3) collides after 1 step.',
+      'Two moves in the same direction in a row meet only at their shared end, which is allowed.',
+      'The step that lands on the visited point counts in the total.',
+      'Coordinates reach 10^11, so all positions are long.',
+    ],
+    related: ['cses-1740', 'cses-2192', '/t/binary-search'],
+  },
 ];
