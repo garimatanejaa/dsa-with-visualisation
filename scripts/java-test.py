@@ -1,8 +1,10 @@
-"""Compile every lesson's full Java program and run it on the tests in java-tests.json."""
-import json, os, subprocess, sys, tempfile
+"""Compile every lesson's full Java program and run it on the tests in scripts/java-tests/."""
+import glob, gzip, json, os, subprocess, sys, tempfile
 
 lessons = json.load(open(sys.argv[1]))
-tests = json.load(open(os.path.join(os.path.dirname(__file__), 'java-tests.json')))
+tests = {}
+for f in glob.glob(os.path.join(os.path.dirname(__file__), 'java-tests', '*.json.gz')):
+    tests[os.path.basename(f)[:-len('.json.gz')]] = json.load(gzip.open(f, 'rt'))
 norm = lambda s: '\n'.join(line.rstrip() for line in s.strip().splitlines())
 fails = 0
 programs = 0
