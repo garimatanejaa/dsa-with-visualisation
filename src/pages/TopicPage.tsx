@@ -7,6 +7,7 @@ import { toggleDone, useDone } from '../lib/progress';
 import type { Level, Problem, Topic } from '../lib/types';
 import { VIZ } from '../viz';
 import { NotFound } from './NotFound';
+import { PROBLEM_LINKS } from '../content/links';
 
 const LEVEL_LABEL: Record<Level, string> = { brute: 'Brute force', better: 'Better', optimal: 'Optimal' };
 
@@ -196,6 +197,7 @@ function ProblemCard({ topic, p, n, isDone }: { topic: Topic; p: Problem; n: num
       </header>
       <p className="statement">{p.statement}</p>
       {p.example && <pre className="example">{p.example}</pre>}
+      <ProblemVisual id={p.id} topicViz={topic.viz} />
 
       <div className="levels" role="tablist" aria-label="Approaches">
         {p.approaches.map((x) => (
@@ -230,5 +232,30 @@ function ProblemCard({ topic, p, n, isDone }: { topic: Topic; p: Problem; n: num
         </p>
       )}
     </article>
+  );
+}
+
+function ProblemVisual({ id, topicViz }: { id: string; topicViz: string }) {
+  const link = PROBLEM_LINKS[id];
+  const def = link?.viz ? VIZ[link.viz] : undefined;
+  const lesson = link?.lesson;
+  const [open, setOpen] = useState(!!def && link?.viz !== topicViz);
+  if (!def && !lesson) return null;
+  return (
+    <div className="problem-visual">
+      <div className="problem-visual-bar">
+        {def && (
+          <button className="pv-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+            {open ? '▾ Hide visualiser' : `▸ Visualise: ${def.title}`}
+          </button>
+        )}
+        {lesson && (
+          <Link className="pv-lesson" to={`/practice/${lesson}`}>
+            Step-by-step dry run →
+          </Link>
+        )}
+      </div>
+      {def && open && <Visualizer key={id} def={def} />}
+    </div>
   );
 }
