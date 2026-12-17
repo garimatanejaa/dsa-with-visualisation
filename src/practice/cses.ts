@@ -24,10 +24,10 @@ const RAW = `
 1622|Creating Strings|Generate all distinct permutations of a string in sorted order.
 1623|Apple Division|Split apples into two groups with the smallest weight difference (subsets).
 1624|Chessboard and Queens|Count 8-queen placements on a board with blocked squares.
-3399|Raab Game I|
-3419|Mex Grid Construction|
+3399|Raab Game I|Build two card orders that give each player a set number of wins.
+3419|Mex Grid Construction|Fill a grid where each cell is the smallest number missing from its row and column so far.
 3217|Knight Moves Grid|Minimum knight moves from the corner to every square (BFS).
-3311|Grid Coloring I|
+3311|Grid Coloring I|Recolour every cell so it changes and no two neighbours match.
 2431|Digit Queries|Find the k-th digit of the string 123456789101112...
 1743|String Reorder|Lexicographically smallest rearrangement with no equal neighbours.
 1625|Grid Path Description|Count 7×7 grid paths matching a pattern with wildcards (pruned backtracking).
