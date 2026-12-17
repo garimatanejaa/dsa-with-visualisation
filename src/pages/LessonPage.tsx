@@ -40,7 +40,7 @@ export function LessonPage() {
             {isDone ? '✓ Solved' : 'Mark solved'}
           </button>
           <a className="btn btn-quiet" href={item.url} target="_blank" rel="noreferrer">
-            Full statement on {item.platform} ↗
+            {item.platform === 'Other' && item.sources.includes('striver') ? 'Find it on Striver’s sheet' : `Full statement on ${item.platform}`} ↗
           </a>
           <Link className="btn btn-quiet" to={`/practice?source=${item.sources[0]}`}>
             Back to sheet
