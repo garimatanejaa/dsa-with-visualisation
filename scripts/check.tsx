@@ -14,7 +14,8 @@ import { CheatSheet } from '../src/pages/CheatSheet';
 import { NotFound } from '../src/pages/NotFound';
 import { Practice } from '../src/pages/Practice';
 import { PRACTICE } from '../src/practice';
-import { AI_TOPICS, AI_VIZ_MAP } from '../src/ai';
+import { AI_BY_SLUG, AI_TOPICS, AI_VIZ_MAP, ROLE_PATHS } from '../src/ai';
+import { EXTRA_QA } from '../src/ai/extra';
 import { AiHome } from '../src/pages/AiHome';
 import { AiTopicPage } from '../src/pages/AiTopicPage';
 import { AiQuestions } from '../src/pages/AiQuestions';
@@ -118,6 +119,9 @@ for (const t of AI_TOPICS) {
   if (t.qa.length < 5) fail(`AI topic ${t.slug} has only ${t.qa.length} questions`);
   for (const r of t.reading) if (!/^https?:\/\//.test(r.url)) fail(`AI topic ${t.slug} bad link ${r.url}`);
 }
+for (const k of Object.keys(EXTRA_QA)) if (!AI_BY_SLUG[k]) fail(`extra questions for unknown AI topic ${k}`);
+for (const r of ROLE_PATHS) for (const st of r.steps) if (!AI_BY_SLUG[st.slug]) fail(`role path ${r.id} points at unknown AI topic ${st.slug}`);
+if (new Set(AI_TOPICS.map((t) => t.slug)).size !== AI_TOPICS.length) fail('duplicate AI topic slug');
 console.log(`${AI_TOPICS.length} AI topics, ${AI_TOPICS.reduce((s, t) => s + t.qa.length, 0)} questions, ${Object.keys(AI_VIZ_MAP).length} AI visualisers`);
 
 const routes = ['/', '/cheatsheet', '/practice', '/practice?source=cses', '/practice?show=all', '/practice/cses-unknown', '/nope', '/ai', '/ai/questions', '/ai/questions?mode=mock', ...TOPICS.map((t) => `/t/${t.slug}`), ...AI_TOPICS.map((t) => `/ai/${t.slug}`), ...LESSONS.map((l) => `/practice/${l.id}`)];
