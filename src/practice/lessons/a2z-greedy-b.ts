@@ -232,7 +232,7 @@ for (int i = n - 2; i >= 0; i--) right[i] = r[i] > r[i + 1] ? right[i + 1] + 1 :
     example: '[1,3] [6,9] + [2,5] → [1,5] [6,9]. [1,2] [3,5] [6,7] [8,10] [12,16] + [4,8] → [1,2] [3,10] [12,16].',
     intuition: 'The list splits into three parts: intervals that end before the new one starts (copy them), intervals that overlap it (absorb them by widening the new interval), and intervals that start after it ends (copy them). One left-to-right pass handles all three.',
     pattern: { name: 'Three-phase sweep over sorted intervals', signals: ['Sorted, non-overlapping input', 'Insert and merge one item'] },
-    viz: 'activity',
+    viz: 'intervals',
     dryRun: {
       input: '[1,2] [3,5] [6,7] [8,10] [12,16] + [4,8]',
       steps: [

@@ -223,6 +223,7 @@ for (int t : pos) { int c = 0; for (int p : pos) if ((p - t) % 2 != 0) c++; best
     example: '−3 2 −3 4 2 → 5. 1 2 → 1.',
     intuition: 'The running total is startValue plus a prefix sum. Its lowest point is startValue + (lowest prefix sum). That must be at least 1, so startValue = 1 − lowest prefix, but never less than 1.',
     pattern: { name: 'Minimum prefix sum', signals: ['A running total must stay above a floor', 'Choose the starting offset'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: '−3 2 −3 4 2',
       steps: [

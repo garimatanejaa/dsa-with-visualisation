@@ -233,6 +233,7 @@ for (int i = 0; i < n; i++) { Set<Character> seen = new HashSet<>(); for (int j 
     example: '4 3 2 1 2 3 1 → 2. 1 2 3 4 → 3.',
     intuition: 'Compare the two ends. If they’re equal, they match: move both inward. If the left is smaller, it must grow, and the only way is to merge it with its neighbour; likewise for the right. Because values are positive, the smaller end can’t match anything else first, so merging it is forced and the greedy is optimal.',
     pattern: { name: 'Two pointers from the ends', signals: ['Make a sequence symmetric', 'Merges only grow values'] },
+    viz: 'two-pointers',
     dryRun: {
       input: '4 3 2 1 2 3 1',
       steps: [

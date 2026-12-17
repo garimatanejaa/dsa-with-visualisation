@@ -19,6 +19,7 @@ export const RANGE_A: Lesson[] = [
     intuition:
       'Adding the range again for every question repeats the same work. Instead store pre[i] = sum of the first i values once. The sum from a to b is everything up to b minus everything before a: pre[b] − pre[a−1]. Each question then costs one subtraction.',
     pattern: { name: 'Prefix sums', signals: ['Array never changes', 'Many range-sum questions', 'Sum is "reversible": you can subtract a prefix away'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: 'x = 3 2 4 5 1 1 5 3, queries (2,4), (5,6)',
       steps: [
@@ -360,6 +361,7 @@ ${READER}
     intuition:
       'XOR undoes itself: v ^ v = 0. So, exactly like prefix sums, store px[i] = x1 ^ … ^ xi. Then px[b] ^ px[a−1] cancels everything before a and leaves only the range.',
     pattern: { name: 'Prefix XOR', signals: ['Array never changes', 'Range XOR questions', 'The operation has an inverse (XOR is its own inverse)'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: 'x = 3 2 4 5 1 1 5 3, queries (2,4), (5,6)',
       steps: [

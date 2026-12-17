@@ -334,6 +334,7 @@ export const CO_ZW: Lesson[] = [
     example: 'quality [10, 20, 5], wage [70, 50, 30], k = 2 → hire workers 0 and 2 at 7 per unit of quality: 70 + 35 = 105.00000.',
     intuition: 'In any group, the pay rate per unit of quality is set by the most demanding worker: the one with the highest wage/quality ratio. So sort workers by that ratio. When worker i is the one setting the rate, the cost is ratio[i] × (total quality of the group), and the best group is the k − 1 cheapest-quality workers among those before i, plus i. A max-heap keeps the k smallest qualities seen so far.',
     pattern: { name: 'Sort by ratio, heap of smallest k', signals: ['Pay in proportion to a measure', 'Choose exactly k to minimise a product of max ratio and sum'] },
+    viz: 'heap',
     dryRun: {
       input: 'quality [10, 20, 5], wage [70, 50, 30], k = 2',
       steps: [

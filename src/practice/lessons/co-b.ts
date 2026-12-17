@@ -320,6 +320,7 @@ boolean[] seen = new boolean[n + 2]; for (int v : a) if (v > 0 && v <= n) seen[v
     example: '/home/ → /home. /../ → /. /home//foo/ → /home/foo. /a/./b/../../c/ → /c.',
     intuition: 'Split on slashes and walk the parts with a stack of folder names: skip empty parts and “.”, pop on “..” if there is anything to pop, and push anything else (even “...”, which is a normal name). Join the stack with slashes at the end.',
     pattern: { name: 'Stack of path parts', signals: ['Go into and back out of nested things', 'Undo the last step'] },
+    viz: 'stack',
     dryRun: {
       input: '/a/./b/../../c/',
       steps: [

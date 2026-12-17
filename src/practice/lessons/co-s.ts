@@ -169,6 +169,7 @@ for (int x : a) for (int y : b) best = Math.max(best, lcp(x, y));`, tc: 'O(n · 
     example: 'slots1 [10,50] [60,120] [140,210], slots2 [0,15] [60,70], duration 8 → 60 68.',
     intuition: 'Sort both lists by start and merge with two pointers. The overlap of the current two slots is [max start, min end]; if it is at least the duration, that is the earliest answer. Otherwise drop the slot that ends first, since it cannot overlap anything later.',
     pattern: { name: 'Two-pointer interval intersection', signals: ['Two sorted interval lists', 'Earliest common window'] },
+    viz: 'intervals',
     dryRun: {
       input: 'the example',
       steps: [

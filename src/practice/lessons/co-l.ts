@@ -18,6 +18,7 @@ export const CO_L: Lesson[] = [
     example: '1 0 0 2 3 and 0 3 0 4 0 → 8.',
     intuition: 'Most entries are zero and contribute nothing. Store each vector as a sorted list of (index, value) pairs. To multiply, walk both lists together like a merge: when indices match, add the product; otherwise move the one with the smaller index.',
     pattern: { name: 'Sparse storage with a two-pointer merge', signals: ['Mostly zeros', 'Combine two sorted index lists'] },
+    viz: 'merge',
     dryRun: {
       input: '(0,1) (3,2) (4,3) and (1,3) (3,4)',
       steps: [
@@ -188,6 +189,7 @@ for (i) for (j > i) { int c = 0; for (k) if ((long)(y[j]-y[i])*(x[k]-x[i]) == (l
     example: 'A root with one child that has two children → 1 (camera on the child).',
     intuition: 'Leaves should never hold a camera: their parent covers more. Work bottom-up and give each node one of three states: needs cover, has a camera, or covered without one. If any child needs cover, place a camera here. Else if any child has a camera, this node is covered. Otherwise this node needs cover from its parent. At the end, a root that still needs cover gets a camera.',
     pattern: { name: 'Greedy post-order with three states', signals: ['Cover a tree with the fewest picks', 'Decisions depend on children'] },
+    viz: 'tree-height',
     dryRun: {
       input: 'root 0 → 1 → leaves 2, 3',
       steps: [
@@ -236,6 +238,7 @@ for (i) for (j > i) { int c = 0; for (k) if ((long)(y[j]-y[i])*(x[k]-x[i]) == (l
     example: 'lee(t(c)o)de) → lee(t(c)o)de. a)b(c)d → ab(c)d. ))(( → (empty).',
     intuition: 'Scan left to right with a stack of positions of open brackets. A “)” with an empty stack has nothing to match: mark it for removal. A “)” with a non-empty stack matches the top. Whatever is left on the stack at the end is an unmatched “(”: remove those too. Every removal is forced, so the count is minimal.',
     pattern: { name: 'Stack of unmatched positions', signals: ['Balance brackets with fewest edits', 'Mark, then rebuild'] },
+    viz: 'stack',
     dryRun: {
       input: 'a)b(c)d',
       steps: [

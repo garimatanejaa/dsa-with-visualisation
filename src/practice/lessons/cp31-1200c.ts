@@ -258,6 +258,7 @@ public class Main {
     intuition:
       'Only the surplus dᵢ = yᵢ − xᵢ matters: a group works when its surpluses sum to ≥ 0. Groups of two are always best, since a bigger valid group could be split or trimmed without losing a group. Sort the surpluses. Pair the largest with the smallest that it can cover; if even the largest cannot rescue the smallest, the smallest can never be in any group, so drop it. This is the two-pointer pattern for pairing under a sum limit.',
     pattern: { name: 'Sort + two pointers to make the most valid pairs', signals: ['Groups of two with a sum condition', 'Maximise the number of groups', 'Each person used once'] },
+    viz: 'two-pointers',
     dryRun: {
       input: 'surplus d sorted = −8, −3, −1, 0, 1, 5',
       steps: [

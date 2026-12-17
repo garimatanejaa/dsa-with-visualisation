@@ -253,6 +253,7 @@ for (int m = 0; m < (1 << n); m++)
     example: '3 → ((())) (()()) (())() ()(()) ()()().',
     intuition: 'A string stays fixable as long as you never use more than n opening brackets and never close more than you have opened. So at each step: add “(” if open < n, add “)” if close < open. Trying “(” first gives increasing order.',
     pattern: { name: 'Backtracking with counters', signals: ['Generate all valid sequences', 'Validity depends on counts so far'] },
+    viz: 'subsets',
     dryRun: {
       input: '2',
       steps: [
@@ -293,6 +294,7 @@ for (int m = 0; m < (1 << 2 * n); m++) {
     example: '1 2 3 → (empty), 1, 2, 1 2, 3, 1 3, 2 3, 1 2 3.',
     intuition: 'Every value is either in or out, which is exactly one bit. So the subsets of n values match the numbers 0 to 2ⁿ − 1 one to one. The recursive view says the same thing as a tree: at index i, branch into “skip a[i]” and “take a[i]”.',
     pattern: { name: 'Pick or skip / bitmask enumeration', signals: ['All subsets', 'n up to about 20', 'Power set'] },
+    viz: 'subsets',
     dryRun: {
       input: '2\n5 7',
       steps: [

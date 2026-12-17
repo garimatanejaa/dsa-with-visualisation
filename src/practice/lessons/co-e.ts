@@ -159,6 +159,7 @@ static boolean go(String at, int used) { if (used == m) return true; for each un
     example: 'deeedbbcccbdaa, k 3 → aa. pbbcggttciiippooaais, k 2 → ps.',
     intuition: 'Removing a block can make its neighbours touch and form a new block, which is exactly what a stack handles. Keep a stack of (letter, run length). A letter equal to the top increases its count, and when the count reaches k the run is popped; otherwise push a new run.',
     pattern: { name: 'Stack of runs', signals: ['Removals that create new neighbours', 'Collapse equal blocks'] },
+    viz: 'stack',
     dryRun: {
       input: 'deeedbbcccbdaa, k 3',
       steps: [

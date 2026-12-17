@@ -47,6 +47,7 @@ export const A2Z_SQ_B: Lesson[] = [
     example: 'a+b*(c^d-e)^(f+g*h)-i → abcd^e-fgh*+^*+i-.',
     intuition: 'Operands go straight to the output in the order they appear. Operators have to wait until you know nothing tighter follows them, so park them on a stack. When a new operator arrives, first pop and output every waiting operator that should be applied before it (higher precedence, or equal and left-grouping). Brackets fence off a part: ( waits on the stack, and ) pops everything down to it.',
     pattern: { name: 'Shunting-yard (operator stack)', signals: ['Precedence and brackets', 'Turn infix into a form a machine evaluates left to right'] },
+    viz: 'stack',
     dryRun: {
       input: 'a+b*c-d',
       steps: [
@@ -91,6 +92,7 @@ export const A2Z_SQ_B: Lesson[] = [
     example: '*-A/BC-/AKL → ((A-(B/C))*((A/K)-L)).',
     intuition: 'In prefix, an operator’s operands come after it, so read from the right. Operands go on a stack. An operator takes the top two entries: the top one is its left operand (it was closer to the operator), the next is its right one. Join them in brackets and push the result back.',
     pattern: { name: 'Stack of partial expressions, right to left', signals: ['Prefix input', 'Each operator combines the two most recent results'] },
+    viz: 'stack',
     dryRun: {
       input: '*+ab-cd',
       steps: [
@@ -113,6 +115,7 @@ export const A2Z_SQ_B: Lesson[] = [
     example: '*-A/BC-/AKL → ABC/-AK/L-*.',
     intuition: 'Same right-to-left stack walk as prefix to infix, but an operator joins its two operands as left + right + operator. No brackets are needed: postfix order already says which operator applies to what.',
     pattern: { name: 'Stack of partial expressions, right to left', signals: ['Convert between prefix and postfix', 'No brackets needed'] },
+    viz: 'stack',
     dryRun: {
       input: '*+ab-cd',
       steps: [
@@ -136,6 +139,7 @@ String post = infixToPostfix(infix);`, tc: 'O(n²) for the string joins', sc: 'O
     example: 'ABC/-AK/L-* → *-A/BC-/AKL.',
     intuition: 'In postfix the operands come before their operator, so read left to right. An operator takes the top two stack entries: the top one is its right operand (it was written last), the one below is the left. Push operator + left + right.',
     pattern: { name: 'Stack of partial expressions, left to right', signals: ['Postfix input', 'Each operator combines the two latest results'] },
+    viz: 'stack',
     dryRun: {
       input: 'ab+cd-*',
       steps: [
@@ -158,6 +162,7 @@ String pre = infixToPrefix(postfixToInfix(s));`, tc: 'O(n²)', sc: 'O(n)', why: 
     example: 'ab*c+ → ((a*b)+c).',
     intuition: 'Read left to right. Operands go on the stack. An operator pops the right operand, then the left, and pushes (left op right). The final entry is the whole expression.',
     pattern: { name: 'Stack of partial expressions, left to right', signals: ['Rebuild readable infix from postfix'] },
+    viz: 'stack',
     dryRun: {
       input: 'ab*c+',
       steps: [
@@ -179,6 +184,7 @@ String pre = infixToPrefix(postfixToInfix(s));`, tc: 'O(n²)', sc: 'O(n)', why: 
     example: 'x+y*z/w+u → ++x/*yzwu. a^b^c → ^a^bc.',
     intuition: 'Prefix read backwards is postfix of the expression read backwards. So reverse the input, swap ( with ), run the shunting-yard, and reverse the result. One twist: reversing flips which way operators group, so for the reversed string, pop on equal precedence only for ^ (it groups right to left in the original), not for + − * /.',
     pattern: { name: 'Reverse, shunting-yard, reverse', signals: ['Infix to prefix', 'Reuse the postfix algorithm'] },
+    viz: 'stack',
     dryRun: {
       input: 'a-b-c',
       steps: [

@@ -179,6 +179,7 @@ Integer[] a = …; Arrays.sort(a, Comparator.comparingInt(x -> rank[x]));`, tc: 
     example: 'cdbcbbaaabab, x 4, y 5 → 19. aabbaaxybbaabb, x 5, y 4 → 20.',
     intuition: 'Removing the more valuable pair first is always right: each removal uses one a and one b, so doing the cheaper pair first can only steal letters from a better pair. Use a stack: push letters, and when the top plus the new letter form the better pair, pop and score. Then run the same stack pass on what’s left for the cheaper pair.',
     pattern: { name: 'Greedy stack removal', signals: ['Remove adjacent pairs for points', 'One pair worth more than the other'] },
+    viz: 'stack',
     dryRun: {
       input: 'cdbcbbaaabab, x 4, y 5',
       steps: [

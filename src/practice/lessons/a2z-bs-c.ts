@@ -58,6 +58,7 @@ for (int i = 0; i < n; i++) { int lo = 0, hi = m; while (lo < hi) { int mid = (l
     example: 'Rows 1 3 5 7 / 10 11 16 20 / 23 30 34 60 with x = 3 → 1.',
     intuition: 'Read row by row, the matrix is one sorted list of n·m values. Binary search over positions 0..n·m − 1 and turn a position p into the cell (p / m, p % m).',
     pattern: { name: 'Binary search on a flattened index', signals: ['Matrix that reads as one sorted list'] },
+    viz: 'binary',
     dryRun: {
       input: '3 4 3\n1 3 5 7\n10 11 16 20\n23 30 34 60',
       steps: [
@@ -129,6 +130,7 @@ int bi = 0, bj = 0; for (i) for (j) if (g[i][j] > g[bi][bj]) { bi = i; bj = j; }
     example: 'Rows 1 3 5 / 2 6 9 / 3 6 9 → 5.',
     intuition: 'Search on the answer instead of on positions. For a value v, count how many cells are ≤ v (an upper bound per row). The median is the smallest v for which that count is more than half of n·m. The count grows with v, so binary search on v between the smallest and the largest value.',
     pattern: { name: 'Binary search on the answer with a counting check', signals: ['Median or k-th smallest across sorted rows', 'Merging everything is too slow'] },
+    viz: 'binary',
     dryRun: {
       input: '3 3\n1 3 5\n2 6 9\n3 6 9',
       steps: [

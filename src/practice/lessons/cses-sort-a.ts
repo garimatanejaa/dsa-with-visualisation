@@ -87,6 +87,7 @@ public class Main {
     intuition:
       'Sort both lists. Walk them with two pointers: if the smallest remaining apartment is too small for the current applicant, it is too small for everyone after them too, so drop it. If it is too big, this applicant can never be matched, so drop them. Otherwise match them.',
     pattern: { name: 'Greedy matching with two pointers on sorted lists', signals: ['Pair items from two lists', 'A tolerance or "at least / at most" rule', 'Maximise number of pairs'] },
+    viz: 'two-pointers',
     dryRun: {
       input: 'wishes [45, 60, 60, 80], sizes [30, 60, 75], k = 5',
       steps: [
@@ -158,6 +159,7 @@ public class Main {
     intuition:
       'The heaviest child needs a gondola anyway. The best partner for them is the lightest child: if even the lightest does not fit, nobody does. So pair the lightest with the heaviest when possible, otherwise send the heaviest alone.',
     pattern: { name: 'Two pointers from both ends', signals: ['Pairs with a sum limit', 'At most two per group', 'Minimise number of groups'] },
+    viz: 'two-pointers',
     dryRun: {
       input: 'sorted [2, 3, 7, 9], x = 10',
       steps: [

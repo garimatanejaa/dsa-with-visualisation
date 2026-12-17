@@ -23,6 +23,7 @@ export const A2Z_GREEDY_A: Lesson[] = [
     example: 'greed 1 2 3, cookies 1 1 → 1. greed 1 2, cookies 1 2 3 → 2.',
     intuition: 'Give small cookies to the least greedy children first. Sort both lists. Walk the cookies from small to large: if the current cookie satisfies the least greedy unfed child, feed that child; either way the cookie is used up or useless for everyone left.',
     pattern: { name: 'Sort both, match with two pointers', signals: ['Match items to people with a threshold', 'Maximise the number of matches'] },
+    viz: 'two-pointers',
     dryRun: {
       input: 'greed 1 2 3, cookies 1 1',
       steps: [

@@ -97,6 +97,7 @@ public class Main {
     intuition:
       'Fix the right end r. If [l, r] has all distinct values, so does every shorter window ending at r. So the valid left ends form a range [L(r), r], and L only moves right as r grows. Keep a window with two pointers: when a[r] already appears inside it, move L just past that earlier copy. Add r − L + 1 for each r.',
     pattern: { name: 'Two pointers: count windows per right end', signals: ['Count subarrays with a property that shrinking keeps', 'Left boundary never moves back', 'Answer = Σ (window length)'] },
+    viz: 'window',
     dryRun: {
       input: '1 2 1 3',
       steps: [

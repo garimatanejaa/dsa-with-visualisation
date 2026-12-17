@@ -214,6 +214,7 @@ public class Main {
     intuition:
       'New sum = total − (sum of a[l..r]) + k · (r − l + 1). Prefix sums give the block sum in O(1), so each query is a constant-time formula, and only its parity matters.',
     pattern: { name: 'Prefix sums for range queries', signals: ['Many queries over ranges', 'Each query is independent', 'Need a block sum fast'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: 'a = 2 2 1 3 2, query (1, 4, 9)',
       steps: [

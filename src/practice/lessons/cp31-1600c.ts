@@ -235,6 +235,7 @@ public class Main {
     intuition:
       'Two separate problems hide here. First, the cheapest number of moves to reach each target value from 1: a shortest-path DP over values up to 1000, where from v you can reach v + ⌊v / x⌋. This never needs more than 12 moves. Second, choosing which indices to fix is a 0/1 knapsack: weight = moves needed, value = coins. Since the total weight is at most 12n, cap k at that sum to keep the knapsack small.',
     pattern: { name: 'Precompute costs, then 0/1 knapsack', signals: ['Each item has a cost to finish and a reward', 'Shared move budget', 'Small target values'] },
+    viz: 'dp-table',
     dryRun: {
       input: 'b = 1 7 5 2, c = 2 6 5 2, k = 4',
       steps: [

@@ -18,6 +18,7 @@ export const CO_Y: Lesson[] = [
     example: '0 1 → 2. 0 1 0 → 2. 0 0 1 0 1 1 → 6.',
     intuition: 'Count a 1 as +1 and a 0 as −1. A block is balanced exactly when its sum is 0, which means the running total at its end equals the running total just before its start. Remember the first index where each running total appeared; the farthest repeat gives the longest block.',
     pattern: { name: 'Prefix sums with first-seen index', signals: ['Longest subarray with sum 0', 'Balance two kinds of items'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: '0 0 1 0 1 1',
       steps: [
@@ -53,6 +54,7 @@ for (int i = 0; i < n; i++) { int bal = 0; for (int j = i; j < n; j++) { bal += 
     example: '1 2 3 4, k 5 → 2. 3 1 3 4 3, k 6 → 1.',
     intuition: 'Each number x can only pair with k − x. Walk through the numbers with a count of unmatched values: if a k − x is waiting, pair it and use one up; otherwise leave x waiting. Greedy pairing never loses, because any partner of x is interchangeable with any other.',
     pattern: { name: 'Two-sum with counts', signals: ['Pairs summing to a target', 'Each element used once'] },
+    viz: 'two-pointers',
     dryRun: {
       input: '3 1 3 4 3, k 6',
       steps: [
@@ -256,6 +258,7 @@ HashSet<Integer> seen = new HashSet<>(); for (int x : a) if (!seen.add(x)) retur
     example: '2 1 + 3 * → 9. 4 13 5 / + → 6.',
     intuition: 'Numbers wait on a stack. An operator takes the top two (the second one popped is the left operand), applies itself, and pushes the result. At the end exactly one number is left.',
     pattern: { name: 'Stack evaluation of postfix', signals: ['Operators come after operands', 'No brackets needed'] },
+    viz: 'stack',
     dryRun: {
       input: '4 13 5 / +',
       steps: [

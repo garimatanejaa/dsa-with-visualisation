@@ -358,6 +358,7 @@ public class Main {
     intuition:
       'Use two pointers from both ends. Move each pointer past characters that are not letters or digits, then compare the two characters in lower case. One mismatch means false. When the pointers cross, every pair matched.',
     pattern: { name: 'Two pointers with skipping', signals: ['Palindrome check with characters to ignore', 'Compare mirror positions'] },
+    viz: 'two-pointers',
     dryRun: {
       input: 'a,b A',
       steps: [

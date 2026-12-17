@@ -355,6 +355,7 @@ ${CAMPS}
     intuition:
       'The best rectangle’s height equals some board’s height, the lowest board it covers. For board i used as that lowest board, the rectangle stretches left and right until a shorter board stops it. A monotonic stack finds, in one pass, the nearest shorter board on each side: keep indexes of increasing heights; when a shorter board arrives, every taller board popped now knows its right limit, and the board below it on the stack is its left limit.',
     pattern: { name: 'Monotonic stack for nearest smaller on both sides', signals: ['Largest rectangle in a histogram', 'Each bar as the minimum of its range', 'Pop when a smaller value arrives'] },
+    viz: 'nge',
     dryRun: {
       input: '4 1 5 3 3 2 4 1',
       steps: [

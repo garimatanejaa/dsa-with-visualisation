@@ -98,7 +98,7 @@ List<Integer> all = inorder(root); int i = 0; // next() = all.get(i++)`, tc: 'O(
     example: '2 1 4 and 1 0 3 → 0 1 1 2 3 4.',
     intuition: 'Each BST can hand out its values in order through an iterator. Run one iterator per tree and merge them like two sorted arrays: always take the smaller current value. Memory stays at the two tree heights.',
     pattern: { name: 'Merge two sorted streams', signals: ['Two sorted sources', 'BST inorder'] },
-    viz: 'traversal',
+    viz: 'merge',
     dryRun: {
       input: '2 1 4 and 1 0 3',
       steps: [
@@ -135,7 +135,7 @@ all.addAll(values(a)); all.addAll(values(b)); Collections.sort(all);`, tc: 'O((n
     example: '5 3 6 2 4 N 7, k = 9 → YES (2 + 7, 3 + 6 or 4 + 5). k = 28 → NO.',
     intuition: 'On a sorted array you would use two pointers from both ends. A BST is a sorted array in disguise: one iterator walks up from the smallest, another walks down from the largest. If the sum is too small move the low one up, too big move the high one down, and stop when they meet.',
     pattern: { name: 'Two pointers via forward and backward iterators', signals: ['Pair sum in a BST', 'Sorted data without an array'] },
-    viz: 'traversal',
+    viz: 'two-pointers',
     dryRun: {
       input: '5 3 6 2 4 N 7, k = 9',
       steps: [

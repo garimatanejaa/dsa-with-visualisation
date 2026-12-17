@@ -38,6 +38,7 @@ export const A2Z_REC_D: Lesson[] = [
     example: '5 2 3 10 6 8 with k = 10 → 3 ({5 2 3}, {2 8}, {10}). 0 0 1 with k = 1 → 4.',
     intuition: 'Recursion first: for the value at index i, either skip it or take it (if it fits), and add the two counts. The answer only depends on (i, remaining sum), so there are at most n · (k + 1) different calls; remember them and the exponential tree collapses into a table. Zeros need no special case: taking or skipping a 0 both keep the sum, so each zero doubles the count, which the recurrence does on its own.',
     pattern: { name: 'Pick or skip, then memoise (0/1 knapsack counting)', signals: ['Count subsets with a target sum', 'Small target', 'Order of picks does not matter'] },
+    viz: 'dp-table',
     dryRun: {
       input: '3\n1 2 3\n3',
       steps: [
@@ -81,6 +82,7 @@ long[][] memo = new long[n][k + 1]; // fill with -1
     example: '1 2 3 4 5 with k = 8 → true (3 5). 4 3 9 2 with k = 10 → false.',
     intuition: 'The pick-or-skip recursion can stop at the first success instead of counting everything. Better still, keep the set of sums you can make so far: start with {0}, and each value v adds v to every reachable sum. A boolean array (or a bitset shifted by v) holds that set.',
     pattern: { name: 'Reachable sums (subset sum)', signals: ['Yes or no: can a subset make k?', 'Target small enough for a table'] },
+    viz: 'dp-table',
     dryRun: {
       input: '3\n2 4 5\n9',
       steps: [
@@ -124,6 +126,7 @@ for (int v : a) for (int s = k; s >= v; s--) ok[s] |= ok[s - v];`, tc: 'O(n · k
     example: '2 3 6 7, target 7 → 2 combinations: 2 2 3 and 7.',
     intuition: 'Sort the candidates. At each step pick a candidate at index i or later (never earlier, so 2 2 3 and 3 2 2 are not both produced), subtract it, and recurse from the same index because it may be reused. Stop a branch as soon as the candidate is bigger than what is left, since every later one is bigger too.',
     pattern: { name: 'Backtracking with a start index', signals: ['All combinations summing to a target', 'Reuse allowed', 'No duplicate orderings'] },
+    viz: 'subsets',
     dryRun: {
       input: '4\n2 3 6 7\n7',
       steps: [
@@ -161,6 +164,7 @@ for (int v : a) for (int s = k; s >= v; s--) ok[s] |= ok[s - v];`, tc: 'O(n · k
     example: '10 1 2 7 6 1 5, target 8 → 4: 1 1 6, 1 2 5, 1 7, 2 6.',
     intuition: 'Sort, then build combinations in non-decreasing order with a start index, moving to i + 1 because each candidate is used once. Duplicates appear when two equal values are tried in the same position. So at one level of the recursion, skip a value equal to the one just tried there (i > start and c[i] == c[i − 1]). Equal values can still sit in different positions, like 1 1 6.',
     pattern: { name: 'Backtracking with same-level duplicate skip', signals: ['Input has repeats', 'Each item used once', 'Unique combinations'] },
+    viz: 'subsets',
     dryRun: {
       input: '4\n1 1 2 5\n3',
       steps: [
@@ -200,6 +204,7 @@ for (int m = 0; m < (1 << n); m++) { /* sum the chosen sorted values, add if == 
     example: '2 3 → 0 2 3 5. 5 2 1 → 0 1 2 3 5 6 7 8.',
     intuition: 'Carry the running sum down the pick-or-skip tree: at the end of each path the sum is one subset’s sum. Then sort. Equivalently, start from the list [0] and for each value append a copy with the value added.',
     pattern: { name: 'Pick or skip with a running sum', signals: ['Every subset’s total', 'n small'] },
+    viz: 'subsets',
     dryRun: {
       input: '2\n2 3',
       steps: [
@@ -242,6 +247,7 @@ for (int m = 0; m < (1 << n); m++) {
     example: '1 2 2 → 6: (empty), 1, 1 2, 1 2 2, 2, 2 2.',
     intuition: 'Sort, then grow subsets one value at a time from a start index, recording the current subset at every step. As in Combination Sum II, two equal values tried for the same slot give the same subsets, so skip a value equal to the previous one at the same level.',
     pattern: { name: 'Backtracking with same-level duplicate skip', signals: ['Power set with repeats', 'Unique results'] },
+    viz: 'subsets',
     dryRun: {
       input: '3\n1 2 2',
       steps: [
@@ -280,6 +286,7 @@ for (int m = 0; m < (1 << n); m++) set.add(pick(sortedA, m));`, tc: 'O(2ⁿ · n
     example: '3 7 → 1: 1 2 4. 3 9 → 3: 1 2 6, 1 3 5, 2 3 4.',
     intuition: 'Choose digits in increasing order so each set is built once. Prune twice: stop when the next digit is bigger than the remaining sum, and stop when you already have k digits.',
     pattern: { name: 'Backtracking with two limits', signals: ['Fixed count and fixed sum', 'Tiny search space with pruning'] },
+    viz: 'subsets',
     dryRun: {
       input: '3 7',
       steps: [
@@ -318,6 +325,7 @@ for (int m = 0; m < 512; m++)
     example: '23 → 9: ad ae af bd be bf cd ce cf.',
     intuition: 'It is a choice tree with one level per digit: pick one letter for the first digit, then one for the second, and so on. Depth-first with the letters in keypad order produces the strings in that order. The number of answers is the product of the letter counts.',
     pattern: { name: 'Cartesian product by backtracking', signals: ['One choice per position from a small set', 'List every combination'] },
+    viz: 'subsets',
     dryRun: {
       input: '23',
       steps: [

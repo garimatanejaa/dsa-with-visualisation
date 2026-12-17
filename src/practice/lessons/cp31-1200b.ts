@@ -229,6 +229,7 @@ public class Main {
     intuition:
       'Start with the whole array; its minimum is 1 and maximum is n. If an end holds the current minimum or maximum, that end can never work (any segment starting there still has it as an extreme), so drop it and update the minimum or maximum of what remains. Because it is a permutation, the remaining values are exactly lo … hi, so the new extremes are just lo + 1 or hi − 1. Stop when neither end is an extreme.',
     pattern: { name: 'Shrink from both ends with two pointers', signals: ['Condition about segment ends', 'Permutation, so min and max are easy to track', 'Any valid segment'] },
+    viz: 'two-pointers',
     dryRun: {
       input: 'a = 1 3 2 4 6 5 7',
       steps: [

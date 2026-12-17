@@ -64,6 +64,7 @@ for each land cell: best = Math.max(best, bfsSizeWithFreshVisited(i, j));`, tc: 
     example: 'abc, pqr → apbqcr. ab, pqrs → apbqrs.',
     intuition: 'Walk both strings with one index; at each step add the letter from each string that still has one. A StringBuilder keeps it linear.',
     pattern: { name: 'Two pointers over two sequences', signals: ['Interleave two inputs', 'Leftovers appended'] },
+    viz: 'merge',
     dryRun: {
       input: 'ab, pqrs',
       steps: [
@@ -216,6 +217,7 @@ for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) if ((long) a[i] * a[
     example: '[[1,2],[5,6]], [[1,3]], [[4,10]] → 3 4.',
     intuition: 'Free time for everyone is time when nobody is busy. Put every interval together, sort by start and merge; the gaps between merged blocks are the answer. A min-heap over each employee’s next interval does the same merge without sorting everything at once.',
     pattern: { name: 'Merge intervals, report gaps', signals: ['Union of many schedules', 'Common free time'] },
+    viz: 'intervals',
     dryRun: {
       input: '[1,2] [5,6] | [1,3] | [4,10]',
       steps: [

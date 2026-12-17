@@ -235,6 +235,7 @@ while (s.contains("01")) { s = s.replace("01", "10"); sec++; }`, tc: 'O(n²)', s
     example: 'aba bcb ece aa e, queries [0,2] [1,4] [1,1] → 2, 3, 0.',
     intuition: 'Mark each word 1 or 0, build prefix sums once, and answer each range as pre[r + 1] − pre[l].',
     pattern: { name: 'Prefix sums for range counts', signals: ['Many range queries', 'Static data'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: 'marks 1 0 1 1 1',
       steps: [

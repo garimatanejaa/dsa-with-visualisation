@@ -54,6 +54,7 @@ Character[] cs = ...; Arrays.sort(cs, (x, y) -> f[x] != f[y] ? f[y] - f[x] : x -
     example: '(1+(2*3)+((8)/4))+1 → 3.',
     intuition: 'The depth at any moment is the number of currently open parentheses. Count up on “(”, down on “)”, and remember the largest value seen.',
     pattern: { name: 'Running depth counter', signals: ['Parentheses depth', 'Only balance matters'] },
+    viz: 'stack',
     dryRun: {
       input: '(1+(2*3)+((8)/4))+1',
       steps: [

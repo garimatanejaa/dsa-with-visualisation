@@ -165,6 +165,7 @@ for (int r = 0; r < n; r++) ans[r] = countInwardEdges(r);`, tc: 'O(n²)', sc: 'O
     example: '[5,10] [6,8] [1,5] [2,3] [1,10] → 3.',
     intuition: 'The answer is the largest number of intervals covering one point: you need at least that many groups, and sweeping by start time with a min-heap of group end times achieves it. Counting the maximum overlap is enough, with a difference array: +1 at l, −1 at r + 1 (closed ends).',
     pattern: { name: 'Maximum overlap by sweep', signals: ['Fewest rooms or groups', 'Intervals that cannot share'] },
+    viz: 'intervals',
     dryRun: {
       input: '[5,10] [6,8] [1,5] [2,3] [1,10]',
       steps: [

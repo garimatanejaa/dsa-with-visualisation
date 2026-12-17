@@ -18,6 +18,7 @@ export const CO_ZK: Lesson[] = [
     example: 'cost 1 2 3 2, time 1 2 3 2 → 3. cost 2 3 4 2, time 1 1 1 1 → 4.',
     intuition: 'When the paid painter takes wall i, the free painter can do time[i] other walls in that window. So paying for wall i covers 1 + time[i] walls. You need to cover n walls for the least cost: a 0/1 knapsack where the “weight” is walls covered, capped at n.',
     pattern: { name: '0/1 knapsack on coverage', signals: ['Pick items to reach a target', 'Each item covers more than itself'] },
+    viz: 'dp-table',
     dryRun: {
       input: 'cost 2 3 4 2, time 1 1 1 1',
       steps: [

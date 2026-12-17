@@ -16,6 +16,7 @@ export const A2Z_REC_E: Lesson[] = [
     example: 'aab → 2 ways: a a b, and aa b.',
     intuition: 'Choose the first piece: any prefix that is a palindrome. Then the rest of the string is the same problem again. Backtracking walks every valid first piece, recurses on the remainder, and records a way when nothing is left. Checking “is s[i..j] a palindrome” again and again is wasteful, so fill a table once: s[i..j] is a palindrome when its ends match and s[i+1..j−1] is one.',
     pattern: { name: 'Backtracking over cut positions', signals: ['Every way to split a string', 'Each piece must satisfy a test'] },
+    viz: 'subsets',
     dryRun: {
       input: 'aab',
       steps: [

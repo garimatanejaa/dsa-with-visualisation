@@ -80,6 +80,7 @@ for (int x = minX; x < maxX; x++) for (int y = minY; y < maxY; y++) if (inA || i
     example: 'days 10, meetings [5,7] [1,3] [9,10] → 2. days 5, [2,4] [1,3] → 1.',
     intuition: 'Sort meetings by start and merge overlapping ones as you go, adding the length of each merged block. Free days are days minus the busy total.',
     pattern: { name: 'Sort and merge intervals', signals: ['Overlapping ranges', 'Count covered or uncovered points'] },
+    viz: 'intervals',
     dryRun: {
       input: 'days 10, [5,7] [1,3] [9,10]',
       steps: [

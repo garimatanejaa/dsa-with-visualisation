@@ -642,6 +642,7 @@ public class Main {
     intuition:
       'A subarray sum is a difference of two prefix sums: sum(l..r) = P[r+1] − P[l]. So for each prefix P you just need to know how many earlier prefixes equal P − x. A hash map of prefix counts answers that.',
     pattern: { name: 'Prefix sums + hash map of counts', signals: ['Exact subarray sum', 'Negative values allowed (window trick fails)', 'Count, not just find'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: 'a = [2, −1, 3, 5, −2], x = 7',
       steps: [
@@ -711,6 +712,7 @@ public class Main {
     intuition:
       'sum(l..r) is divisible by n exactly when the two prefix sums around it leave the same remainder mod n. So group prefixes by remainder; every pair inside a group is one valid subarray.',
     pattern: { name: 'Prefix sums modulo k', signals: ['Subarray sum divisible by k', 'Remainders are small (0..k−1)', 'Pairs with equal value'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: 'a = [3, 1, 2, 7, 4], n = 5',
       steps: [
@@ -1045,6 +1047,7 @@ public class Main {
     intuition:
       'Fix the smallest of the three. What is left is a two-sum on the part to its right, and on a sorted array two-sum is a two-pointer sweep. So sort once (keeping original positions) and run a sweep for each fixed element.',
     pattern: { name: 'Sort + fix one + two pointers (3-sum)', signals: ['Triple with a target sum', 'n up to a few thousand', 'Two-sum already known'] },
+    viz: 'two-pointers',
     dryRun: {
       input: 'a = [2, 7, 5, 1], x = 8',
       steps: [

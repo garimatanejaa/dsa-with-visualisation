@@ -152,6 +152,7 @@ public class Main {
     intuition:
       'Give odd positions a + sign and even positions a − sign. A block balances exactly when its signed sum is 0, and a block\'s signed sum is the difference of two prefix sums. So the answer is YES when two prefix sums (counting the empty prefix 0) are equal.',
     pattern: { name: 'Zero-sum subarray via repeated prefix sums', signals: ['Two interleaved totals must match', 'Any subarray', 'Flip signs to make one sum'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: 'a = 1 3 2',
       steps: [

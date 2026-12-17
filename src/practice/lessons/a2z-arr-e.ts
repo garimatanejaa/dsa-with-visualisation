@@ -125,6 +125,7 @@ Map<Integer, Integer> f = new HashMap<>(); for (int x : a) f.merge(x, 1, Integer
     example: '−1 0 1 2 −1 −4 → 2 triplets: −1 −1 2 and −1 0 1.',
     intuition: 'Sort first. Fix the smallest value a[i], then look for a pair in a[i + 1..] summing to −a[i] with two pointers: if the sum is too small move l right, if too big move r left. Skip a[i] equal to the previous one, and after a hit skip repeated values at l and r, so each distinct triplet appears once and in sorted order.',
     pattern: { name: 'Sort + fix one + two pointers', signals: ['k-sum with distinct tuples', 'Duplicates must be removed'] },
+    viz: 'two-pointers',
     dryRun: {
       input: '6\n-1 0 1 2 -1 -4',
       steps: [
@@ -171,6 +172,7 @@ for (int i = 0; i < n; i++) { Set<Integer> seen = new HashSet<>(); for (int j = 
     example: '1 0 −1 0 −2 2 with target 0 → −2 −1 1 2, −2 0 0 2, −1 0 0 1.',
     intuition: 'Same idea as 3Sum with one more fixed index: sort, fix i and j (skipping duplicate values for each), then two pointers on the rest. Sums can reach 4·10^9, so add in a long.',
     pattern: { name: 'Sort + fix two + two pointers', signals: ['4-sum or k-sum with distinct tuples'] },
+    viz: 'two-pointers',
     dryRun: {
       input: '6 0\n1 0 -1 0 -2 2',
       steps: [
@@ -220,6 +222,7 @@ for (i) for (j) { Set<Long> seen = new HashSet<>(); for (k) { long need = target
     example: '4 2 2 6 4 with k = 6 → 4.',
     intuition: 'XOR behaves like a sum here. With prefix XORs X, the subarray (j, i] has XOR X[i] ^ X[j]. That equals k exactly when X[j] = X[i] ^ k. So scan, and for each prefix add how many times X[i] ^ k has appeared before, then record X[i]. Seed with prefix 0 once.',
     pattern: { name: 'Prefix XOR counts in a hash map', signals: ['Count subarrays whose XOR is k', 'Same shape as subarray sum equals k'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: '5 6\n4 2 2 6 4',
       steps: [
@@ -256,6 +259,7 @@ for (int i = 0; i < n; i++) { int x = 0; for (int j = i; j < n; j++) { x ^= a[j]
     example: '[1,3] [2,6] [8,10] [15,18] → [1,6] [8,10] [15,18].',
     intuition: 'Sort by start. Then overlapping intervals sit next to each other: walk through them, and if the next interval starts at or before the end of the current merged block, extend the block’s end to the larger end; otherwise close the block and start a new one.',
     pattern: { name: 'Sort by start, then sweep', signals: ['Overlapping ranges', 'Meetings, bookings, coverage'] },
+    viz: 'intervals',
     dryRun: {
       input: '4\n1 3\n2 6\n8 10\n15 18',
       steps: [

@@ -88,6 +88,7 @@ public class Main {
     intuition:
       'Greedy (always take the biggest coin) fails here: 7 + 1 + 1 + 1 + 1 uses 5 coins. Instead ask: what was the last coin? If it was c, the rest is the best way to make x − c. Take the minimum over all c.',
     pattern: { name: 'Unbounded knapsack, minimise count', signals: ['Fewest items to reach a total', 'Unlimited copies of each item', 'Greedy has a counterexample'] },
+    viz: 'dp-table',
     dryRun: {
       input: 'coins [1, 5, 7], x = 11',
       steps: [
@@ -223,6 +224,7 @@ public class Main {
     intuition:
       'To stop counting reorderings, decide coin types one at a time. Process the first coin for every sum, then the second, and so on. A combination can then only be built in one order: all 2s, then all 3s, then all 5s.',
     pattern: { name: 'Counting DP, order does not matter (coin outer loop)', signals: ['Count sets / multisets', 'Unlimited items', 'Outer loop over the items'] },
+    viz: 'dp-table',
     dryRun: {
       input: 'coins [2, 3, 5], x = 9',
       steps: [
@@ -456,6 +458,7 @@ public class Main {
     intuition:
       'Classic 0/1 knapsack: for each book you either skip it or buy it once. dp[b] = most pages for budget b. Going through budgets from high to low makes sure each book is used at most once.',
     pattern: { name: '0/1 knapsack', signals: ['Each item taken at most once', 'A capacity / budget', 'Maximise a value'] },
+    viz: 'dp-table',
     dryRun: {
       input: 'x = 10; books (4,5), (8,12), (5,8), (3,1)',
       steps: [

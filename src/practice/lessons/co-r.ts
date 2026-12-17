@@ -18,6 +18,7 @@ export const CO_R: Lesson[] = [
     example: '−4 −1 0 3 10 → 0 1 9 16 100.',
     intuition: 'The largest square is at one of the two ends, because the biggest absolute values sit there. Use two pointers from the ends and fill the result from the back with whichever end has the larger square.',
     pattern: { name: 'Two pointers from both ends, fill from the back', signals: ['Sorted input with negatives', 'Order changes only by absolute value'] },
+    viz: 'two-pointers',
     dryRun: {
       input: '−4 −1 0 3 10',
       steps: [

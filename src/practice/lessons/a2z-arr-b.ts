@@ -49,6 +49,7 @@ export const A2Z_ARR_B: Lesson[] = [
     example: 'a = 1 1 2 3 4, b = 2 3 5 → union 1 2 3 4 5, intersection 2 3.',
     intuition: 'This is the merge step of merge sort. Walk both arrays with pointers i and j. Take the smaller front value for the union (skipping it if it equals the last value written). When the fronts are equal the value is in both, so it goes into the union once and into the intersection, and both pointers move.',
     pattern: { name: 'Merge two sorted lists with two pointers', signals: ['Two sorted inputs', 'Union, intersection, difference'] },
+    viz: 'merge',
     dryRun: {
       input: '5 3\n1 1 2 3 4\n2 3 5',
       steps: [
@@ -212,6 +213,7 @@ for (int i = 0; i < n; i++) { long s = 0; for (int j = i; j < n; j++) { s += a[j
     example: 'k = 3 in 1 −1 5 −2 3 → 4 (1 − 1 + 5 − 2).',
     intuition: 'Let P[i] be the sum of the first i values. A subarray (j, i] sums to k exactly when P[j] = P[i] − k. To make it as long as possible, you want the earliest such j, so store each prefix sum the first time it appears (never overwrite). With negatives the window trick fails because sums can go up and down.',
     pattern: { name: 'Prefix sum + first-occurrence map', signals: ['Subarray sum equals k', 'Negative numbers allowed', 'Longest, so keep the earliest index'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: '5 3\n1 -1 5 -2 3',
       steps: [

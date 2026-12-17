@@ -60,6 +60,7 @@ export const CO_N: Lesson[] = [
     example: 'aba → true. abca → true. abc → false.',
     intuition: 'Walk two pointers inward. While the ends match, keep going. At the first mismatch you must delete one of the two letters, so check whether the rest is a palindrome after skipping the left one or the right one.',
     pattern: { name: 'Two pointers with one allowed skip', signals: ['Palindrome with k = 1 edits', 'First mismatch forces the choice'] },
+    viz: 'two-pointers',
     dryRun: {
       input: 'abca',
       steps: [

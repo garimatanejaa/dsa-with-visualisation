@@ -56,7 +56,7 @@ export const A2Z_DP_C: Lesson[] = [
     example: 'W 4, values 1 2 3, weights 4 5 1 → 3. W 50, values 60 100 120, weights 10 20 30 → 220.',
     intuition: 'Think about one item at a time: either leave it, or take it and use up its weight. best[c] is the most value within capacity c using the items seen so far. Updating c from high to low makes sure each item is used once.',
     pattern: { name: '0/1 knapsack', signals: ['Capacity limit', 'Each item once', 'Maximise value'] },
-    viz: 'lcs',
+    viz: 'dp-table',
     dryRun: {
       input: 'W 50',
       steps: [
@@ -93,7 +93,7 @@ long[][] dp = new long[n + 1][W + 1];`, tc: 'O(n · W)', sc: 'O(n · W)', why: '
     example: 'Coins 1 2 5, amount 11 → 3 (5 + 5 + 1). Coins 2, amount 3 → -1.',
     intuition: 'Greedy (largest coin first) fails, for example coins 1 3 4 and amount 6 give 4 + 1 + 1 instead of 3 + 3. Instead let best[x] be the fewest coins for amount x: the last coin used is some c, so best[x] = 1 + min over coins of best[x − c].',
     pattern: { name: 'Unbounded DP, minimum count', signals: ['Unlimited use of each item', 'Fewest items'] },
-    viz: 'lcs',
+    viz: 'dp-table',
     dryRun: {
       input: 'coins 1 2 5, amount 11',
       steps: [
@@ -129,7 +129,7 @@ static int f(int x) { if (x == 0) return 0; int b = INF; for (int c : coins) if 
     example: '1 1 1 1 1, target 3 → 5. 1, target 1 → 1.',
     intuition: 'Let P be the sum of the numbers with +. Then P − (total − P) = target, so P = (total + target) / 2. Counting sign choices is the same as counting subsets with sum P. If total + target is negative or odd, the answer is 0.',
     pattern: { name: 'Signs become a subset', signals: ['Assign + or − to each', 'Reach a target'] },
-    viz: 'lcs',
+    viz: 'dp-table',
     dryRun: {
       input: 'five 1s, target 3',
       steps: [
@@ -169,7 +169,7 @@ long[] cnt = new long[2 * total + 1];   // index = sum + total`, tc: 'O(n · tot
     example: 'Coins 1 2 5, amount 5 → 4 (5, 2+2+1, 2+1+1+1, 1+1+1+1+1).',
     intuition: 'Loop over coins on the outside and amounts on the inside. Then every combination is built in coin order, so 1 + 2 and 2 + 1 are counted once. Going upwards over amounts lets each coin be reused.',
     pattern: { name: 'Unbounded counting DP, coins outside', signals: ['Combinations, not orders', 'Unlimited supply'] },
-    viz: 'lcs',
+    viz: 'dp-table',
     dryRun: {
       input: 'coins 1 2 5, amount 5',
       steps: [
@@ -203,7 +203,7 @@ static long f(int i, int x) { if (x == 0) return 1; if (i == n || x < 0) return 
     example: 'W 8, values 10 40 50 70, weights 1 3 4 5 → 110 (weights 3 and 5: 40 + 70).',
     intuition: 'Same as 0/1 knapsack, but because an item may be reused, best[c − w] may already include this item. So go through capacities from low to high, which lets an item be added again.',
     pattern: { name: 'Unbounded knapsack', signals: ['Unlimited copies', 'Capacity limit'] },
-    viz: 'lcs',
+    viz: 'dp-table',
     dryRun: {
       input: 'W 8',
       steps: [
@@ -236,7 +236,7 @@ static long f(int i, int x) { if (x == 0) return 1; if (i == n || x < 0) return 
     example: 'n 8, prices 1 5 8 9 10 17 17 20 → 22 (2 + 6: 5 + 17).',
     intuition: 'Each piece length can be used many times, the lengths add up to at most n, and you maximise the price. That is exactly the unbounded knapsack, with length as weight and price as value. Filling the whole rod is never worse, since prices are positive.',
     pattern: { name: 'Unbounded knapsack in disguise', signals: ['Cut into pieces', 'Reusable sizes'] },
-    viz: 'lcs',
+    viz: 'dp-table',
     dryRun: {
       input: 'n 8',
       steps: [

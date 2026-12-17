@@ -115,6 +115,7 @@ head = build(keep);`, tc: 'O(n)', sc: 'O(n)', why: 'Allocates a whole new list.'
     example: '1 2 4 5 6 8 9, target 7 → 2 pairs: 1 6 and 2 5.',
     intuition: 'Sorted data plus a target sum is the classic two-pointer setup. Start one pointer at the head and one at the tail. If the sum is too small, move the left one forward; too big, move the right one back; equal, record it and move both. The prev links are what let the right pointer walk backwards.',
     pattern: { name: 'Two pointers from both ends', signals: ['Sorted values', 'Pair with a target sum', 'Doubly linked, so you can walk backwards'] },
+    viz: 'two-pointers',
     dryRun: {
       input: '7\n1 2 4 5 6 8 9\n7',
       steps: [
@@ -285,6 +286,7 @@ for (int r = 0; r < k; r++) {
     example: 'Columns 5 7 8 30 | 10 20 | 19 22 50 | 28 35 40 45 → 5 7 8 10 19 20 22 28 30 35 40 45 50.',
     intuition: 'Every vertical list is already sorted, so this is merging sorted lists. Flatten the main list from the right: the flattened rest is one sorted list, and merging the current column into it gives a bigger sorted list. Merging only relinks child pointers, so no new nodes are made.',
     pattern: { name: 'Repeated merge of sorted lists', signals: ['Many sorted lists', 'Output one sorted list', 'Relink, do not copy'] },
+    viz: 'merge',
     dryRun: {
       input: '3\n2 5 30\n2 10 20\n1 19',
       steps: [

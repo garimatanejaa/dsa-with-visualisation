@@ -205,6 +205,7 @@ ${READER}
     intuition:
       'Preorder starts with the root. Finding that root in the inorder list splits inorder into the left subtree (before it) and the right subtree (after it), and their sizes tell you how to split the rest of preorder. Recursing gives the tree, and postorder is left, right, root. The recursion can be 10^5 deep on a skewed tree, so the optimal version builds the tree with an explicit stack and then prints postorder iteratively.',
     pattern: { name: 'Rebuild a binary tree from two traversals', signals: ['Preorder and inorder (or postorder and inorder) given', 'Distinct labels', 'Asked for another traversal'] },
+    viz: 'traversal',
     dryRun: {
       input: 'pre 5 3 2 1 4; in 3 5 1 2 4',
       steps: [

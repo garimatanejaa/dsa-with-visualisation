@@ -276,6 +276,7 @@ public class Main {
     intuition:
       'Unordered sums of allowed parts are the classic coin change count. The coins are the palindromes up to 4·10⁴, and there are only 498 of them. Process coins one at a time: for each coin p, ways[v] += ways[v − p] for v from p upward. Handling coins in an outer loop means each multiset is counted once, in a fixed coin order. Since every test shares the same coins, build the table once and answer each n in O(1).',
     pattern: { name: 'Unbounded coin change, counting combinations', signals: ['Sum of parts from a fixed set', 'Order does not matter', 'Many queries with a shared limit'] },
+    viz: 'dp-table',
     dryRun: {
       input: 'n = 5, coins 1 2 3 4 5',
       steps: [

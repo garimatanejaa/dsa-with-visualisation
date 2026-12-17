@@ -222,6 +222,7 @@ int x = 0; for (int k = 0; k < i; k++) x ^= arr[k]; arr[i] = pref[i] ^ x;`, tc: 
     example: '25525511135 → 255.255.11.135 and 255.255.111.35. 0000 → 0.0.0.0.',
     intuition: 'Each part has 1 to 3 digits, so there are at most 3⁴ = 81 ways to cut. Backtrack: take 1, 2 or 3 digits for the next part if they form a valid number, and prune when the remaining digits cannot fill the remaining parts (fewer than 1 or more than 3 each).',
     pattern: { name: 'Backtracking with length pruning', signals: ['Split a string into a fixed number of valid pieces', 'Small branching factor'] },
+    viz: 'subsets',
     dryRun: {
       input: '0000',
       steps: [

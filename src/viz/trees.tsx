@@ -34,13 +34,13 @@ void levelOrder(TreeNode root) {
 }
 `);
 
-interface BNode {
+export interface BNode {
   v: number;
   l: number;
   r: number;
 }
 
-function buildBST(vals: number[]) {
+export function buildBST(vals: number[]) {
   const nodes: BNode[] = [];
   for (const v of vals) {
     if (nodes.some((n) => n.v === v)) continue;
@@ -68,7 +68,7 @@ function buildBST(vals: number[]) {
   return nodes;
 }
 
-function layoutTree(nodes: BNode[]) {
+export function layoutTree(nodes: BNode[]) {
   const pos: { x: number; y: number }[] = nodes.map(() => ({ x: 0, y: 0 }));
   let rank = 0;
   let maxD = 0;

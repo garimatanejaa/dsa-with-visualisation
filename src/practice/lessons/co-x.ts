@@ -55,6 +55,7 @@ for (int i = 0; i < n; i++) { int mx = 0; for (int j = i; j < n; j++) { mx = Mat
     example: '(abcd) → dcba. (u(love)i) → iloveu. (ed(et(oc))el) → leetcode.',
     intuition: 'Reversing twice cancels out, so each letter’s final direction depends on how many brackets surround it. Pair every bracket with its partner. Walk the string: at a bracket, jump to its partner and flip the walking direction. Letters are printed in the order you meet them.',
     pattern: { name: 'Bracket pairing with jumps (wormholes)', signals: ['Nested reversals', 'Avoid repeated string reversal'] },
+    viz: 'stack',
     dryRun: {
       input: '(u(love)i)',
       steps: [

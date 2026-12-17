@@ -41,6 +41,7 @@ export const A2Z_ARR_F: Lesson[] = [
     example: '1 2 3 and 2 5 6 → 1 2 2 3 5 6.',
     intuition: 'Merging from the front overwrites values you still need. Merge from the back instead: the largest remaining value of the two arrays goes into the last free slot. The free slots at the end of the first array are always at least as many as the values still to place from the second, so nothing is overwritten.',
     pattern: { name: 'Two pointers from the back', signals: ['In-place merge', 'Spare space at the end of one array'] },
+    viz: 'merge',
     dryRun: {
       input: '3 3\n1 2 3\n2 5 6',
       steps: [
@@ -172,6 +173,7 @@ for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) if ((long) a[i] > 2L
     example: '2 3 −2 4 → 6; −2 0 −1 → 0; −2 3 −4 → 24.',
     intuition: 'A negative number turns the smallest product into the largest. So, for each end position, keep both the largest and the smallest product of a subarray ending there. The new values come from x, x·oldMax or x·oldMin, whichever is largest or smallest. A zero resets both to 0, which is handled by the same formula.',
     pattern: { name: 'Kadane with max and min', signals: ['Best product of a subarray', 'Negatives flip the order'] },
+    viz: 'kadane',
     dryRun: {
       input: '3\n-2 3 -4',
       steps: [

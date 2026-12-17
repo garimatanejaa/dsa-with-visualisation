@@ -167,6 +167,7 @@ public class Main {
     intuition:
       'If the total is odd, or no subset reaches half the total (a subset-sum check), the array is already good: remove nothing. Otherwise one removal is always enough. Divide every number by the largest power of two that divides all of them; this does not change whether a split exists. Now at least one number is odd. The total is even (it splits), so removing an odd number leaves an odd total, which can never split. Picking the element with the fewest factors of two does exactly that without dividing anything.',
     pattern: { name: 'Subset sum + a parity trick', signals: ['"Cannot be split into two equal halves"', 'Small n and small values', 'An odd total can never split evenly'] },
+    viz: 'dp-table',
     dryRun: {
       input: 'a = 6 3 9 12',
       steps: [

@@ -70,6 +70,7 @@ for each query: removed[p] = true; scan the array for maximal runs and their sum
     example: '0 1 7 4 4 5, lower 3, upper 6 → 6.',
     intuition: 'The pair count does not depend on order, so sort. Then “pairs with sum ≤ X” is a two-pointer count: with l at the start and r at the end, if a[l] + a[r] ≤ X every element between pairs with a[l], so add r − l and move l; otherwise move r. The answer is count(upper) − count(lower − 1).',
     pattern: { name: 'Sort, then count pairs below a bound', signals: ['Pairs with sums in a range', 'Order irrelevant'] },
+    viz: 'two-pointers',
     dryRun: {
       input: 'sorted 0 1 4 4 5 7',
       steps: [
@@ -190,6 +191,7 @@ int[] all = new int[m * n]; /* fill, sort, take k-1 */`, tc: 'O(mn log mn)', sc:
     example: '(() → 2. )()()) → 4.',
     intuition: 'Keep a stack of indices, starting with −1 as a base marking “just before the current valid run”. Push each “(”. For “)”, pop: if the stack becomes empty, this “)” is unmatched and becomes the new base; otherwise the valid run ends here and starts right after the index now on top.',
     pattern: { name: 'Stack of indices with a base', signals: ['Longest balanced substring', 'Matching brackets by position'] },
+    viz: 'stack',
     dryRun: {
       input: ')()())',
       steps: [

@@ -75,6 +75,7 @@ public class Main {
     intuition:
       'Undo the operations from the outside in. If the two ends differ (one 0 and one 1), that pair could have been the last added, so peel it off. Stop as soon as the ends match or the string is empty. What is left is the shortest original.',
     pattern: { name: 'Two pointers from both ends', signals: ['An operation adds to both ends at once', 'Undo it from the outside', 'Shortest possible original'] },
+    viz: 'two-pointers',
     dryRun: {
       input: '1010110',
       steps: [

@@ -29,7 +29,7 @@ export const A2Z_TREE_B: Lesson[] = [
     example: '1 2 3 → 6. -10 9 20 N N 15 7 → 42 (15 → 20 → 7).',
     intuition: 'Like the diameter: every path has a highest node. At node x the best path turning there is x + (best downward path from the left, if positive) + (same from the right). What x reports to its parent is only one branch: x + the better positive side, because a path cannot fork twice.',
     pattern: { name: 'Answer at each node, one branch upward', signals: ['Best path anywhere', 'Negative values may be skipped'] },
-    viz: 'traversal',
+    viz: 'tree-height',
     dryRun: {
       input: '-10 9 20 N N 15 7',
       steps: [

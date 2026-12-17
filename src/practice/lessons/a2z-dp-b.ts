@@ -185,7 +185,7 @@ int[][][] dp = new int[rows][cols][cols];`, tc: 'O(rows · cols² · 9)', sc: 'O
     example: '3 34 4 12 5 2, k 9 → YES (4 + 5). Same numbers, k 30 → NO.',
     intuition: 'Process numbers one at a time while keeping the set of sums you can already make. A new number x adds every old reachable sum plus x. Store this as a boolean array of size k + 1, and update it from high sums to low so that x is used at most once.',
     pattern: { name: '0/1 subset DP over sums', signals: ['Pick some elements to hit a total', 'Each used once'] },
-    viz: 'lcs',
+    viz: 'dp-table',
     dryRun: {
       input: 'k 9',
       steps: [
@@ -221,7 +221,7 @@ boolean[][] dp = new boolean[n + 1][k + 1];`, tc: 'O(n · k)', sc: 'O(n · k)', 
     example: '1 5 11 5 → YES (11 = 1 + 5 + 5). 1 2 3 5 → NO.',
     intuition: 'Two equal groups each sum to half the total. So an odd total is impossible, and otherwise the question becomes: is there a subset adding to total / 2? That is subset sum.',
     pattern: { name: 'Reduce to subset sum', signals: ['Split into two equal parts'] },
-    viz: 'lcs',
+    viz: 'dp-table',
     dryRun: {
       input: '1 5 11 5',
       steps: [
@@ -294,7 +294,7 @@ boolean[][] dp = new boolean[n + 1][k + 1];`, tc: 'O(n · k)', sc: 'O(n · k)', 
     example: '1 2 2 3, k 3 → 3 ({1, 2}, {1, 2}, {3}). 0 0 1, k 1 → 4.',
     intuition: 'Same table as subset sum, but count instead of yes/no: ways[s] += ways[s − x]. Zeros need no special case: for x = 0 the update doubles every count, because each subset can include the zero or not.',
     pattern: { name: 'Counting 0/1 subset DP', signals: ['Number of subsets with a sum', 'Zeros in the input'] },
-    viz: 'lcs',
+    viz: 'dp-table',
     dryRun: {
       input: '1 2 2 3, k 3',
       steps: [

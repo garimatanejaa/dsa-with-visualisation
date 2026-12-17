@@ -289,7 +289,7 @@ void push(int x) { Node c = head; while (c.next != null) c = c.next; c.next = ne
     example: '()[]{} → true. ([)] → false. {[]} → true. (( → false.',
     intuition: 'The bracket that must close next is always the most recent unclosed opener, so keep openers on a stack. On a closer, the top must be its partner; pop it. At the end, nothing may be left open.',
     pattern: { name: 'Stack of open items', signals: ['Nested matching', 'Most recent open thing closes first'] },
-    viz: 'nge',
+    viz: 'stack',
     dryRun: {
       input: '{[]}',
       steps: [

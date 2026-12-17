@@ -241,7 +241,7 @@ pre(root, a); in(root, b); post(root, c);`, tc: 'O(3n)', sc: 'O(h)', why: 'Fine,
     example: '3 9 20 N N 15 7 → 3. 1 N 2 → 2.',
     intuition: 'The height of a tree is 1 plus the taller of its two subtrees, and an empty tree has height 0. Or count levels with a level-order walk.',
     pattern: { name: 'Combine answers from both children', signals: ['A property defined by subtrees', 'Height, size, sums'] },
-    viz: 'traversal',
+    viz: 'tree-height',
     dryRun: {
       input: '3 9 20 N N 15 7',
       steps: [
@@ -280,7 +280,7 @@ int height(Node x) { return x == null ? 0 : 1 + Math.max(height(x.left), height(
     example: '3 9 20 N N 15 7 → YES. 1 2 2 3 3 N N 4 4 → NO.',
     intuition: 'Checking each node by computing heights from scratch repeats work. Instead, compute heights bottom-up and let a subtree report −1 when it is already unbalanced; the −1 then travels up to the root.',
     pattern: { name: 'Height with an error signal', signals: ['A check that needs subtree heights', 'Avoid recomputing heights'] },
-    viz: 'traversal',
+    viz: 'tree-height',
     dryRun: {
       input: '1 2 2 3 3 N N 4 4',
       steps: [
@@ -315,7 +315,7 @@ boolean bal(Node x) { if (x == null) return true; return Math.abs(height(x.left)
     example: '1 2 3 4 5 → 3 (4 → 2 → 1 → 3).',
     intuition: 'Every path has a highest node. The longest path that turns at node x is height(left) + height(right) in edges. So compute heights bottom-up and, at every node, update the best with the sum of its two child heights.',
     pattern: { name: 'Answer at each node, height upward', signals: ['Longest path anywhere in a tree', 'Combine two child heights'] },
-    viz: 'traversal',
+    viz: 'tree-height',
     dryRun: {
       input: '1 2 3 4 5',
       steps: [

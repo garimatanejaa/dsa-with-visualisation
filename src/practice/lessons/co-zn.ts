@@ -62,6 +62,7 @@ export const CO_ZN: Lesson[] = [
     example: '1 2 3 4 5, 9 → 3. 4 1 3 2 1 5, 7 → 4. 1 1 5 4 5, 3 → −1.',
     intuition: 'This is 0/1 knapsack where the value of each item is 1. best[s] = the most items that add to exactly s. Each number updates sums from high to low so it is used once.',
     pattern: { name: '0/1 knapsack, maximise count', signals: ['Pick a subset with an exact sum', 'Small target'] },
+    viz: 'dp-table',
     dryRun: {
       input: '1 2 3 4 5, target 9',
       steps: [
@@ -159,6 +160,7 @@ export const CO_ZN: Lesson[] = [
     example: '1 2 3 4 5 6, k 1 → 11. −1 3 2 4 5, k 3 → 11. −1 −2 −3 −4, k 2 → −6.',
     intuition: 'Sum of i..j is prefix[j + 1] − prefix[i]. For the end j, the start must hold nums[j] − k or nums[j] + k. To make the sum large, you want the smallest prefix[i] among starts with that value. Keep a map from value to that smallest prefix.',
     pattern: { name: 'Prefix sums plus best-start map', signals: ['Condition on the two ends', 'Maximise a subarray sum'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: '−1 3 2 4 5, k 3',
       steps: [

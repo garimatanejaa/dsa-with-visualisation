@@ -252,6 +252,7 @@ Arrays.sort(a); return Math.max(a[n-1] * a[n-2] * a[n-3], a[0] * a[1] * a[n-1]);
     example: 'n 5, ranges 3 4 1 1 0 0 → 1 (tap 1 covers [−3, 5]). n 3, ranges 0 0 0 0 → −1.',
     intuition: 'Turn each tap into an interval, then this is “cover a line with the fewest intervals”, which is Jump Game II. For every left end, record the furthest right end reachable. Walk from 0: inside the current reach, track the furthest next reach; when you pass the current reach, you must open one more tap.',
     pattern: { name: 'Interval cover as jump game', signals: ['Cover [0, n] with fewest intervals', 'Greedy furthest reach'] },
+    viz: 'intervals',
     dryRun: {
       input: 'n 5, ranges 3 4 1 1 0 0',
       steps: [

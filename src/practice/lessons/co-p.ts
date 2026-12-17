@@ -103,6 +103,7 @@ for (int i = 0; i < n; i++) { /* update last1, last2, best */ }`, tc: 'O(n) per 
     example: 'd 1 −3 4, lower 1, upper 6 → 2.',
     intuition: 'The differences fix the shape; only the starting value moves it up or down. Take prefix sums with the start at 0: the shape spans from its minimum to its maximum. It fits inside [lower, upper] in (upper − lower) − (max − min) + 1 positions, or 0 if that is negative.',
     pattern: { name: 'Prefix sums fix the shape; count the shifts', signals: ['Differences given', 'Values bounded in a range'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: '1 −3 4, range [1, 6]',
       steps: [

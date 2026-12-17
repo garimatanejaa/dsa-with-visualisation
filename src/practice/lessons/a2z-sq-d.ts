@@ -90,6 +90,7 @@ int next(int p) {
     example: '5 10 −5 → 5 10. 8 −8 → (none). 10 2 −5 → 10. −2 −1 1 2 → −2 −1 1 2.',
     intuition: 'Only a right-mover followed later by a left-mover can meet. Keep the survivors so far on a stack. A left-mover crashes into the right-movers at the top of the stack one by one: it destroys smaller ones, dies on a bigger one, or both die on an equal one. If it survives everything, push it.',
     pattern: { name: 'Stack simulation', signals: ['Neighbours cancel each other', 'Result depends on the most recent survivor'] },
+    viz: 'stack',
     dryRun: {
       input: '10 2 −5',
       steps: [
@@ -183,6 +184,7 @@ for (int i = 0; i < n; i++) {
     example: '1432219 with k = 3 → 1219. 10200 with k = 1 → 200. 10 with k = 2 → 0.',
     intuition: 'A number is smaller when its earlier digits are smaller. So scanning left to right, whenever the previous kept digit is bigger than the current one, deleting the previous one helps more than anything later could. Keep the kept digits on a stack that stays non-decreasing, popping while you still have deletions left. Leftover deletions come off the end.',
     pattern: { name: 'Greedy with a monotonic stack', signals: ['Smallest result after removals', 'Earlier positions matter more'] },
+    viz: 'nge',
     dryRun: {
       input: '1432219, k = 3',
       steps: [
@@ -258,6 +260,7 @@ for (int i = 0; i < n; i++) best = Math.max(best, (long) h[i] * (next[i] - prev[
     example: '10100 / 10111 / 11111 / 10010 → 6.',
     intuition: 'Fix the bottom row of the rectangle. For each column, count how many 1s stand in a row going up from that row: that is a histogram. The best rectangle with this bottom row is the largest rectangle in that histogram. Updating the histogram from one row to the next is O(c): add 1 on a 1, reset to 0 on a 0.',
     pattern: { name: 'Row by row histograms', signals: ['All-ones rectangle in a matrix', 'Reduce 2D to repeated 1D'] },
+    viz: 'nge',
     dryRun: {
       input: '10100 / 10111 / 11111',
       steps: [

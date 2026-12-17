@@ -58,6 +58,7 @@ for (int r = 0; r < 9; r++) { boolean[] s = new boolean[10]; for (int c = 0; c <
     example: '1 2 3 → 123, 132, 213, 231, 312, 321 (each with spaces).',
     intuition: 'Build the ordering one position at a time. At each position, try every number not used yet, mark it used, fill the rest recursively, then unmark it so the next choice can use it. This is backtracking: choose, explore, undo.',
     pattern: { name: 'Backtracking with a used array', signals: ['All arrangements', 'n small (n! outputs)'] },
+    viz: 'subsets',
     dryRun: {
       input: '1 2 3',
       steps: [

@@ -61,6 +61,7 @@ char[] c = w.toCharArray(); Arrays.sort(c); String key = new String(c);`, tc: 'O
     example: '1 8 6 2 5 4 8 3 7 → 49 (lines at 1 and 8: width 7, height 7).',
     intuition: 'Start with the widest pair, the two ends. The shorter end limits the area, and moving the taller end inward can only shrink the width without raising the limit, so that pair is the best the shorter line will ever do. Drop the shorter line and move inward. Each step discards one line for good, so n steps cover every useful pair.',
     pattern: { name: 'Two pointers from both ends', signals: ['Pairs (i, j) with a score depending on j − i and min', 'Shrinking a range discards one side safely'] },
+    viz: 'two-pointers',
     dryRun: {
       input: '1 8 6 2 5 4 8 3 7',
       steps: [
@@ -99,6 +100,7 @@ for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++)
     example: '[0, 30), [5, 10), [15, 20) → 2. [7, 10), [2, 4) → 1.',
     intuition: 'The rooms needed is the largest number of meetings running at the same moment. Sweep through time: a start adds one meeting, an end removes one. Sort starts and ends separately and walk both: when the next start comes before the next end, one more room is in use, otherwise a room frees up first.',
     pattern: { name: 'Sweep line over starts and ends', signals: ['Maximum overlap of intervals', 'Rooms, platforms, servers'] },
+    viz: 'intervals',
     dryRun: {
       input: '[0,30) [5,10) [15,20)',
       steps: [
@@ -142,6 +144,7 @@ for (int[] m : sortedByStart) { if (!ends.isEmpty() && ends.peek() <= m[0]) ends
     example: '1 2 3 4 → 24 12 8 6. −1 1 0 −3 3 → 0 0 9 0 0.',
     intuition: 'The product of everything except a[i] is (product of everything to its left) × (product of everything to its right). Prefix products give the left part and suffix products the right part. You can even reuse the output array for the prefix and carry the suffix in one variable on the way back.',
     pattern: { name: 'Prefix and suffix products', signals: ['“Everything except i”', 'No division allowed'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: '1 2 3 4',
       steps: [
@@ -183,6 +186,7 @@ suf[n - 1] = 1; for (int i = n - 2; i >= 0; i--) suf[i] = suf[i + 1] * a[i + 1];
     example: '1 2 4 and 1 3 4 → 1 1 2 3 4 4. Empty and 0 → 0.',
     intuition: 'Keep a pointer into each list. The smaller head is the next node of the answer, so link it after the tail and step that list forward. A dummy node at the start removes the special case for the first node. When one list runs out, link the rest of the other in one step.',
     pattern: { name: 'Merge with a dummy head', signals: ['Two sorted sequences', 'Build a list by appending'] },
+    viz: 'merge',
     dryRun: {
       input: '1 2 4 and 1 3 4',
       steps: [
@@ -231,6 +235,7 @@ static Node merge(Node a, Node b) { if (a == null) return b; if (b == null) retu
     example: '3[a]2[bc] → aaabcbc. 3[a2[c]] → accaccacc. 2[abc]3[cd]ef → abcabccdcdcdef.',
     intuition: 'Nesting means you must finish the inner part before you can repeat the outer one, which is what a stack is for. Reading left to right: digits build the count, “[” saves the current text and count and starts fresh, letters append, and “]” takes the finished inner text, repeats it, and appends it to the saved text.',
     pattern: { name: 'Stack for nested brackets', signals: ['Nested structure', 'Finish the inside before the outside'] },
+    viz: 'stack',
     dryRun: {
       input: '3[a2[c]]',
       steps: [

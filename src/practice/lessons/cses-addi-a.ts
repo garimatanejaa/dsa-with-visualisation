@@ -423,6 +423,7 @@ public class Main {
     intuition:
       'Sorting n² entries is too much, but counting is easy: row i holds i, 2i, …, ni, so it has min(n, ⌊x / i⌋) entries that are at most x. Adding that over all rows counts the entries ≤ x in O(n). The count only grows with x, so binary search for the smallest x whose count reaches the middle position (n² + 1) / 2.',
     pattern: { name: 'Binary search on the answer with a counting check', signals: ['k-th smallest in a huge implicit table', 'Easy to count entries ≤ x', 'Monotone count'] },
+    viz: 'binary',
     dryRun: {
       input: 'n = 3, need count ≥ 5',
       steps: [

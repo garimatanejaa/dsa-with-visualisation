@@ -242,6 +242,7 @@ public class Main {
     intuition:
       'Subtract 1 from every digit. Now a subarray is good exactly when its new sum is 0. A subarray from l to r has sum P[r] − P[l − 1] in prefix sums, so it is good when two prefix sums are equal. Walk the array, and for each prefix value add how many times it has appeared before.',
     pattern: { name: 'Shift values, then count equal prefix sums', signals: ['Sum equals length', 'Count subarrays', 'Turn into sum equals zero'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: '120 → shifted 0, 1, −1',
       steps: [

@@ -27,6 +27,7 @@ export const A2Z_STR_A: Lesson[] = [
     example: '(()())(()) → ()()().',
     intuition: 'Track the depth: +1 on “(”, −1 on “)”. A “(” that raises the depth from 0 to 1 opens a group, and a “)” that brings it back to 0 closes one. Those are exactly the characters to drop; keep everything else.',
     pattern: { name: 'Depth counter instead of a stack', signals: ['Balanced parentheses', 'Only depth matters, not which bracket'] },
+    viz: 'stack',
     dryRun: {
       input: '(()())(())',
       steps: [

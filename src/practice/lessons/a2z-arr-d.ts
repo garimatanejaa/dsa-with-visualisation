@@ -269,6 +269,7 @@ for (int k = 0, r = 0, c = 0, d = 0; k < n * m; k++) { out(g[r][c]); seen[r][c] 
     example: '1 2 3 with k = 3 → 2 ([1 2] and [3]).',
     intuition: 'With prefix sums P, the subarray (j, i] sums to k exactly when P[j] = P[i] − k. So while scanning, keep a map from each prefix sum to how many times it has appeared; at each i, add map[P[i] − k] to the answer, then record P[i]. Seed the map with P = 0 once for subarrays that start at index 0.',
     pattern: { name: 'Prefix sum counts in a hash map', signals: ['Count subarrays with sum k', 'Negatives allowed, so no sliding window'] },
+    viz: 'prefix-sum',
     dryRun: {
       input: '3 3\n1 2 3',
       steps: [
