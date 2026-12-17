@@ -32,6 +32,7 @@ export function LessonPage() {
       <header className="topic-head">
         <div className="eyebrow">
           {item.sources.map((s) => SOURCES[s].short).join(' · ')} · {item.group}
+          {item.companies && item.companies.length > 0 && <> · Asked at {item.companies.slice(0, 6).map((c) => c.name).join(', ')}{item.companies.length > 6 ? ` and ${item.companies.length - 6} more` : ''}</>}
         </div>
         <h1>{item.title}</h1>
         <p className="lede">{lesson.gist}</p>

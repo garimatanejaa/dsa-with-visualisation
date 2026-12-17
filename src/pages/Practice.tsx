@@ -2,7 +2,12 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { TOPICS } from '../content';
 import { toggleDone, useDone } from '../lib/progress';
-import { PRACTICE, SOURCES, practiceKey, type PracticeItem, type SourceId } from '../practice';
+import { PRACTICE, SOURCES, groupOf, practiceKey, type PracticeItem, type SourceId } from '../practice';
+import { COMPANY } from '../practice/company';
+
+/** Company list order (most-asked first), by URL, so merged Striver items sort with their company rank. */
+const COMPANY_RANK = new Map(COMPANY.map((c, i) => [c.url.toLowerCase(), i]));
+const companyRank = (p: PracticeItem) => COMPANY_RANK.get(p.url.toLowerCase()) ?? 1e9;
 import { LESSONS, hasLesson } from '../practice/lessons';
 
 const PAGE = 60;
@@ -33,7 +38,9 @@ export function Practice() {
 
   const groups = useMemo(() => {
     if (!source) return [];
-    return [...new Set(PRACTICE.filter((p) => p.sources.includes(source)).map((p) => p.group))];
+    const items = PRACTICE.filter((p) => p.sources.includes(source));
+    if (source === 'company') items.sort((a, b) => companyRank(a) - companyRank(b));
+    return [...new Set(items.map((p) => groupOf(p, source)))];
   }, [source]);
 
   const companies = useMemo(() => [...new Set(PRACTICE.flatMap((p) => p.companies?.map((c) => c.name) ?? []))].sort(), []);
@@ -41,10 +48,10 @@ export function Practice() {
 
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return PRACTICE.filter((p) => {
+    const out = PRACTICE.filter((p) => {
       if (!showAll && !hasLesson(p.id)) return false;
       if (source && !p.sources.includes(source)) return false;
-      if (group && p.group !== group) return false;
+      if (group && groupOf(p, source) !== group) return false;
       if (topic && p.topic !== topic) return false;
       if (diff && p.diff !== diff) return false;
       if (company && !p.companies?.some((c) => c.name === company)) return false;
@@ -54,6 +61,8 @@ export function Practice() {
       if (s && !`${p.title} ${p.summary ?? ''} ${p.tags.join(' ')}`.toLowerCase().includes(s)) return false;
       return true;
     });
+    if (source === 'company' || company) out.sort((a, b) => companyRank(a) - companyRank(b));
+    return out;
   }, [source, group, topic, diff, company, status, q, done, showAll]);
 
   const doneInList = list.filter((p) => done.has(practiceKey(p))).length;
@@ -147,7 +156,7 @@ export function Practice() {
 
       <ul className="plist">
         {list.slice(0, limit).map((p) => (
-          <Row key={p.id} p={p} isDone={done.has(practiceKey(p))} />
+          <Row key={p.id} p={p} source={source} isDone={done.has(practiceKey(p))} />
         ))}
       </ul>
       {list.length > limit && (
@@ -160,7 +169,8 @@ export function Practice() {
   );
 }
 
-function Row({ p, isDone }: { p: PracticeItem; isDone: boolean }) {
+function Row({ p, source, isDone }: { p: PracticeItem; source: string; isDone: boolean }) {
+  const cos = p.companies ?? [];
   return (
     <li className={`prow ${isDone ? 'is-done' : ''}`}>
       <button className={`check ${isDone ? 'on' : ''}`} onClick={() => toggleDone(practiceKey(p))} aria-pressed={isDone} aria-label={isDone ? `Mark ${p.title} not done` : `Mark ${p.title} done`}>
@@ -185,18 +195,23 @@ function Row({ p, isDone }: { p: PracticeItem; isDone: boolean }) {
               {SOURCES[s].short}
             </span>
           ))}
-          <span className="tag">{p.group}</span>
+          <span className="tag">{groupOf(p, source)}</span>
           {p.topic && (
             <Link to={`/t/${p.topic}`} className="tag tag-link">
               {TOPIC_TITLE[p.topic]}
             </Link>
           )}
-          {p.companies?.map((c) => (
+          {cos.slice(0, 4).map((c) => (
             <span key={c.name} className={`tag co ${c.confirmed ? '' : 'unconfirmed'}`} title={c.confirmed ? 'From a public company-wise list' : 'Not confirmed from a source we could read'}>
               {c.name}
               {c.confirmed ? '' : '?'}
             </span>
           ))}
+          {cos.length > 4 && (
+            <span className="tag co" title={cos.slice(4).map((c) => c.name).join(', ')}>
+              +{cos.length - 4} more
+            </span>
+          )}
           {hasLesson(p.id) ? (
             <Link to={`/practice/${p.id}`} className="tag tag-lesson">
               Open lesson →

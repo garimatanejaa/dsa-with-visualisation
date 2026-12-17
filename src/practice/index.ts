@@ -1,3 +1,4 @@
+import { COMPANY } from './company';
 import { CP31 } from './cp31';
 import { CSES } from './cses';
 import { STRIVER } from './striver';
@@ -13,9 +14,12 @@ function merge(...lists: PracticeItem[][]): PracticeItem[] {
     for (const it of list) {
       const key = it.url.replace(/\/+$/, '').toLowerCase();
       const prev = byUrl.get(key);
-      if (!prev) byUrl.set(key, { ...it, tags: [...it.tags], sources: [...it.sources] });
+      if (!prev)
+        byUrl.set(key, { ...it, tags: [...it.tags], sources: [...it.sources], groupBy: { [it.sources[0]]: it.group, ...it.groupBy } });
       else {
         prev.sources = [...new Set([...prev.sources, ...it.sources])];
+        prev.groupBy = { ...prev.groupBy, ...it.groupBy };
+        for (const s of it.sources) prev.groupBy[s] ??= it.group;
         prev.tags = [...new Set([...prev.tags, ...it.tags])];
         prev.summary ??= it.summary;
         prev.diff ??= it.diff;
@@ -27,5 +31,7 @@ function merge(...lists: PracticeItem[][]): PracticeItem[] {
   return [...byUrl.values()];
 }
 
-export const PRACTICE: PracticeItem[] = merge(STRIVER, CSES, CP31);
+export const PRACTICE: PracticeItem[] = merge(STRIVER, CSES, CP31, COMPANY);
+/** The section an item sits in for one source (or its first source). */
+export const groupOf = (it: PracticeItem, s?: string) => (s && it.groupBy?.[s as keyof typeof it.groupBy]) || it.group;
 export const practiceKey = (it: PracticeItem) => `p/${it.id}`;

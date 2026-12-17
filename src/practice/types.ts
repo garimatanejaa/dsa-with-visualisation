@@ -15,6 +15,8 @@ export interface PracticeItem {
   sources: SourceId[];
   /** section inside the sheet, e.g. "Sorting and Searching" or "Rating 800" */
   group: string;
+  /** section per source, for items that sit in several sheets */
+  groupBy?: Partial<Record<SourceId, string>>;
   diff?: 'Easy' | 'Medium' | 'Hard';
   rating?: number;
   /** slug of a DryRun topic page when one fits */
