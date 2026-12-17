@@ -1,7 +1,7 @@
 import { java } from '../../content/util';
 import type { Lesson } from './types';
 
-const SA = java`
+export const SA_BUILD = java`
     static int[] suffixArray(char[] t) {
         int n = t.length + 1;
         int[] s = new int[n];
@@ -34,7 +34,10 @@ const SA = java`
             int[] tmp = c; c = cn; cn = tmp;
         }
         return java.util.Arrays.copyOfRange(p, 1, n);
-    }
+    }`;
+
+const SA = java`
+${SA_BUILD}
 
     static char[] text;
     static int[] sa;
